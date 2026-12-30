@@ -8,6 +8,7 @@
     "video": "./dist/index.js"
   },
   "dependencies": {
+    "@video-ai-engine/asset-builder": "workspace:*",
     "@video-ai-engine/catalog": "workspace:*",
     "@video-ai-engine/compiler": "workspace:*",
     "@video-ai-engine/contracts": "workspace:*",

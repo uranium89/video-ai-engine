@@ -1,10 +1,39 @@
 import { resolve } from 'node:path';
+import { buildPack } from '@video-ai-engine/asset-builder';
 import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { loadPacks, type AssetKind } from '@video-ai-engine/catalog';
 import { getFlagValue } from './validate.js';
 
 export function runAssetsCommand(args: readonly string[], jsonFlag: boolean): number {
   const sub = args[0];
+
+  if (sub === 'build') {
+    const targetDir = args.slice(1).find((a) => !a.startsWith('-')) ?? getFlagValue(args, '--pack');
+    if (!targetDir) {
+      process.stderr.write('Usage: video assets build <pack-dir> [--json]\n');
+      return EXIT_CODES.VALIDATION;
+    }
+    try {
+      const result = buildPack(resolve(targetDir));
+      if (jsonFlag) {
+        process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+      } else {
+        process.stdout.write(
+          `Built ${result.packId}@${result.packVersion} (${result.assetCount} assets, catalogHash=${result.catalogHash})\n`,
+        );
+      }
+      return EXIT_CODES.OK;
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (jsonFlag) {
+        process.stdout.write(`${JSON.stringify({ ok: false, error: message }, null, 2)}\n`);
+      } else {
+        process.stderr.write(`Asset build failed: ${message}\n`);
+      }
+      return EXIT_CODES.VALIDATION;
+    }
+  }
+
   const packDir = getFlagValue(args, '--pack') ?? resolve('packs/seed-m1');
   const loaded = loadPacks([packDir]);
   if (!loaded.ok) {

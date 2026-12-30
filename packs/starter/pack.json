@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "id": "starter",
+  "version": "1.0.0",
+  "dependencies": [],
+  "assets": [
+    {
+      "id": "starter.studio",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "studio",
+        "editorial",
+        "16:9"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/studio.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.office",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "office",
+        "editorial",
+        "16:9"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/office.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.classroom",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "classroom",
+        "editorial",
+        "16:9"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/classroom.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.city",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "city",
+        "editorial",
+        "16:9"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/city.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.abstract-tech",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "abstract-tech",
+        "editorial",
+        "16:9"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/abstract-tech.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.finance-grid",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "finance-grid",
+        "editorial",
+        "16:9"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/finance-grid.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.presenter-a",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "presenter",
+        "human",
+        "editorial",
+        "navy"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/characters/presenter-a/body.png",
+        "source/characters/presenter-a/arm-upper.png",
+        "source/characters/presenter-a/arm-lower.png",
+        "source/characters/presenter-a/hand.png",
+        "source/characters/presenter-a/thigh.png",
+        "source/characters/presenter-a/shin.png",
+        "source/characters/presenter-a/foot.png",
+        "source/characters/presenter-a/eyes-open.png",
+        "source/characters/presenter-a/eyes-blink.png",
+        "source/characters/presenter-a/mouth-rest.png",
+        "source/characters/presenter-a/mouth-open.png",
+        "source/characters/presenter-a/mouth-wide.png",
+        "source/characters/presenter-a/mouth-narrow.png",
+        "source/characters/presenter-a/mouth-rounded.png",
+        "source/characters/presenter-a/mouth-tongue.png",
+        "source/characters/presenter-a/mouth-teeth.png",
+        "source/characters/presenter-a/mouth-closed.png",
+        "source/characters/presenter-a/rig.json"
+      ],
+      "thumbnail": "previews/presenter-a.png",
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "id": "starter.presenter-b",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "presenter",
+        "human",
+        "editorial",
+        "teal"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/characters/presenter-b/body.png",
+        "source/characters/presenter-b/arm-upper.png",
+        "source/characters/presenter-b/arm-lower.png",
+        "source/characters/presenter-b/hand.png",
+        "source/characters/presenter-b/thigh.png",
+        "source/characters/presenter-b/shin.png",
+        "source/characters/presenter-b/foot.png",
+        "source/characters/presenter-b/eyes-open.png",
+        "source/characters/presenter-b/eyes-blink.png",
+        "source/characters/presenter-b/mouth-rest.png",
+        "source/characters/presenter-b/mouth-open.png",
+        "source/characters/presenter-b/mouth-wide.png",
+        "source/characters/presenter-b/mouth-narrow.png",
+        "source/characters/presenter-b/mouth-rounded.png",
+        "source/characters/presenter-b/mouth-tongue.png",
+        "source/characters/presenter-b/mouth-teeth.png",
+        "source/characters/presenter-b/mouth-closed.png",
+        "source/characters/presenter-b/rig.json"
+      ],
+      "thumbnail": "previews/presenter-b.png",
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "id": "starter.idle",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "idle",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/idle.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.talk",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "talk",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/talk.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.listen",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "listen",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/listen.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.point-left",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "point-left",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/point-left.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.point-right",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "point-right",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/point-right.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.nod",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "nod",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/nod.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.shake-head",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "shake-head",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/shake-head.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.wave",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "wave",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/wave.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.think",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "think",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/think.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.surprised",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "surprised",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/surprised.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.walk-in-place",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "walk-in-place",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/walk-in-place.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.sit",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "sit",
+        "preset",
+        "humanoid"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/sit.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.camera-static",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "static"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-static.json"
+      ],
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.camera-slow-push",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "slow-push"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-slow-push.json"
+      ],
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.camera-pull-back",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "pull-back"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-pull-back.json"
+      ],
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.camera-pan-left",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "pan-left"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-pan-left.json"
+      ],
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.camera-pan-right",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "pan-right"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-pan-right.json"
+      ],
+      "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.camera-follow-target",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "follow-target"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-follow-target.json"
+      ],
+      "rightsId": "original-m2-starter-draft"
+    }
+  ],
+  "rights": [
+    {
+      "id": "original-m2-starter-draft",
+      "origin": "original",
+      "creator": "video-ai-engine starter pack generator (pending owner review)",
+      "license": "LicenseRef-OwnerDraftReview",
+      "proof": "rights/approval.txt",
+      "commercialVideo": true,
+      "redistributeSource": false,
+      "redistributeRuntime": false,
+      "attribution": ""
+    }
+  ]
+}

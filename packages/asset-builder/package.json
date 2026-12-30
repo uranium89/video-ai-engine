@@ -1,0 +1,22 @@
+{
+  "name": "@video-ai-engine/asset-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@video-ai-engine/contracts": "workspace:*",
+    "@video-ai-engine/catalog": "workspace:*",
+    "@video-ai-engine/rig": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json --pretty false"
+  }
+}

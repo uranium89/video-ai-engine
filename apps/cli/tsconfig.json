@@ -9,6 +9,7 @@
     { "path": "../../packages/contracts" },
     { "path": "../../packages/timeline" },
     { "path": "../../packages/catalog" },
+    { "path": "../../packages/asset-builder" },
     { "path": "../../packages/speech" },
     { "path": "../../packages/compiler" },
     { "path": "../../packages/export" },

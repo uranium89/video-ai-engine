@@ -1,0 +1,4 @@
+Original M2 Starter Pack Draft
+Date: 2026-12-30
+Origin: Procedurally generated original editorial-flat cutout sprites via scripts/generate-starter-pack.mjs.
+Status: Pending final owner art-style sign-off (Issue 016).

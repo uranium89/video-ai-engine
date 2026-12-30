@@ -13,6 +13,8 @@
   "dependencies": {
     "@video-ai-engine/catalog": "workspace:*",
     "@video-ai-engine/contracts": "workspace:*",
+    "@video-ai-engine/rig": "workspace:*",
+    "@video-ai-engine/templates": "workspace:*",
     "@video-ai-engine/timeline": "workspace:*"
   },
   "scripts": {

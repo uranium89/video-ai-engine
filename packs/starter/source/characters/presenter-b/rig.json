@@ -1,0 +1,24 @@
+{
+  "id": "presenter-b",
+  "skeleton": "starter.humanoid@1.0.0",
+  "expressions": [
+    "neutral",
+    "happy",
+    "concerned",
+    "surprised"
+  ],
+  "mouths": [
+    "rest",
+    "open",
+    "wide",
+    "narrow",
+    "rounded",
+    "tongue",
+    "teeth",
+    "closed"
+  ],
+  "blinkStates": [
+    "open",
+    "blink"
+  ]
+}

@@ -206,6 +206,9 @@ importers:
 
   apps/cli:
     dependencies:
+      '@video-ai-engine/asset-builder':
+        specifier: workspace:*
+        version: link:../../packages/asset-builder
       '@video-ai-engine/catalog':
         specifier: workspace:*
         version: link:../../packages/catalog
@@ -228,6 +231,18 @@ importers:
         specifier: workspace:*
         version: link:../../packages/timeline
 
+  packages/asset-builder:
+    dependencies:
+      '@video-ai-engine/catalog':
+        specifier: workspace:*
+        version: link:../catalog
+      '@video-ai-engine/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@video-ai-engine/rig':
+        specifier: workspace:*
+        version: link:../rig
+
   packages/catalog:
     dependencies:
       '@video-ai-engine/contracts':
@@ -245,6 +260,12 @@ importers:
       '@video-ai-engine/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@video-ai-engine/rig':
+        specifier: workspace:*
+        version: link:../rig
+      '@video-ai-engine/templates':
+        specifier: workspace:*
+        version: link:../templates
       '@video-ai-engine/timeline':
         specifier: workspace:*
         version: link:../timeline
@@ -282,7 +303,25 @@ importers:
         specifier: 1.66.1
         version: 1.66.1
 
+  packages/rig:
+    dependencies:
+      '@video-ai-engine/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@video-ai-engine/timeline':
+        specifier: workspace:*
+        version: link:../timeline
+
   packages/speech:
+    dependencies:
+      '@video-ai-engine/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@video-ai-engine/timeline':
+        specifier: workspace:*
+        version: link:../timeline
+
+  packages/templates:
     dependencies:
       '@video-ai-engine/contracts':
         specifier: workspace:*
