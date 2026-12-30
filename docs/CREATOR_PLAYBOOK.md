@@ -55,3 +55,33 @@ Every render export directory includes `NOTICES.txt` generated automatically fro
 - Ensure no rights entry carries `DRAFT` / `LicenseRef-OwnerDraftReview` status.
 - Run `node scripts/audit-release.mjs --strict` to verify dependency pins, SBOM coverage, pack hashes, and finalized rights metadata.
 - Keep `output.mp4`, `mix.wav`, `captions.srt`, `receipt.json`, and `NOTICES.txt` together for full provenance.
+
+
+
+## 5. Example Prompt
+
+Create a video in this repository using the asset-first workflow.
+
+Topic: <e.g., "How SHA-256 content addressing works">
+Audience: <e.g., junior software engineers>
+Target duration: <e.g., 45-60 seconds>
+Output directory: out/<project-name>
+Speech mode: offline mock (do not call Azure Speech unless I explicitly ask)
+
+Instructions:
+1. Read docs/CREATOR_PLAYBOOK.md, docs/DSL.md, and docs/schemas/project.schema.json first.
+2. Query the approved assets in packs/starter before authoring anything:
+   pnpm exec tsx apps/cli/src/index.ts assets list --pack packs/starter --json
+   Do NOT invent asset IDs, motions, cameras, or props that are not in the catalog.
+3. Run `init` (or create out/<project-name>/project.json) and author a concise, structured script using the built-in scene templates. Keep text concise and within the 5% safe area.
+4. Run the full pipeline in order using `--json`:
+   - validate: pnpm exec tsx apps/cli/src/index.ts validate out/<project-name>/project.json --pack packs/starter --json
+   - prepare:  pnpm exec tsx apps/cli/src/index.ts prepare out/<project-name>/project.json --pack packs/starter --json
+   - lock:     pnpm exec tsx apps/cli/src/index.ts lock out/<project-name>/project.json --pack packs/starter --json
+   - render:   pnpm exec tsx apps/cli/src/index.ts render <lock-path> --out out/<project-name>/render --json
+   If any step fails, fix project.json (not the engine code) and re-run from validate.
+5. Report:
+   - Scene-by-scene summary (template, duration, narration, assets used)
+   - Exact commands run and pass/fail results
+   - Output artifact paths (MP4, WAV, SRT, receipt.json, NOTICES.txt)
+   - Any missing tools/browsers or warnings (e.g., FFmpeg/Chrome/draft rights)

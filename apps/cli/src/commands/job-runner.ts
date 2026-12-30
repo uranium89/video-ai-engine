@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -176,31 +177,73 @@ export function loadAndVerifyLock(
   return { ok: true, lock, assetFiles, rightsRecords };
 }
 
-function loadOfflineAudioAndSrt(
+function buildSpeechCacheHashIndex(absCache: string): Map<string, string> {
+  const index = new Map<string, string>();
+  if (!existsSync(absCache)) return index;
+
+  for (const name of readdirSync(absCache)) {
+    if (!name.endsWith('.json')) continue;
+    const base = name.slice(0, -5);
+    const wavPath = join(absCache, `${base}.wav`);
+    if (!existsSync(wavPath)) continue;
+    try {
+      const meta = JSON.parse(readFileSync(join(absCache, name), 'utf8')) as {
+        pcmHash?: unknown;
+      };
+      if (typeof meta.pcmHash === 'string' && meta.pcmHash.length > 0 && !index.has(meta.pcmHash)) {
+        index.set(meta.pcmHash, wavPath);
+      }
+    } catch {
+      // Ignore unrelated or corrupt JSON files in the cache directory.
+    }
+  }
+  return index;
+}
+
+export function loadOfflineAudioAndSrt(
   lock: ProjectLock,
   cacheDir: string,
 ): { readonly wav: Uint8Array; readonly srt: string; readonly totalSamples: number } {
   const placedClips: PlacedAudioClip[] = [];
   const totalSamples = totalSamplesForFrames(lock.totalFrames, lock.profile.fps);
   const absCache = resolve(cacheDir);
+  const sceneStartById = new Map<string, number>();
+  for (const scene of lock.scenes) {
+    sceneStartById.set(scene.id, scene.globalStartFrame);
+  }
+  let hashIndex: Map<string, string> | null = null;
 
   for (const sp of lock.speech) {
-    const wavPath = join(absCache, `${sp.key}.wav`);
-    let resolvedWav: Buffer | null = null;
-    if (existsSync(wavPath)) {
-      resolvedWav = readFileSync(wavPath);
-    } else if (existsSync(absCache)) {
-      // Fallback: match by pcmHash in cached metadata files (offline only, never calls TTS).
-      const byHash = join(absCache, `${sp.pcmHash}.wav`);
-      if (existsSync(byHash)) {
-        resolvedWav = readFileSync(byHash);
-      }
+    const directCandidates = [
+      join(absCache, `${sp.key}.wav`),
+      join(absCache, `${sp.pcmHash}.wav`),
+    ];
+    let resolvedPath = directCandidates.find((p) => existsSync(p)) ?? null;
+    if (resolvedPath === null) {
+      // FrozenSpeechCache stores WAVs by request cacheKey with pcmHash in sibling JSON metadata.
+      hashIndex ??= buildSpeechCacheHashIndex(absCache);
+      resolvedPath = hashIndex.get(sp.pcmHash) ?? null;
     }
-    if (resolvedWav !== null) {
-      const decoded = decodeMonoWav(resolvedWav);
-      const startSample = frameToSampleFloor(sp.startFrame, lock.profile.fps);
-      placedClips.push({ startSample, samples: decoded.samples });
+    if (resolvedPath === null) {
+      throw new Error(
+        `Missing cached speech audio for "${sp.key}" (pcmHash ${sp.pcmHash}) in ${absCache}. Run "prepare" first or pass --cache-dir.`,
+      );
     }
+
+    const resolvedWav = readFileSync(resolvedPath);
+    const actualHash = createHash('sha256').update(resolvedWav).digest('hex');
+    if (actualHash !== sp.pcmHash) {
+      throw new Error(
+        `Cached speech audio hash mismatch for "${sp.key}": expected ${sp.pcmHash}, got ${actualHash}.`,
+      );
+    }
+
+    const decoded = decodeMonoWav(resolvedWav);
+    const sceneId = sp.key.split(':')[0] ?? '';
+    const sceneGlobalStart = sceneStartById.get(sceneId) ?? 0;
+    const globalStartFrame = sceneGlobalStart + sp.startFrame;
+    const startSample = frameToSampleFloor(globalStartFrame, lock.profile.fps);
+    placedClips.push({ startSample, samples: decoded.samples });
   }
 
   const wav = mixMonoToStereoWav(placedClips, totalSamples);

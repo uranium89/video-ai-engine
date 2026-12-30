@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@video-ai-engine/contracts": "workspace:*",
-    "@video-ai-engine/timeline": "workspace:*"
+    "@video-ai-engine/timeline": "workspace:*",
+    "microsoft-cognitiveservices-speech-sdk": "1.53.0"
   },
   "scripts": {
     "build": "tsc -b tsconfig.json",
