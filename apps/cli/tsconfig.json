@@ -7,7 +7,12 @@
   },
   "references": [
     { "path": "../../packages/contracts" },
-    { "path": "../../packages/export" }
+    { "path": "../../packages/timeline" },
+    { "path": "../../packages/catalog" },
+    { "path": "../../packages/speech" },
+    { "path": "../../packages/compiler" },
+    { "path": "../../packages/export" },
+    { "path": "../../packages/renderer" }
   ],
   "include": ["src/**/*.ts"],
   "exclude": ["src/**/*.test.ts"]

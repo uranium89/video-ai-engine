@@ -1,5 +1,8 @@
 import { EXIT_CODES } from '@video-ai-engine/contracts';
+import { runAssetsCommand } from './commands/assets.js';
 import { runDoctor } from './commands/doctor.js';
+import { runRenderSliceCommand } from './commands/render-slice.js';
+import { runValidateCommand } from './commands/validate.js';
 
 function formatHumanDoctor(report: Awaited<ReturnType<typeof runDoctor>>): string {
   const memGb = (report.os.totalMemoryBytes / 1024 ** 3).toFixed(1);
@@ -35,8 +38,23 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === 'validate') {
+    process.exitCode = runValidateCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
+  if (command === 'assets') {
+    process.exitCode = runAssetsCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
+  if (command === 'render-slice') {
+    process.exitCode = await runRenderSliceCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
   process.stderr.write(
-    `Unknown command: ${command ?? '(none)'}. Available M0 commands: doctor [--json]\n`,
+    `Unknown command: ${command ?? '(none)'}. Available commands: doctor, validate, assets, render-slice\n`,
   );
   process.exitCode = EXIT_CODES.VALIDATION;
 }

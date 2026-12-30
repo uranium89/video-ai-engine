@@ -8,8 +8,13 @@
     "video": "./dist/index.js"
   },
   "dependencies": {
+    "@video-ai-engine/catalog": "workspace:*",
+    "@video-ai-engine/compiler": "workspace:*",
     "@video-ai-engine/contracts": "workspace:*",
-    "@video-ai-engine/export": "workspace:*"
+    "@video-ai-engine/export": "workspace:*",
+    "@video-ai-engine/renderer": "workspace:*",
+    "@video-ai-engine/speech": "workspace:*",
+    "@video-ai-engine/timeline": "workspace:*"
   },
   "scripts": {
     "build": "tsc -b tsconfig.json",

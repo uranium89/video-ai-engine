@@ -1,0 +1,7 @@
+{
+  "id": "starter.talk",
+  "version": "1.0.0",
+  "skeleton": "starter.humanoid@1.0.0",
+  "loop": "repeat",
+  "note": "M1 placeholder talk bob/breath metadata."
+}

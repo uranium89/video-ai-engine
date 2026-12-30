@@ -1,0 +1,5 @@
+Original M1 Placeholder Seed Art Approval
+Date: 2026-12-30
+Origin: Procedurally generated original geometric rasters via scripts/generate-seed-pack.mjs.
+Status: Test-only placeholder for Milestone M1 vertical slice (Issue 011).
+Replace with owner-approved production starter pack art in M2 (Issue 016).

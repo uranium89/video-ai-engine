@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "starter",
+  "version": "1.0.0",
+  "dependencies": [],
+  "assets": [
+    {
+      "id": "starter.studio",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "studio",
+        "dark",
+        "editorial"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/studio.png"
+      ],
+      "rightsId": "original-m1-placeholder",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.finance-grid",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "finance",
+        "grid",
+        "chart"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/finance-grid.png"
+      ],
+      "rightsId": "original-m1-placeholder",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "starter.presenter-a",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "presenter",
+        "human",
+        "placeholder"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/characters/presenter-a/body.png"
+      ],
+      "thumbnail": "previews/presenter-a.png",
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m1-placeholder",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "id": "starter.talk",
+      "version": "1.0.0",
+      "kind": "motion",
+      "tags": [
+        "talk",
+        "loop",
+        "presenter"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/motions/talk.json"
+      ],
+      "skeleton": "starter.humanoid@1.0.0",
+      "rightsId": "original-m1-placeholder"
+    },
+    {
+      "id": "starter.camera-static",
+      "version": "1.0.0",
+      "kind": "effect",
+      "tags": [
+        "camera",
+        "static"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/effects/camera-static.json"
+      ],
+      "rightsId": "original-m1-placeholder"
+    }
+  ],
+  "rights": [
+    {
+      "id": "original-m1-placeholder",
+      "origin": "original",
+      "creator": "video-ai-engine local seed generator",
+      "license": "LicenseRef-M1Placeholder",
+      "proof": "rights/approval.txt",
+      "commercialVideo": true,
+      "redistributeSource": true,
+      "redistributeRuntime": true,
+      "attribution": ""
+    }
+  ]
+}

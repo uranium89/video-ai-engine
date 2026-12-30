@@ -8,11 +8,16 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./spike/slice-runner.js": {
+      "types": "./dist/spike/slice-runner.d.ts",
+      "default": "./dist/spike/slice-runner.js"
     }
   },
   "dependencies": {
     "@video-ai-engine/contracts": "workspace:*",
     "@video-ai-engine/export": "workspace:*",
+    "@video-ai-engine/timeline": "workspace:*",
     "pixi.js": "8.24.0",
     "playwright": "1.66.1"
   },
