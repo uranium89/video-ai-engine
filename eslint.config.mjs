@@ -9,8 +9,10 @@ const browserSafeGlobs = [
 ];
 
 const nodeOnlyExceptions = [
-  // Node-side Playwright host spike lives under src/spike/
+  // Node-side Playwright host spike, worker, and preview server
   'packages/renderer/src/spike/**/*.ts',
+  'packages/renderer/src/worker/**/*.ts',
+  'packages/renderer/src/preview/**/*.ts',
 ];
 
 export default tseslint.config(

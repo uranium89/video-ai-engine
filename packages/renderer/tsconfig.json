@@ -9,6 +9,7 @@
   "references": [
     { "path": "../contracts" },
     { "path": "../export" },
+    { "path": "../rig" },
     { "path": "../timeline" }
   ],
   "include": ["src/**/*.ts"],

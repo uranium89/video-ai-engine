@@ -1,6 +1,7 @@
 import type { Frame } from '@video-ai-engine/contracts';
 
 export * from './stage/evaluator.js';
+export * from './stage/locked-evaluator.js';
 
 export interface SpikeCardState {
   readonly frame: Frame;

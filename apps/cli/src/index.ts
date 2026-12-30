@@ -1,9 +1,14 @@
 import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { runAssetsCommand } from './commands/assets.js';
+import { runCancelCommand } from './commands/cancel.js';
 import { runDoctor } from './commands/doctor.js';
+import { runInitCommand } from './commands/init.js';
 import { runLockCommand } from './commands/lock.js';
 import { runPrepareCommand } from './commands/prepare.js';
+import { runPreviewCommand } from './commands/preview.js';
+import { runRenderCommand } from './commands/render.js';
 import { runRenderSliceCommand } from './commands/render-slice.js';
+import { runResumeCommand } from './commands/resume.js';
 import { runValidateCommand } from './commands/validate.js';
 
 function formatHumanDoctor(report: Awaited<ReturnType<typeof runDoctor>>): string {
@@ -60,13 +65,38 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === 'init') {
+    process.exitCode = runInitCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
+  if (command === 'preview') {
+    process.exitCode = await runPreviewCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
+  if (command === 'render') {
+    process.exitCode = await runRenderCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
+  if (command === 'resume') {
+    process.exitCode = await runResumeCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
+  if (command === 'cancel') {
+    process.exitCode = runCancelCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
   if (command === 'render-slice') {
     process.exitCode = await runRenderSliceCommand(args.slice(1), jsonFlag);
     return;
   }
 
   process.stderr.write(
-    `Unknown command: ${command ?? '(none)'}. Available commands: doctor, validate, assets, prepare, lock, render-slice\n`,
+    `Unknown command: ${command ?? '(none)'}. Available commands: doctor, init, assets, validate, prepare, lock, preview, render, resume, cancel, render-slice\n`,
   );
   process.exitCode = EXIT_CODES.VALIDATION;
 }

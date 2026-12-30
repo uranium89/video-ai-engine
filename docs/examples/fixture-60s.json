@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "id": "m4-fixture-60s",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "seed": 42,
+  "scenes": [
+    {
+      "id": "s01-title",
+      "durationFrames": 180,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 180,
+        "from": { "center": [960, 540], "zoom": 1 },
+        "to": { "center": [960, 540], "zoom": 1.06 }
+      },
+      "transition": { "kind": "cut", "durationFrames": 0 },
+      "content": {
+        "kind": "title",
+        "heading": "Deterministic Video Engine",
+        "body": "60-second 1080p30 M4 reliability fixture"
+      }
+    },
+    {
+      "id": "s02-presenter",
+      "durationFrames": 360,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [440, 980],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 360
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 360
+        }
+      ],
+      "speech": [
+        {
+          "actor": "host",
+          "voice": "en-US-AndrewNeural",
+          "locale": "en-US",
+          "text": "Welcome to our sixty second reliability test with chunked export and offline preview.",
+          "lipSync": true,
+          "startFrame": 15,
+          "durationFrames": 330
+        }
+      ],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 360,
+        "from": { "center": [960, 540], "zoom": 1 },
+        "to": { "center": [960, 540], "zoom": 1 }
+      },
+      "transition": { "kind": "crossfade", "durationFrames": 18 },
+      "content": {
+        "kind": "presenter",
+        "heading": "Locked & Reproducible",
+        "body": "Every frame is a pure function of the compiled lock."
+      }
+    },
+    {
+      "id": "s03-dialogue",
+      "durationFrames": 360,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [420, 980],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [1500, 980],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 180
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 180,
+          "durationFrames": 180
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 360
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 360
+        }
+      ],
+      "speech": [
+        {
+          "actor": "alice",
+          "voice": "en-US-AndrewNeural",
+          "locale": "en-US",
+          "text": "How does crash recovery work during export?",
+          "lipSync": true,
+          "startFrame": 15,
+          "durationFrames": 150
+        },
+        {
+          "actor": "bob",
+          "voice": "en-US-AndrewNeural",
+          "locale": "en-US",
+          "text": "Chunks commit atomically with SHA-256 verification.",
+          "lipSync": true,
+          "startFrame": 185,
+          "durationFrames": 160
+        }
+      ],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 360,
+        "from": { "center": [920, 540], "zoom": 1 },
+        "to": { "center": [1000, 540], "zoom": 1 }
+      },
+      "transition": { "kind": "slide-left", "durationFrames": 15 },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Atomic Recovery"
+      }
+    },
+    {
+      "id": "s04-chart",
+      "durationFrames": 300,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 300,
+        "from": { "center": [960, 540], "zoom": 1.05 },
+        "to": { "center": [960, 540], "zoom": 1 }
+      },
+      "transition": { "kind": "fade", "durationFrames": 15 },
+      "content": {
+        "kind": "chart",
+        "heading": "Sample Quarterly Output",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          { "label": "Q1", "value": 12 },
+          { "label": "Q2", "value": 19 },
+          { "label": "Q3", "value": 24 },
+          { "label": "Q4", "value": 31 }
+        ]
+      }
+    },
+    {
+      "id": "s05-comparison",
+      "durationFrames": 300,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 300,
+        "from": { "center": [960, 540], "zoom": 1 },
+        "to": { "center": [960, 540], "zoom": 1 }
+      },
+      "transition": { "kind": "wipe", "durationFrames": 18 },
+      "content": {
+        "kind": "comparison",
+        "heading": "Pipeline Guarantees",
+        "items": [
+          { "label": "Unverified", "value": 0, "unit": "%" },
+          { "label": "Verified M4", "value": 100, "unit": "%" }
+        ]
+      }
+    },
+    {
+      "id": "s06-diagram",
+      "durationFrames": 300,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 300,
+        "from": { "center": [960, 540], "zoom": 1 },
+        "to": { "center": [960, 540], "zoom": 1 }
+      },
+      "transition": { "kind": "crossfade", "durationFrames": 15 },
+      "content": {
+        "kind": "diagram",
+        "heading": "Offline Architecture",
+        "nodes": [
+          { "id": "lock", "label": "Project Lock" },
+          { "id": "chunks", "label": "PNG Chunks" },
+          { "id": "mp4", "label": "Verified MP4" }
+        ],
+        "edges": [
+          { "from": "lock", "to": "chunks", "label": "render" },
+          { "from": "chunks", "to": "mp4", "label": "encode" }
+        ]
+      }
+    }
+  ]
+}

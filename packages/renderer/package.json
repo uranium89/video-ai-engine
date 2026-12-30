@@ -12,11 +12,20 @@
     "./spike/slice-runner.js": {
       "types": "./dist/spike/slice-runner.d.ts",
       "default": "./dist/spike/slice-runner.js"
+    },
+    "./worker/render-worker.js": {
+      "types": "./dist/worker/render-worker.d.ts",
+      "default": "./dist/worker/render-worker.js"
+    },
+    "./preview/server.js": {
+      "types": "./dist/preview/server.d.ts",
+      "default": "./dist/preview/server.js"
     }
   },
   "dependencies": {
     "@video-ai-engine/contracts": "workspace:*",
     "@video-ai-engine/export": "workspace:*",
+    "@video-ai-engine/rig": "workspace:*",
     "@video-ai-engine/timeline": "workspace:*",
     "pixi.js": "8.24.0",
     "playwright": "1.66.1"

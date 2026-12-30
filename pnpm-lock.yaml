@@ -293,6 +293,9 @@ importers:
       '@video-ai-engine/export':
         specifier: workspace:*
         version: link:../export
+      '@video-ai-engine/rig':
+        specifier: workspace:*
+        version: link:../rig
       '@video-ai-engine/timeline':
         specifier: workspace:*
         version: link:../timeline
