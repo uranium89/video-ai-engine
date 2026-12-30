@@ -7,14 +7,23 @@ import {
   parseAndValidateProjectJson,
   type FrozenSpeech,
 } from '@video-ai-engine/contracts';
-import { FrozenSpeechCache, MockSpeechProvider } from '@video-ai-engine/speech';
+import {
+  AzureProviderError,
+  AzureSpeechProvider,
+  FrozenSpeechCache,
+  MockSpeechProvider,
+  SsmlValidationError,
+} from '@video-ai-engine/speech';
 import { getFlagValue } from './validate.js';
 
-export function runLockCommand(args: readonly string[], jsonFlag: boolean): number {
+export async function runLockCommand(
+  args: readonly string[],
+  jsonFlag: boolean,
+): Promise<number> {
   const projectFile = args.find((a) => !a.startsWith('-'));
   if (!projectFile) {
     process.stderr.write(
-      'Usage: video lock <project.json> --out <project.lock.json> [--pack <dir>] [--provider mock] [--json]\n',
+      'Usage: video lock <project.json> --out <project.lock.json> [--pack <dir>] [--provider mock|azure] [--cache-dir .cache/speech] [--json]\n',
     );
     return EXIT_CODES.VALIDATION;
   }
@@ -22,9 +31,12 @@ export function runLockCommand(args: readonly string[], jsonFlag: boolean): numb
   const outPath = resolve(getFlagValue(args, '--out') ?? 'out/project.lock.json');
   const packDir = resolve(getFlagValue(args, '--pack') ?? 'packs/starter');
   const providerName = getFlagValue(args, '--provider') ?? 'mock';
+  const cacheDir = resolve(getFlagValue(args, '--cache-dir') ?? '.cache/speech');
 
-  if (providerName !== 'mock') {
-    process.stderr.write(`Unsupported provider "${providerName}" in M2. Use --provider mock.\n`);
+  if (providerName !== 'mock' && providerName !== 'azure') {
+    process.stderr.write(
+      `Unsupported provider "${providerName}". Use --provider mock or --provider azure.\n`,
+    );
     return EXIT_CODES.PROVIDER_FAILURE;
   }
 
@@ -53,27 +65,52 @@ export function runLockCommand(args: readonly string[], jsonFlag: boolean): numb
     return EXIT_CODES.VALIDATION;
   }
 
-  const cache = new FrozenSpeechCache(resolve('.cache/speech'));
-  const provider = new MockSpeechProvider();
+  const cache = new FrozenSpeechCache(cacheDir);
   const preparedSpeech: Record<string, FrozenSpeech> = {};
   const controller = new AbortController();
 
-  for (const scene of project.scenes) {
-    for (let i = 0; i < scene.speech.length; i++) {
-      const sp = scene.speech[i];
-      if (sp === undefined) continue;
-      const entry = cache.prepareMock(
-        {
+  try {
+    const mockProvider = providerName === 'mock' ? new MockSpeechProvider() : undefined;
+    const azureProvider =
+      providerName === 'azure' ? new AzureSpeechProvider({ maxCharacters: 20_000 }) : undefined;
+
+    for (const scene of project.scenes) {
+      for (let i = 0; i < scene.speech.length; i++) {
+        const sp = scene.speech[i];
+        if (sp === undefined) continue;
+        const req = {
           voice: sp.voice,
           locale: sp.locale,
           text: sp.text,
           lipSync: sp.lipSync,
-        },
-        provider,
-        { maxCharacters: 20_000, signal: controller.signal },
-      );
-      preparedSpeech[`${scene.id}:${i}`] = entry.metadata;
+        };
+        const entry =
+          azureProvider !== undefined
+            ? await cache.prepareAzure(req, azureProvider, {
+                maxCharacters: 20_000,
+                signal: controller.signal,
+              })
+            : cache.prepareMock(req, mockProvider, {
+                maxCharacters: 20_000,
+                signal: controller.signal,
+              });
+        preparedSpeech[`${scene.id}:${i}`] = entry.metadata;
+      }
     }
+  } catch (err: unknown) {
+    if (err instanceof SsmlValidationError) {
+      process.stderr.write(`[${err.code}] ${err.message}\n`);
+      return err.code === 'VOICE_UNSUPPORTED'
+        ? EXIT_CODES.PROVIDER_FAILURE
+        : EXIT_CODES.VALIDATION;
+    }
+    if (err instanceof AzureProviderError) {
+      process.stderr.write(`[${err.code}] ${err.message}\n`);
+      return err.code === 'MISSING_DEPENDENCY'
+        ? EXIT_CODES.MISSING_DEPENDENCY
+        : EXIT_CODES.PROVIDER_FAILURE;
+    }
+    throw err;
   }
 
   try {

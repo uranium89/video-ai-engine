@@ -49,6 +49,37 @@ export interface SpeechProvider {
   synthesize(request: SpeechRequest, signal: AbortSignal): Promise<FrozenSpeech>;
 }
 
+/**
+ * Redacted synthesis metadata receipt (never contains credentials or secrets).
+ * Traces to BR-M3-002.
+ */
+export interface SpeechSynthesisReceipt {
+  readonly provider: string;
+  readonly region?: string;
+  readonly cacheKey: string;
+  readonly normalizerVersion: string;
+  readonly ssmlHash: string;
+  readonly pcmHash: string;
+  readonly sampleRate: 48000;
+  readonly channels: 1;
+  readonly sampleCount: number;
+  readonly wordCount: number;
+  readonly visemeCount: number;
+  readonly cacheHit: boolean;
+  readonly degradedLipSync: boolean;
+  readonly timestamp: string;
+}
+
+/**
+ * Frame-aligned caption cue shared between lock compilation and SRT export.
+ * Traces to BR-M3-005 and BR-M3-007.
+ */
+export interface CaptionCue {
+  readonly startFrame: number;
+  readonly endFrame: number;
+  readonly text: string;
+}
+
 export interface CompiledProject {
   readonly version: 1;
   readonly lockHash: string;

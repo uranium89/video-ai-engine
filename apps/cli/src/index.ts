@@ -2,6 +2,7 @@ import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { runAssetsCommand } from './commands/assets.js';
 import { runDoctor } from './commands/doctor.js';
 import { runLockCommand } from './commands/lock.js';
+import { runPrepareCommand } from './commands/prepare.js';
 import { runRenderSliceCommand } from './commands/render-slice.js';
 import { runValidateCommand } from './commands/validate.js';
 
@@ -49,8 +50,13 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (command === 'prepare') {
+    process.exitCode = await runPrepareCommand(args.slice(1), jsonFlag);
+    return;
+  }
+
   if (command === 'lock') {
-    process.exitCode = runLockCommand(args.slice(1), jsonFlag);
+    process.exitCode = await runLockCommand(args.slice(1), jsonFlag);
     return;
   }
 
@@ -60,7 +66,7 @@ async function main(): Promise<void> {
   }
 
   process.stderr.write(
-    `Unknown command: ${command ?? '(none)'}. Available commands: doctor, validate, assets, lock, render-slice\n`,
+    `Unknown command: ${command ?? '(none)'}. Available commands: doctor, validate, assets, prepare, lock, render-slice\n`,
   );
   process.exitCode = EXIT_CODES.VALIDATION;
 }

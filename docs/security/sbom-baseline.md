@@ -31,6 +31,12 @@ Date: 2026-12-30 | Milestone: M0 (Issue 002)
 | `pnpm` | `12.31.0` | MIT |
 | `ffmpeg` / `ffprobe` | `9.1` (`/opt/homebrew/bin`) | Built with `--enable-gpl --enable-libx264 --enable-videotoolbox --enable-audiotoolbox --enable-neon`. External process invocation only; review distribution obligations before shipping any bundle. |
 
+## Optional Live-Only Dependencies (Not Installed in Offline Baseline)
+
+| Package | License | Upstream Homepage | Purpose |
+|---|---|---|---|
+| `microsoft-cognitiveservices-speech-sdk` | MIT (SDK only; Azure commercial terms separate) | https://github.com/microsoft/cognitive-services-speech-sdk-js | Loaded dynamically by `AzureSpeechProvider` when running opt-in live Azure synthesis outside offline CI. Pin an exact version in `packages/speech/package.json` when enabled. |
+
 ## Prohibited Dependencies (Enforced by `scripts/check-deps.mjs`)
 
 - `remotion`, `@remotion/*` (out of scope per PRD/ARCHITECTURE)

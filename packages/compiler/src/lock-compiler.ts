@@ -24,7 +24,7 @@ import {
   TEMPLATE_EXPANDER_VERSION,
   TemplateOverflowError,
 } from '@video-ai-engine/templates';
-import { eventFrame, frameToSampleFloor } from '@video-ai-engine/timeline';
+import { frameToSampleFloor, groupWordsIntoCaptions } from '@video-ai-engine/timeline';
 import { validateProjectSemantics } from './semantic.js';
 
 export const LOCK_COMPILER_VERSION = '1.0.0' as const;
@@ -49,32 +49,7 @@ function buildCaptionSpans(
   speech: FrozenSpeech | undefined,
   fallbackText: string,
 ): LockedCaptionSpan[] {
-  if (speech === undefined || speech.words.length === 0) {
-    return [{ startFrame: clipStartFrame, endFrame: clipEndFrame, text: fallbackText }];
-  }
-  const groupSize = 5;
-  const spans: LockedCaptionSpan[] = [];
-  for (let i = 0; i < speech.words.length; i += groupSize) {
-    const group = speech.words.slice(i, i + groupSize);
-    const first = group[0];
-    const last = group[group.length - 1];
-    if (first === undefined || last === undefined) continue;
-    const startFrame = Math.min(clipEndFrame - 1, eventFrame(clipStartFrame, first.offsetTicks, fps));
-    const endTicks = last.offsetTicks + last.durationTicks;
-    const rawEnd = eventFrame(clipStartFrame, endTicks, fps);
-    const nextGroupFirst = speech.words[i + groupSize];
-    const nextStart =
-      nextGroupFirst !== undefined
-        ? eventFrame(clipStartFrame, nextGroupFirst.offsetTicks, fps)
-        : clipEndFrame;
-    const endFrame = Math.max(startFrame + 1, Math.min(clipEndFrame, Math.max(rawEnd, nextStart)));
-    spans.push({
-      startFrame,
-      endFrame,
-      text: group.map((w) => w.text).join(' '),
-    });
-  }
-  return spans;
+  return groupWordsIntoCaptions(clipStartFrame, clipEndFrame, fps, speech, fallbackText);
 }
 
 function mergeMouthSchedules(schedules: readonly (readonly LockedMouthKey[])[]): LockedMouthKey[] {
