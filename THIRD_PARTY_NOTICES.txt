@@ -1,4 +1,4 @@
-PixiJS AI Video Engine — Third-Party Notices (M0 Baseline, 2026-12-30)
+PixiJS AI Video Engine — Third-Party Notices (M5 Release Candidate Baseline, 2026-12-30)
 
 This repository uses the following pinned direct npm dependencies (see docs/security/sbom-baseline.md and pnpm-lock.yaml for exact transitive tree):
 

@@ -323,6 +323,7 @@ export async function startPreviewServer(
     port: addr.port,
     token,
     close(): Promise<void> {
+      server.closeAllConnections();
       return new Promise((resolveClose) => server.close(() => resolveClose()));
     },
   };

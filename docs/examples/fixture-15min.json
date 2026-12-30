@@ -1,0 +1,2953 @@
+{
+  "schemaVersion": 1,
+  "id": "m5-fixture-15min",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "seed": 2026,
+  "scenes": [
+    {
+      "id": "s01-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 01",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s02-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 02: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s03-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 03: Dialogue"
+      }
+    },
+    {
+      "id": "s04-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 04: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 13
+          },
+          {
+            "label": "Q2",
+            "value": 21
+          },
+          {
+            "label": "Q3",
+            "value": 25
+          },
+          {
+            "label": "Q4",
+            "value": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 05: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 06: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s07-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 07",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s08-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.wave@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 08: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s09-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 09: Dialogue"
+      }
+    },
+    {
+      "id": "s10-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 10: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 19
+          },
+          {
+            "label": "Q2",
+            "value": 27
+          },
+          {
+            "label": "Q3",
+            "value": 31
+          },
+          {
+            "label": "Q4",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "s11-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 11: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s12-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 12: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s13-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 13",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s14-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 14: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s15-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 15: Dialogue"
+      }
+    },
+    {
+      "id": "s16-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 16: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 10
+          },
+          {
+            "label": "Q2",
+            "value": 23
+          },
+          {
+            "label": "Q3",
+            "value": 25
+          },
+          {
+            "label": "Q4",
+            "value": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 17: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s18-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 18: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s19-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 19",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s20-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.wave@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 20: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s21-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 21: Dialogue"
+      }
+    },
+    {
+      "id": "s22-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 22: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 16
+          },
+          {
+            "label": "Q2",
+            "value": 19
+          },
+          {
+            "label": "Q3",
+            "value": 31
+          },
+          {
+            "label": "Q4",
+            "value": 34
+          }
+        ]
+      }
+    },
+    {
+      "id": "s23-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 23: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s24-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 24: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s25-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 25",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s26-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 26: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s27-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 27: Dialogue"
+      }
+    },
+    {
+      "id": "s28-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 28: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 22
+          },
+          {
+            "label": "Q2",
+            "value": 25
+          },
+          {
+            "label": "Q3",
+            "value": 25
+          },
+          {
+            "label": "Q4",
+            "value": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "s29-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 29: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s30-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 30: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s31-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 31",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s32-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.wave@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 32: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s33-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 33: Dialogue"
+      }
+    },
+    {
+      "id": "s34-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 34: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 13
+          },
+          {
+            "label": "Q2",
+            "value": 21
+          },
+          {
+            "label": "Q3",
+            "value": 31
+          },
+          {
+            "label": "Q4",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "s35-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 35: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s36-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 36: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s37-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 37",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s38-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 38: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s39-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 39: Dialogue"
+      }
+    },
+    {
+      "id": "s40-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 40: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 19
+          },
+          {
+            "label": "Q2",
+            "value": 27
+          },
+          {
+            "label": "Q3",
+            "value": 25
+          },
+          {
+            "label": "Q4",
+            "value": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "s41-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 41: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s42-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 42: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s43-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 43",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s44-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.wave@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 44: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    },
+    {
+      "id": "s45-dialogue",
+      "durationFrames": 540,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "alice",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            420,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        },
+        {
+          "id": "bob",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            1500,
+            980
+          ],
+          "scale": 0.78,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "alice",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 270
+        },
+        {
+          "actor": "bob",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 270,
+          "durationFrames": 270
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "alice",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        },
+        {
+          "actor": "bob",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pull-back@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Scene 45: Dialogue"
+      }
+    },
+    {
+      "id": "s46-chart",
+      "durationFrames": 540,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-left@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-left",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Scene 46: Throughput",
+        "yLabel": "Frames",
+        "unit": "k",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Q1",
+            "value": 10
+          },
+          {
+            "label": "Q2",
+            "value": 23
+          },
+          {
+            "label": "Q3",
+            "value": 31
+          },
+          {
+            "label": "Q4",
+            "value": 34
+          }
+        ]
+      }
+    },
+    {
+      "id": "s47-comparison",
+      "durationFrames": 540,
+      "template": "comparison",
+      "background": "starter.classroom@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-pan-right@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "slide-right",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Scene 47: Comparison",
+        "items": [
+          {
+            "label": "Baseline",
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "label": "Target",
+            "value": 95,
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s48-diagram",
+      "durationFrames": 540,
+      "template": "diagram",
+      "background": "starter.city@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-follow-target@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "wipe",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Scene 48: Pipeline",
+        "nodes": [
+          {
+            "id": "in",
+            "label": "Lock"
+          },
+          {
+            "id": "mid",
+            "label": "Chunks"
+          },
+          {
+            "id": "out",
+            "label": "MP4"
+          }
+        ],
+        "edges": [
+          {
+            "from": "in",
+            "to": "mid",
+            "label": "render"
+          },
+          {
+            "from": "mid",
+            "to": "out",
+            "label": "encode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s49-title",
+      "durationFrames": 540,
+      "template": "title",
+      "background": "starter.abstract-tech@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.05
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chapter 49",
+        "body": "15-minute synthetic stress fixture (27,000 frames @ 30fps)"
+      }
+    },
+    {
+      "id": "s50-presenter",
+      "durationFrames": 540,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-b@1.0.0",
+          "position": [
+            440,
+            980
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "neutral",
+          "startFrame": 0,
+          "durationFrames": 540
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 540,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "fade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Scene 50: Presenter",
+        "body": "Synthetic 15-minute stress benchmark scene."
+      }
+    }
+  ]
+}

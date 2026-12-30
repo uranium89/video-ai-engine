@@ -20,6 +20,7 @@ import {
 } from '@video-ai-engine/contracts';
 import {
   acquireJobLock,
+  buildRenderNotices,
   checkDiskSpaceForFrames,
   CHUNKS_DIRNAME,
   commitChunk,
@@ -36,6 +37,7 @@ import {
   verifyMp4,
   writeJobJournal,
   type JobJournal,
+  type NoticeRightsRecord,
   type RenderReceipt,
   type VideoEncoder,
 } from '@video-ai-engine/export';
@@ -52,6 +54,7 @@ export interface LoadVerifiedLockResult {
   readonly ok: true;
   readonly lock: ProjectLock;
   readonly assetFiles: Record<string, string>;
+  readonly rightsRecords: NoticeRightsRecord[];
 }
 
 export interface LoadVerifiedLockError {
@@ -123,6 +126,7 @@ export function loadAndVerifyLock(
   }
 
   const assetFiles: Record<string, string> = {};
+  const rightsRecords: NoticeRightsRecord[] = [];
   for (const asset of lock.assets) {
     const entry = loaded.registry.resolve(asset.ref);
     if (!entry) {
@@ -155,9 +159,21 @@ export function loadAndVerifyLock(
     if (filePath.endsWith('.png')) {
       assetFiles[asset.ref] = filePath;
     }
+    rightsRecords.push({
+      packId: entry.packId,
+      packVersion: entry.packVersion,
+      rightsId: entry.rights.id,
+      origin: entry.rights.origin,
+      creator: entry.rights.creator,
+      license: entry.rights.license,
+      commercialVideo: entry.rights.commercialVideo,
+      redistributeSource: entry.rights.redistributeSource,
+      redistributeRuntime: entry.rights.redistributeRuntime,
+      ...(entry.rights.attribution ? { attribution: entry.rights.attribution } : {}),
+    });
   }
 
-  return { ok: true, lock, assetFiles };
+  return { ok: true, lock, assetFiles, rightsRecords };
 }
 
 function loadOfflineAudioAndSrt(
@@ -508,6 +524,12 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
       probe,
     };
     writeFileSync(join(stagingOut, 'receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
+    const notices = buildRenderNotices({
+      projectId: lock.projectId,
+      lockHash: lock.lockHash,
+      rights: verified.rightsRecords,
+    });
+    writeFileSync(join(stagingOut, 'NOTICES.txt'), notices.text, 'utf8');
 
     // Remove hardlinked/copied frames view inside final output dir before atomic commit.
     rmSync(materializedFramesDir, { recursive: true, force: true });

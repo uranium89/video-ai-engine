@@ -1,6 +1,6 @@
 # SBOM Baseline & Dependency Register
 
-Date: 2026-12-30 | Milestone: M0 (Issue 002)
+Date: 2026-12-30 | Milestone: M5 (Issue 028 refresh; baseline established in M0 Issue 002)
 
 ## Repository License Note
 

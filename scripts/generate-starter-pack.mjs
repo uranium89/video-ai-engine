@@ -458,6 +458,201 @@ for (const c of cameras) {
   });
 }
 
+const propsCatalog = [
+  { name: 'laptop', tags: ['tech', 'device', 'work'], color: [37, 99, 235], accent: [226, 232, 240], shape: 'laptop' },
+  { name: 'phone', tags: ['tech', 'device', 'mobile'], color: [15, 118, 110], accent: [204, 251, 241], shape: 'phone' },
+  { name: 'desk', tags: ['office', 'furniture'], color: [120, 53, 15], accent: [217, 119, 6], shape: 'desk' },
+  { name: 'chair', tags: ['office', 'furniture'], color: [51, 65, 85], accent: [148, 163, 184], shape: 'chair' },
+  { name: 'book', tags: ['education', 'reading'], color: [180, 83, 9], accent: [254, 243, 199], shape: 'book' },
+  { name: 'board', tags: ['education', 'presentation'], color: [30, 41, 59], accent: [226, 232, 240], shape: 'board' },
+  { name: 'coin', tags: ['finance', 'money'], color: [202, 138, 4], accent: [254, 240, 138], shape: 'coin' },
+  { name: 'wallet', tags: ['finance', 'money'], color: [109, 40, 217], accent: [221, 214, 254], shape: 'wallet' },
+  { name: 'graph-panel', tags: ['finance', 'data', 'chart'], color: [15, 23, 42], accent: [56, 189, 248], shape: 'graph' },
+  { name: 'document', tags: ['office', 'paper', 'contract'], color: [71, 85, 105], accent: [248, 250, 252], shape: 'document' },
+  { name: 'arrow', tags: ['ui', 'direction', 'flow'], color: [14, 165, 233], accent: [224, 242, 254], shape: 'arrow' },
+  { name: 'light-bulb', tags: ['idea', 'science', 'insight'], color: [234, 179, 8], accent: [254, 249, 195], shape: 'bulb' },
+  { name: 'cloud', tags: ['tech', 'infrastructure'], color: [56, 189, 248], accent: [240, 249, 255], shape: 'cloud' },
+  { name: 'server', tags: ['tech', 'infrastructure', 'backend'], color: [30, 41, 59], accent: [52, 211, 153], shape: 'server' },
+  { name: 'shield', tags: ['security', 'trust'], color: [22, 163, 74], accent: [220, 252, 231], shape: 'shield' },
+  { name: 'database', tags: ['tech', 'data', 'storage'], color: [79, 70, 229], accent: [224, 231, 255], shape: 'database' },
+  { name: 'magnifier', tags: ['search', 'analysis'], color: [2, 132, 199], accent: [224, 242, 254], shape: 'magnifier' },
+  { name: 'clock', tags: ['time', 'schedule'], color: [51, 65, 85], accent: [248, 250, 252], shape: 'clock' },
+  { name: 'globe', tags: ['world', 'network'], color: [13, 148, 136], accent: [204, 251, 241], shape: 'globe' },
+  { name: 'pointer', tags: ['ui', 'highlight'], color: [225, 29, 72], accent: [255, 228, 230], shape: 'pointer' },
+];
+
+function fillRect(buf, w, h, x0, y0, x1, y1, rgb) {
+  for (let y = Math.max(0, Math.floor(y0)); y < Math.min(h, Math.ceil(y1)); y++) {
+    for (let x = Math.max(0, Math.floor(x0)); x < Math.min(w, Math.ceil(x1)); x++) {
+      setPx(buf, w, h, x, y, rgb[0], rgb[1], rgb[2], 255);
+    }
+  }
+}
+
+function fillCircle(buf, w, h, cx, cy, r, rgb) {
+  const r2 = r * r;
+  for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(h - 1, Math.ceil(cy + r)); y++) {
+    for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(w - 1, Math.ceil(cx + r)); x++) {
+      const dx = x - cx;
+      const dy = y - cy;
+      if (dx * dx + dy * dy <= r2) {
+        setPx(buf, w, h, x, y, rgb[0], rgb[1], rgb[2], 255);
+      }
+    }
+  }
+}
+
+function drawPropIcon(spec, size = 160) {
+  const buf = Buffer.alloc(size * size * 4);
+  const dark = [15, 23, 42];
+  const { color, accent, shape } = spec;
+
+  // Soft badge disc background for consistent visual weight across all 20 props.
+  fillCircle(buf, size, size, size / 2, size / 2, size * 0.44, dark);
+  fillCircle(buf, size, size, size / 2, size / 2, size * 0.41, color);
+
+  switch (shape) {
+    case 'laptop':
+      fillRect(buf, size, size, 38, 50, 122, 102, accent);
+      fillRect(buf, size, size, 44, 56, 116, 96, dark);
+      fillRect(buf, size, size, 28, 104, 132, 114, accent);
+      break;
+    case 'phone':
+      fillRect(buf, size, size, 56, 36, 104, 124, accent);
+      fillRect(buf, size, size, 62, 44, 98, 112, dark);
+      fillCircle(buf, size, size, 80, 118, 3, dark);
+      break;
+    case 'desk':
+      fillRect(buf, size, size, 34, 68, 126, 80, accent);
+      fillRect(buf, size, size, 42, 80, 52, 118, accent);
+      fillRect(buf, size, size, 108, 80, 118, 118, accent);
+      break;
+    case 'chair':
+      fillRect(buf, size, size, 54, 42, 66, 92, accent);
+      fillRect(buf, size, size, 54, 82, 106, 92, accent);
+      fillRect(buf, size, size, 56, 92, 64, 120, accent);
+      fillRect(buf, size, size, 96, 92, 104, 120, accent);
+      break;
+    case 'book':
+      fillRect(buf, size, size, 44, 44, 116, 116, accent);
+      fillRect(buf, size, size, 44, 44, 56, 116, dark);
+      fillRect(buf, size, size, 64, 60, 108, 66, dark);
+      fillRect(buf, size, size, 64, 74, 100, 80, dark);
+      break;
+    case 'board':
+      fillRect(buf, size, size, 36, 46, 124, 104, accent);
+      fillRect(buf, size, size, 42, 52, 118, 98, dark);
+      fillRect(buf, size, size, 76, 104, 84, 120, accent);
+      break;
+    case 'coin':
+      fillCircle(buf, size, size, 80, 80, 38, accent);
+      fillCircle(buf, size, size, 80, 80, 29, color);
+      fillRect(buf, size, size, 76, 58, 84, 102, accent);
+      break;
+    case 'wallet':
+      fillRect(buf, size, size, 40, 56, 120, 110, accent);
+      fillRect(buf, size, size, 92, 74, 122, 92, dark);
+      fillCircle(buf, size, size, 104, 83, 4, accent);
+      break;
+    case 'graph':
+      fillRect(buf, size, size, 40, 48, 120, 114, accent);
+      fillRect(buf, size, size, 46, 54, 114, 108, dark);
+      fillRect(buf, size, size, 52, 86, 64, 104, accent);
+      fillRect(buf, size, size, 72, 72, 84, 104, accent);
+      fillRect(buf, size, size, 92, 58, 104, 104, accent);
+      break;
+    case 'document':
+      fillRect(buf, size, size, 48, 38, 112, 122, accent);
+      fillRect(buf, size, size, 58, 56, 102, 62, dark);
+      fillRect(buf, size, size, 58, 72, 102, 78, dark);
+      fillRect(buf, size, size, 58, 88, 90, 94, dark);
+      break;
+    case 'arrow':
+      fillRect(buf, size, size, 42, 72, 94, 88, accent);
+      for (let i = 0; i < 28; i++) {
+        fillRect(buf, size, size, 88 + i, 52 + i, 94 + i, 108 - i, accent);
+      }
+      break;
+    case 'bulb':
+      fillCircle(buf, size, size, 80, 68, 26, accent);
+      fillRect(buf, size, size, 68, 92, 92, 108, accent);
+      fillRect(buf, size, size, 72, 110, 88, 118, dark);
+      break;
+    case 'cloud':
+      fillCircle(buf, size, size, 62, 84, 18, accent);
+      fillCircle(buf, size, size, 82, 72, 22, accent);
+      fillCircle(buf, size, size, 100, 84, 16, accent);
+      fillRect(buf, size, size, 60, 84, 102, 102, accent);
+      break;
+    case 'server':
+      fillRect(buf, size, size, 44, 44, 116, 62, accent);
+      fillRect(buf, size, size, 44, 70, 116, 88, accent);
+      fillRect(buf, size, size, 44, 96, 116, 114, accent);
+      fillCircle(buf, size, size, 104, 53, 4, dark);
+      fillCircle(buf, size, size, 104, 79, 4, dark);
+      fillCircle(buf, size, size, 104, 105, 4, dark);
+      break;
+    case 'shield':
+      fillRect(buf, size, size, 52, 46, 108, 86, accent);
+      for (let i = 0; i < 28; i++) {
+        fillRect(buf, size, size, 52 + i, 86 + i, 108 - i, 88 + i, accent);
+      }
+      fillRect(buf, size, size, 76, 60, 84, 92, dark);
+      break;
+    case 'database':
+      fillRect(buf, size, size, 48, 52, 112, 108, accent);
+      fillCircle(buf, size, size, 80, 52, 14, accent);
+      fillRect(buf, size, size, 48, 68, 112, 74, dark);
+      fillRect(buf, size, size, 48, 88, 112, 94, dark);
+      break;
+    case 'magnifier':
+      fillCircle(buf, size, size, 72, 70, 24, accent);
+      fillCircle(buf, size, size, 72, 70, 16, dark);
+      for (let i = 0; i < 24; i++) {
+        fillRect(buf, size, size, 86 + i, 86 + i, 96 + i, 96 + i, accent);
+      }
+      break;
+    case 'clock':
+      fillCircle(buf, size, size, 80, 80, 34, accent);
+      fillCircle(buf, size, size, 80, 80, 28, dark);
+      fillRect(buf, size, size, 78, 58, 82, 82, accent);
+      fillRect(buf, size, size, 78, 78, 98, 82, accent);
+      break;
+    case 'globe':
+      fillCircle(buf, size, size, 80, 80, 34, accent);
+      fillRect(buf, size, size, 78, 46, 82, 114, dark);
+      fillRect(buf, size, size, 46, 78, 114, 82, dark);
+      fillRect(buf, size, size, 54, 62, 106, 66, dark);
+      fillRect(buf, size, size, 54, 94, 106, 98, dark);
+      break;
+    case 'pointer':
+    default:
+      for (let i = 0; i < 40; i++) {
+        fillRect(buf, size, size, 58, 44 + i, 58 + i * 0.75 + 8, 48 + i, accent);
+      }
+      fillRect(buf, size, size, 66, 84, 78, 116, accent);
+      break;
+  }
+
+  return encodePngRgba(size, size, buf);
+}
+
+for (const prop of propsCatalog) {
+  const rel = `source/props/${prop.name}.png`;
+  writeWithDir(join(packRoot, rel), drawPropIcon(prop, 160));
+  assets.push({
+    id: `starter.prop-${prop.name}`,
+    version: '1.0.0',
+    kind: 'prop',
+    tags: [prop.name, 'prop', 'icon', ...prop.tags],
+    styleFamily: 'editorial-flat',
+    source: [rel],
+    rightsId: 'original-m2-starter-draft',
+    bounds: { width: 160, height: 160 },
+    anchor: { x: 0.5, y: 0.5 },
+  });
+}
+
 const packManifest = {
   schemaVersion: 1,
   id: 'starter',

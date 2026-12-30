@@ -30,6 +30,9 @@ jobs:
       - name: Dependency pin and license policy check
         run: node scripts/check-deps.mjs
 
+      - name: Release SBOM, pack hash and notices audit
+        run: node scripts/audit-release.mjs
+
       - name: Lint
         run: pnpm lint
 

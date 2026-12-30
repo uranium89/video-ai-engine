@@ -479,6 +479,514 @@
         "source/effects/camera-follow-target.json"
       ],
       "rightsId": "original-m2-starter-draft"
+    },
+    {
+      "id": "starter.prop-laptop",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "laptop",
+        "prop",
+        "icon",
+        "tech",
+        "device",
+        "work"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/laptop.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-phone",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "phone",
+        "prop",
+        "icon",
+        "tech",
+        "device",
+        "mobile"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/phone.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-desk",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "desk",
+        "prop",
+        "icon",
+        "office",
+        "furniture"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/desk.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-chair",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "prop",
+        "icon",
+        "office",
+        "furniture"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/chair.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-book",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "book",
+        "prop",
+        "icon",
+        "education",
+        "reading"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/book.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-board",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "board",
+        "prop",
+        "icon",
+        "education",
+        "presentation"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/board.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-coin",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "coin",
+        "prop",
+        "icon",
+        "finance",
+        "money"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/coin.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-wallet",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "wallet",
+        "prop",
+        "icon",
+        "finance",
+        "money"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/wallet.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-graph-panel",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "graph-panel",
+        "prop",
+        "icon",
+        "finance",
+        "data",
+        "chart"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/graph-panel.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-document",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "document",
+        "prop",
+        "icon",
+        "office",
+        "paper",
+        "contract"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/document.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-arrow",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "arrow",
+        "prop",
+        "icon",
+        "ui",
+        "direction",
+        "flow"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/arrow.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-light-bulb",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "light-bulb",
+        "prop",
+        "icon",
+        "idea",
+        "science",
+        "insight"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/light-bulb.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-cloud",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "cloud",
+        "prop",
+        "icon",
+        "tech",
+        "infrastructure"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/cloud.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-server",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "server",
+        "prop",
+        "icon",
+        "tech",
+        "infrastructure",
+        "backend"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/server.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-shield",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "shield",
+        "prop",
+        "icon",
+        "security",
+        "trust"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/shield.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-database",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "database",
+        "prop",
+        "icon",
+        "tech",
+        "data",
+        "storage"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/database.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-magnifier",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "magnifier",
+        "prop",
+        "icon",
+        "search",
+        "analysis"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/magnifier.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-clock",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "clock",
+        "prop",
+        "icon",
+        "time",
+        "schedule"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/clock.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-globe",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "globe",
+        "prop",
+        "icon",
+        "world",
+        "network"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/globe.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starter.prop-pointer",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "pointer",
+        "prop",
+        "icon",
+        "ui",
+        "highlight"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/pointer.png"
+      ],
+      "rightsId": "original-m2-starter-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
     }
   ],
   "rights": [
