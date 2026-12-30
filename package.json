@@ -16,7 +16,7 @@
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "tsx packages/renderer/src/spike/probe.ts",
-    "doctor": "tsx apps/cli/src/index.ts doctor"
+    "video:doctor": "tsx apps/cli/src/index.ts doctor"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

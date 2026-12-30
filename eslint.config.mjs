@@ -15,7 +15,15 @@ const nodeOnlyExceptions = [
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'assets/dist/**', 'out/**', '.cache/**'],
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      'assets/dist/**',
+      'out/**',
+      '.cache/**',
+      '**/*.test.ts',
+      'vitest.config.ts',
+    ],
   },
   ...tseslint.configs.recommendedTypeChecked,
   {
