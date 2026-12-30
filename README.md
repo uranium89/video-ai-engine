@@ -4,27 +4,53 @@ Asset-first, local-first, programmatic 2D video production engine built with Typ
 
 ## Purpose
 
-Instead of generating ad-hoc rendering code per video, creators and coding agents author a validated declarative JSON timeline referencing immutable, hash-addressed asset packs. The engine compiles an immutable lock (`ProjectLock`), evaluates every frame purely from `(lock, frame)`, previews locally over a token-locked loopback server, and exports verified H.264/AAC MP4 + 48 kHz stereo WAV + UTF-8 SRT + `receipt.json` + `NOTICES.txt`.
+Instead of generating ad-hoc rendering code per video, creators and coding agents author a validated declarative JSON timeline referencing immutable, hash-addressed asset packs. The engine compiles an immutable `ProjectLock`, evaluates every frame purely from `(lock, frame)`, previews locally over a token-locked loopback server, and exports verified H.264/AAC MP4 + 48 kHz WAV + UTF-8 SRT + `receipt.json` + `NOTICES.txt`.
 
-## Architecture & Docs
+```mermaid
+flowchart LR
+  A[project.json] --> B[validate]
+  P[packs/starter] --> B
+  B --> C[prepare speech]
+  C --> D[lock]
+  D --> E[preview]
+  D --> F[render & FFmpeg]
+  F --> G[MP4 + WAV + SRT + receipt.json + NOTICES.txt]
+```
 
-- [`docs/PRD.md`](docs/PRD.md) — Product requirements, business rules, NFR targets, and release gates
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Runtime architecture and boundaries
-- [`docs/ASSETS.md`](docs/ASSETS.md) — Pack manifest, atlas build pipeline, and rights model
-- [`docs/ANIMATION.md`](docs/ANIMATION.md) — FK rig, motion blending, visemes, and transitions
-- [`docs/DSL.md`](docs/DSL.md) — Declarative scene DSL and templates
-- [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) — Workflow, catalog queries, and templates
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — Milestones M0–M5 and backlog
-- [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) — Gate G5 checklist and owner sign-off
-- [`docs/benchmarks/m5-mac-report.md`](docs/benchmarks/m5-mac-report.md) — Measured Apple Silicon NFR report
-- [`docs/business/`](docs/business/) — Traceable business rules (`m1-rules.md`–`m5-rules.md`)
+## Repository Structure
+
+```text
+apps/
+  cli/                  # CLI entrypoint (doctor, init, assets, validate, prepare, lock, preview, render, resume, cancel, render-slice)
+packages/
+  asset-builder/        # Quarantined pack builder, PNG checks, deterministic atlas packer
+  catalog/              # Pack manifest validation, registry, DAG resolution, integrity checks
+  compiler/             # Semantic validator and canonical SHA-256 ProjectLock compiler
+  contracts/            # JSON schemas, TypeScript contracts, and CLI exit/error codes
+  export/               # Job journal, atomic chunks, FFmpeg/FFprobe integration, notices
+  renderer/             # PixiJS v8 stage evaluator, preview server, browser render worker
+  rig/                  # Custom FK skeletal rig, motion clips, facial/viseme & preset evaluators
+  speech/               # Speech provider interface, offline mock, Azure adapter, cache & mixer
+  templates/            # Six declarative scene template expanders (5% safe-area layout)
+  timeline/             # Rational frame/sample clock, interpolation, caption timing
+packs/
+  starter/              # 46-asset editorial-flat starter pack (6 backgrounds, 2 presenters, 12 motions, 6 cameras, 20 props)
+  seed-m1/              # Minimal M1 fixture pack
+scripts/
+  check-deps.mjs        # Dependency pinning and prohibited-dependency gate
+  audit-release.mjs     # SBOM, notices, pack SHA-256, and strict rights release audit
+  benchmark.mjs         # Cold/warm compile & evaluation benchmark runner
+  generate-*.mjs        # Deterministic fixture and placeholder pack generators
+docs/                   # Specifications, schemas, business rules, benchmarks, and checklists
+```
 
 ## Prerequisites
 
 - Node.js `>= 22`
-- `pnpm` (`12.31.0` configured via `packageManager`)
-- FFmpeg & FFprobe (external host binaries; not bundled)
+- `pnpm` (`12.31.0` configured via `packageManager` in [`package.json`](package.json))
+- `ffmpeg` and `ffprobe` (external host binaries; not bundled)
 - Chromium / Google Chrome for browser-backed frame rendering (optional for unit tests)
+- Optional: Azure Speech credentials via environment variables for live TTS (never required for offline mock renders or tests)
 
 ## Setup
 
@@ -35,25 +61,55 @@ pnpm build
 pnpm video:doctor
 ```
 
-## Quickstart
+## Usage
+
+### Quickstart
 
 ```bash
-# Build the starter pack (46 assets: 6 backgrounds, 2 presenters, 12 motions, 6 cameras, 20 props)
+# Build the starter pack (46 assets)
 pnpm exec tsx apps/cli/src/index.ts assets build packs/starter --json
 
-# Query props
+# Discover approved assets from the catalog
 pnpm exec tsx apps/cli/src/index.ts assets list --pack packs/starter --kind prop --json
+pnpm exec tsx apps/cli/src/index.ts assets inspect starter.presenter-a@1.0.0 --pack packs/starter --json
 
 # Validate the 60-second fixture
 pnpm exec tsx apps/cli/src/index.ts validate docs/examples/fixture-60s.json --pack packs/starter --json
 
-# Validate & benchmark the 15-minute (50-scene, 27,000-frame) fixture
-node scripts/benchmark.mjs --json-out out/m5-bench/report.json
+# Initialize a new project directory
+pnpm exec tsx apps/cli/src/index.ts init ./demo
 ```
 
-See [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) for the full `init → validate → prepare → lock → preview → render → resume/cancel` flow.
+See [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) for the complete end-to-end authoring workflow (`init → validate → prepare → lock → preview → render → resume/cancel`) and template selection guide.
 
-## Testing & Verification
+### CLI Commands
+
+Invoke via `pnpm exec tsx apps/cli/src/index.ts <command> [options]` (add `--json` for structured stdout output):
+
+| Command | Purpose |
+|---|---|
+| `doctor` | Report host OS, CPU/RAM, Node, `pnpm`, FFmpeg/FFprobe, encoders, Chrome, and redacted credential presence |
+| `init` | Scaffold a starter project JSON referencing `packs/starter` |
+| `assets` | Build, list, and inspect hash-addressed asset packs |
+| `validate` | Validate project JSON against schema, semantics, and pack rights |
+| `prepare` | Prepare and cache speech audio (offline mock or opt-in Azure) |
+| `lock` | Compile an immutable, SHA-256-locked `ProjectLock` |
+| `preview` | Start the offline, token-locked local preview server |
+| `render` | Render frames via browser worker, mix audio, encode MP4, and verify with FFprobe |
+| `resume` | Resume an interrupted render job from verified chunks |
+| `cancel` | Cancel an active render job and clean up subprocesses |
+| `render-slice` | Render the M1 vertical-slice fixture |
+
+### Using with Claude & Codex
+
+- **OpenAI Codex CLI** reads [`AGENTS.md`](AGENTS.md) automatically.
+- **Claude Code** reads [`CLAUDE.md`](CLAUDE.md), which imports `@AGENTS.md` so rules stay in one place.
+
+**Producing a video:** Ask the agent to follow [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md), [`docs/DSL.md`](docs/DSL.md), and [`docs/schemas/project.schema.json`](docs/schemas/project.schema.json) — query approved assets with `assets list --pack packs/starter --json` (never invent IDs), author `project.json`, run `validate → prepare → lock → preview/render` with mock speech by default, and report exact command results.
+
+**Developing the engine:** Ask the agent to read [`AGENTS.md`](AGENTS.md) and the relevant `docs/business/m*-rules.md`, keep changes minimal with no unapproved dependencies, and run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `node scripts/check-deps.mjs`.
+
+## Testing, Auditing & Benchmarks
 
 ```bash
 node scripts/check-deps.mjs
@@ -62,11 +118,36 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm test:integration
+node scripts/benchmark.mjs --json-out out/m5-bench/report.json
 ```
+
+Additional probes:
+
+- `pnpm test:e2e` — runs the PixiJS renderer spike probe (`packages/renderer/src/spike/probe.ts`).
+- `node scripts/audit-release.mjs --strict` — fails if any pack rights record is still in draft review status.
+
+## Documentation
+
+- [`docs/PRD.md`](docs/PRD.md) — Product requirements, NFR targets, and release gates
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Runtime architecture, ADRs, and boundaries
+- [`docs/ASSETS.md`](docs/ASSETS.md) — Pack manifest, atlas pipeline, and rights model
+- [`docs/ANIMATION.md`](docs/ANIMATION.md) — FK rig, motion blending, visemes, and transitions
+- [`docs/DSL.md`](docs/DSL.md) — Declarative scene DSL and templates
+- [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) — Creator & agent workflow guide
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — Milestones M0–M5 and backlog
+- [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) — Gate G5 release checklist and open sign-offs
+- [`docs/benchmarks/m5-mac-report.md`](docs/benchmarks/m5-mac-report.md) — Measured Apple Silicon NFR report
+- [`docs/business/`](docs/business/) — Traceable business rules (`m1-rules.md`–`m5-rules.md`)
+
+## Current Status & Known Limitations
+
+- `packs/starter` currently contains procedurally generated placeholder art under `LicenseRef-OwnerDraftReview` (pending owner art/rights sign-off; see [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)).
+- Full browser render benchmarks (`10s`, `60s`, and `15min` Chromium exports) and optional live Azure Speech validation are listed as pending in [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md).
+- Final repository license confirmation (`Apache-2.0` vs `MIT`) is pending owner sign-off.
 
 ## Contributing
 
-Follow [`AGENTS.md`](AGENTS.md) for requirements gathering, business rule traceability, quality gates, and documentation updates. Keep changes minimal, pin exact dependency versions, and run lint/typecheck/tests before merging.
+Follow [`AGENTS.md`](AGENTS.md) for requirements gathering, business rule traceability, quality gates, and documentation updates. Keep changes minimal, pin exact dependency versions, and run lint, typecheck, dependency checks, and tests before merging.
 
 ## License
 
