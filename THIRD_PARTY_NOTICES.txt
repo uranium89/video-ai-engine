@@ -1,0 +1,17 @@
+PixiJS AI Video Engine — Third-Party Notices (M0 Baseline, 2026-12-30)
+
+This repository uses the following pinned direct npm dependencies (see docs/security/sbom-baseline.md and pnpm-lock.yaml for exact transitive tree):
+
+- typescript@5.9.3 — Apache-2.0 (https://www.typescriptlang.org/)
+- vitest@5.1.2 — MIT (https://vitest.dev)
+- eslint@10.17.0 — MIT (https://eslint.org)
+- typescript-eslint@8.79.0 — MIT (https://typescript-eslint.io/packages/typescript-eslint/)
+- @types/node@26.6.12 — MIT (https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node)
+- tsx@4.23.18 — MIT (https://tsx.hirok.io)
+- ajv@8.21.0 — MIT (https://ajv.js.org)
+- ajv-formats@3.0.1 — MIT (https://github.com/ajv-validator/ajv-formats#readme)
+- pixi.js@8.24.0 — MIT (http://pixijs.com/)
+- playwright@1.66.1 — Apache-2.0 (https://playwright.dev)
+
+External tools invoked via child_process.spawn (not bundled):
+- FFmpeg / FFprobe: licensing depends on the host build configuration (LGPL default; GPL when built with --enable-gpl such as Homebrew's default formula). See https://ffmpeg.org/legal.html.

@@ -1,0 +1,82 @@
+# Rigging and animation system
+Version 1.0.0-draft
+
+## 1. Time model and evaluation
+All timeline positions and durations use integer frames, half-open [start,end). Evaluate global frame f at t=f/fps; scene-local frame f-scene.start; clip phase is computed from absolute local time. No requestAnimationFrame delta, Date.now, mutable RNG, or accumulation of prior poses in final render. Renderer may reuse display objects but must reset every animated property explicitly on each sample. Stable evaluation at f=0, reverse seeks, chunk entry, and repeated f. Animated previews may skip frames; export never skips.
+
+Animation layer order: bind pose → base skeletal clip → additive gesture → expression slots/face → lip-sync mouth slot → camera/world transform → screen overlay. In v1 source tracks can select one base motion and expressions; overlapping base tracks invalid. Optional additive motions later with explicit channel masks. Stable precedence and tie-break by sorted track ID; avoid accidental double transforms.
+
+Linear interpolation for scalars; discrete values hold previous key. Rotation uses shortest signed angle unless explicit unwrapped rotation in internal clip format. Easing allowlist: linear, step, easeInQuad, easeOutQuad, easeInOutCubic, easeOutBack; normalized input clamped 0–1, deterministic pure functions. Scale/opacity clamped to documented allowed range. Multiple same-property tracks in same layer invalid. Keyframes sorted unique frame index, first key frame 0, last terminal at durationFrames-1. A 1-frame clip has one key at 0.
+Loop modes: once (hold last pose), repeat (local frame mod duration), pingpong (period 2*(duration-1), handle single frame). Blend transitions explicitly sampled from both poses as function of frame; no previous pose dependency. Interpolate angles consistently and use discrete attachment switch at weight ≥0.5. Do not blend different skeleton versions.
+
+## 2. Custom FK skeletal rig
+MVP is cutout 2D procedural rig, no IK or weighted skin mesh. Pixi containers represent bones or flattened slot transforms; the pure rig package computes transforms first for tests. Rest pose local 2D coordinates in pixels, x right/y down; rotation degrees clockwise, math converted once to radians; transforms T*R*S. World_i = World_parent*Local_i. Object position/scale maps rig root to scene. Bone parent graph topologically sorted, one root, no cycles; slot attachment matrices applied once. Slot draw order is explicit and independent of bone traversal. Never use negative rig scale implicitly (mirror via documented top-level transform, test hands/face).
+
+Illustrative minimal rig (not a full character):
+```json
+{
+  "id": "starter.humanoid",
+  "version": "1.0.0",
+  "designHeight": 900,
+  "bones": [
+    {"id":"root","parent":null,"x":0,"y":0,"rotation":0},
+    {"id":"torso","parent":"root","x":0,"y":-360,"rotation":0},
+    {"id":"head","parent":"torso","x":0,"y":-220,"rotation":0},
+    {"id":"arm-r","parent":"torso","x":90,"y":-100,"rotation":0},
+    {"id":"forearm-r","parent":"arm-r","x":0,"y":110,"rotation":0}
+  ],
+  "slots": [
+    {"id":"body","bone":"torso","z":0,"attachment":"body"},
+    {"id":"face","bone":"head","z":10,"attachment":"face-neutral"},
+    {"id":"mouth","bone":"head","z":20,"attachment":"mouth-rest"},
+    {"id":"hand","bone":"forearm-r","z":30,"attachment":"hand"}
+  ]
+}
+```
+Full humanoid includes pelvis, torso, neck/head, arms/forearms/hands, thighs/shins/feet, face/eyes/brows/mouth slots, back/front z variants. Skin supplies attachment sprite ref, pivot and local offset. Actor origin at ground contact, stable height. Rig compatibility exact skeleton ID/version; no generic retargeting MVP. Validate required slots, missing sprite, atlas crops, draw order, finite transforms and limits; parent transforms unit-tested with known points.
+
+## 3. Motion clip format
+```json
+{
+  "id": "starter.nod",
+  "version": "1.0.0",
+  "skeleton": "starter.humanoid@1.0.0",
+  "fps": 30,
+  "durationFrames": 30,
+  "loop": "once",
+  "channels": [
+    {"bone":"head","property":"rotation","keys":[
+      {"frame":0,"value":0,"ease":"easeInOutCubic"},
+      {"frame":12,"value":12,"ease":"easeInOutCubic"},
+      {"frame":29,"value":0,"ease":"linear"}
+    ]}
+  ]
+}
+```
+Clip fps is authoring basis, resample by exact rational time with normalized progress; floor for hold, float interpolation for numeric keys. Engine derives speed from source frames/project frames and declared loop; source JSON first version specifies clip duration via timeline range and compiler defines time fit for once clips (stretch full motion across requested duration); repeat preserves authored time at rate 1.0. A repeat started at scene frame X starts phase 0. Character skin supplies all attachment names. Use neutral pose as fallback only for omitted channels, not missing motion references. Clip bounds tested against extreme poses; avoid collision logic/physics in MVP; author safe presets.
+
+## 4. Facial animation & Azure lip sync
+Frozen event:
+```json
+{"offsetTicks":1200000,"id":5}
+```
+Provider viseme IDs are a set of 22 for supported voices (0–21); mapping to art is an explicit approximation, not universal phoneme equivalence. See [Azure viseme documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis-viseme). Proposed starter mapping: 0 rest; 1,2,3,9,10,11 open; 4,6,14,21 wide; 5,13,15,16,17,19 narrow; 7,8 rounded; 12,20 tongue; 18 teeth. This is only a visual grouping to tune with sample speech, not a linguistic claim. Provide eighth mouth state 'closed' for authored pause/expressions; adjust mapping based on reviewed samples. Each skin manifest contains its own exhaustive map including fallback rest and all supported sprite names. Validate 0..21 and do not assume Vietnamese/English emit same patterns or all events. Check selected Azure voice capabilities in a live opt-in test.
+
+Schedule from audio offsets ticks with first frame at/after event: sceneStart + speechStart + ceil(ticks*fps/1e7). If multiple events map to same frame, latest provider timestamp wins, stable input sequence tie break. Initial rest before first event; mouth returns rest at actual audio end, not scene end. MVP holds sprite until next event; optional frame-absolute crossfade/pose blending later. No accumulating mouth state. No event means fail if lipSync required, otherwise neutral and warning. Blinks deterministic scheduled from project seed and actor ID with non-overlapping manual intervals; keep blink independent of speech. Use same words for captions; provider word boundaries might include punctuation, filter boundaryType and preserve visible text without breaking Unicode combining characters.
+
+## 5. Camera, transition and effects
+Camera transforms world around viewport center; zoom >0, pan interpreted as camera center target in world coords; compute position from absolute keys. Screen overlay captions unaffected by camera. Follow target uses pure sample of target transform at current frame; smoothing via finite analytic interpolation, no per-frame integrator. Parallax factor applied to translation relative to reference camera; ensure layer coverage.
+Transition source scenes consecutive with no overlapping timeline source. In v1 transition is explicit incoming in-scene duration; crossfade/slide/wipe sample previous scene's final pose held static while current plays (no duplicate audio). At start progress 0, last transition frame progress 1 for duration≥2; 1-frame transitions become cuts. First scene cut only; duration≤scene length. Fade transitions from/to background color as template rule; cut duration 0. Audio remains independent, no implicit fade.
+Particle presets use stateless keyed PRNG (algorithm specified and tested) keyed by seed, scene, emitter, particle index; birth frames deterministic, position analytic with age, finite lifetime and max count. No physics, nondeterministic shader noise or frame-time dependencies. Include seed/version in lock. Test exact same frame from cold state, seek backwards, and chunk boundaries.
+
+## 6. Template animations
+Presenter: idle breathing, speech and explicit pointing gesture presets; reserve text safe area.
+Dialogue: two actors at distinct positions, one active speaker clip at a time in MVP.
+Title: accessible text reveal, opacity/position deterministic; no flashing.
+Comparison: two aligned columns, fixed units, staggered reveals.
+Chart: exact dynamic values and labels, stable scale, zero baseline for bars unless explicit domain with warning.
+Diagram: layout deterministic, stable node order, edges and labels; no unseeded simulation.
+All transitions, gestures and presets have IDs and metadata so agent does not need to know Pixi internals.
+
+## 7. Testing
+Unit: transform hierarchy and rotations, loop boundaries, simultaneous overrides rejected, angle interpolation, same sample after seek, deterministic particles; all 22 mapping entries present. Visual: contact sheet of each actor neutral/happy/concerned/surprised, blink, mouth states, all motions sampled at 0/25/50/75/100%, rig-sprite pivot, occlusion and clipping. Integration: frozen speech with events at clip start/end and multiple events per frame; compare mouth sprite frame schedule; voice overrun fails; captions stay legible. Profile max joint count and active actors. No claim of realism until creator QA.

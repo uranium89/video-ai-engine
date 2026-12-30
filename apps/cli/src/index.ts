@@ -1,0 +1,48 @@
+import { EXIT_CODES } from '@video-ai-engine/contracts';
+import { runDoctor } from './commands/doctor.js';
+
+function formatHumanDoctor(report: Awaited<ReturnType<typeof runDoctor>>): string {
+  const memGb = (report.os.totalMemoryBytes / 1024 ** 3).toFixed(1);
+  return [
+    'PixiJS AI Video Engine — Doctor',
+    `  OS:        ${report.os.platform} ${report.os.release} (${report.os.arch})`,
+    `  CPU/RAM:   ${report.os.cpuModel} / ${memGb} GiB`,
+    `  Node:      ${report.node.version} (${report.node.arch})`,
+    `  pnpm:      ${report.pnpm.available ? report.pnpm.version : 'MISSING'}`,
+    `  FFmpeg:    ${report.ffmpeg.available ? report.ffmpeg.version : 'MISSING'}`,
+    `  Encoders:  ${report.ffmpeg.encoders.join(', ') || 'none'}`,
+    `  FFprobe:   ${report.ffprobe.available ? report.ffprobe.version : 'MISSING'}`,
+    `  Chrome:    ${report.browser.chromeAppFound ? report.browser.chromePath : 'not found'}`,
+    `  Azure Key: ${report.credentials.azureSpeechKeyPresent ? 'set (redacted)' : 'not set'}`,
+    `  Azure Reg: ${report.credentials.azureSpeechRegionPresent ? 'set (redacted)' : 'not set'}`,
+  ].join('\n');
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2);
+  const command = args[0];
+  const jsonFlag = args.includes('--json');
+
+  if (command === 'doctor') {
+    const report = await runDoctor();
+    if (jsonFlag) {
+      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    } else {
+      process.stdout.write(`${formatHumanDoctor(report)}\n`);
+    }
+    const missingCore = !report.ffmpeg.available || !report.ffprobe.available;
+    process.exitCode = missingCore ? EXIT_CODES.MISSING_DEPENDENCY : EXIT_CODES.OK;
+    return;
+  }
+
+  process.stderr.write(
+    `Unknown command: ${command ?? '(none)'}. Available M0 commands: doctor [--json]\n`,
+  );
+  process.exitCode = EXIT_CODES.VALIDATION;
+}
+
+main().catch((err: unknown) => {
+  const message = err instanceof Error ? err.message : String(err);
+  process.stderr.write(`${JSON.stringify({ code: 'RESOURCE_LIMIT', message })}\n`);
+  process.exitCode = EXIT_CODES.RENDER_FAILURE;
+});
