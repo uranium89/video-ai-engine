@@ -11,6 +11,7 @@ import {
 } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadPacks } from '@video-ai-engine/catalog';
+import { readCutout, type CutoutSkin } from '@video-ai-engine/asset-builder';
 import {
   canonicalJsonStringify,
   EXIT_CODES,
@@ -55,6 +56,7 @@ export interface LoadVerifiedLockResult {
   readonly ok: true;
   readonly lock: ProjectLock;
   readonly assetFiles: Record<string, string>;
+  readonly skins: Record<string, CutoutSkin>;
   readonly rightsRecords: NoticeRightsRecord[];
 }
 
@@ -127,6 +129,7 @@ export function loadAndVerifyLock(
   }
 
   const assetFiles: Record<string, string> = {};
+  const skins: Record<string, CutoutSkin> = {};
   const rightsRecords: NoticeRightsRecord[] = [];
   for (const asset of lock.assets) {
     const entry = loaded.registry.resolve(asset.ref);
@@ -149,7 +152,8 @@ export function loadAndVerifyLock(
     }
     const stat = statSync(filePath);
     const sha = createHash('sha256').update(readFileSync(filePath)).digest('hex');
-    if (sha !== asset.sha256 || stat.size !== asset.bytes) {
+    if (sha !== asset.sha256 || stat.size !== asset.bytes || entry.asset.kind !== asset.kind ||
+        entry.asset.rightsId !== asset.rightsId) {
       return {
         ok: false,
         exitCode: EXIT_CODES.VALIDATION,
@@ -157,7 +161,23 @@ export function loadAndVerifyLock(
         message: `Asset integrity mismatch for "${asset.ref}".`,
       };
     }
-    if (filePath.endsWith('.png')) {
+    const cutout = entry.asset.tags.includes('cutout-v1');
+    if (asset.kind === 'character' && (cutout || filePath.endsWith('.json'))) {
+      try {
+        if (!cutout || !filePath.endsWith('.json')) throw new Error('Expected a cutout-v1 descriptor');
+        if (entry.asset.skeleton !== asset.skeleton) throw new Error('Skeleton differs from lock');
+        const {skin, files} = readCutout(join(entry.packRoot, 'dist'), filePath, asset.ref, asset.skeleton);
+        skins[asset.ref] = skin;
+        Object.assign(assetFiles, files);
+      } catch (error: unknown) {
+        return {
+          ok: false,
+          exitCode: EXIT_CODES.VALIDATION,
+          code: 'INTEGRITY_FAILED',
+          message: `Cannot load ${asset.ref}: ${error instanceof Error ? error.message : String(error)}`,
+        };
+      }
+    } else if (filePath.endsWith('.png')) {
       assetFiles[asset.ref] = filePath;
     }
     rightsRecords.push({
@@ -174,7 +194,7 @@ export function loadAndVerifyLock(
     });
   }
 
-  return { ok: true, lock, assetFiles, rightsRecords };
+  return { ok: true, lock, assetFiles, skins, rightsRecords };
 }
 
 function buildSpeechCacheHashIndex(absCache: string): Map<string, string> {
@@ -336,6 +356,7 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
     const backendReceipt = await worker.open({
       lock,
       assetFiles,
+      skins: verified.skins,
       requestedBackend: opts.requestedBackend,
       allowFallback: opts.allowFallback,
     });

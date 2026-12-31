@@ -22,6 +22,7 @@ Date: 2026-12-30 | Milestone: M5 (Issue 028 refresh; baseline established in M0 
 | `ajv-formats` | `3.0.1` | MIT | https://github.com/ajv-validator/ajv-formats#readme | Ajv format validators |
 | `pixi.js` | `8.24.0` | MIT | http://pixijs.com/ | WebGPU / WebGL2 2D renderer |
 | `playwright` | `1.66.1` | Apache-2.0 | https://playwright.dev | Browser GPU host & automated capture |
+| `microsoft-cognitiveservices-speech-sdk` | `1.53.0` | MIT | https://github.com/microsoft/cognitive-services-speech-sdk-js | Loaded dynamically by `AzureSpeechProvider` for opt-in live synthesis. Azure service terms are separate. |
 
 ## External System Binaries (Not Bundled)
 
@@ -30,12 +31,6 @@ Date: 2026-12-30 | Milestone: M5 (Issue 028 refresh; baseline established in M0 
 | `node` | `v26.15.1` (arm64) | MIT |
 | `pnpm` | `12.31.0` | MIT |
 | `ffmpeg` / `ffprobe` | `9.1` (`/opt/homebrew/bin`) | Built with `--enable-gpl --enable-libx264 --enable-videotoolbox --enable-audiotoolbox --enable-neon`. External process invocation only; review distribution obligations before shipping any bundle. |
-
-## Optional Live-Only Dependencies (Not Installed in Offline Baseline)
-
-| Package | License | Upstream Homepage | Purpose |
-|---|---|---|---|
-| `microsoft-cognitiveservices-speech-sdk` | MIT (SDK only; Azure commercial terms separate) | https://github.com/microsoft/cognitive-services-speech-sdk-js | Loaded dynamically by `AzureSpeechProvider` when running opt-in live Azure synthesis outside offline CI. Pin an exact version in `packages/speech/package.json` when enabled. |
 
 ## Prohibited Dependencies (Enforced by `scripts/check-deps.mjs`)
 

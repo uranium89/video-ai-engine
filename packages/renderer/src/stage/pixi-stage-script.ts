@@ -38,6 +38,34 @@ function drawMouthIndicator(layer, actor, x, y, scale) {
   layer.addChild(g);
 }
 
+// Cache the subtextures by their loaded page, so eviction also releases the frame cache.
+const cutoutFrames = new WeakMap();
+function drawCutout(PIXI, layer, textures, parts) {
+  for (const part of parts) {
+    const sheet = textures.get(part.texture);
+    if (!sheet) throw new Error('Missing cutout texture ' + part.texture);
+    let frames = cutoutFrames.get(sheet);
+    if (!frames) {
+      frames = new Map();
+      sheet.source.autoGenerateMipmaps = true;
+      sheet.source.mipmapFilter = 'linear';
+      cutoutFrames.set(sheet, frames);
+    }
+    const [, x, y, w, h, left, top, width, height] = part.rect;
+    let frame = frames.get(part.attachment);
+    if (!frame) {
+      frame = new PIXI.Texture({source: sheet.source, frame: new PIXI.Rectangle(x, y, w, h)});
+      frames.set(part.attachment, frame);
+    }
+    const sprite = new PIXI.Sprite(frame);
+    sprite.anchor.set(-left / width, -top / height);
+    sprite.setFromMatrix(new PIXI.Matrix(...part.matrix));
+    sprite.scale.x *= (part.flipX ? -1 : 1) * width / w;
+    sprite.scale.y *= height / h;
+    layer.addChild(sprite);
+  }
+}
+
 function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, showCaptions) {
   const root = new PIXI.Container();
   const bgLayer = new PIXI.Container();
@@ -75,6 +103,14 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
 
     if (p.kind === 'actor') {
       const actorState = actorMap.get(p.actorId);
+      if (actorState?.parts) {
+        const contact = new PIXI.Graphics();
+        contact.ellipse(actorState.x, actorState.y - 3 * actorState.scale,
+          145 * actorState.scale, 12 * actorState.scale).fill({ color: 0x070e1c, alpha: 0.32 });
+        worldLayer.addChild(contact);
+        drawCutout(PIXI, worldLayer, textures, actorState.parts);
+        continue;
+      }
       const tex = textures.get(p.assetRef);
       const ax = actorState ? actorState.x : p.x;
       const ay = (actorState ? actorState.y : p.y) + (actorState ? actorState.bobY : 0);

@@ -1,7 +1,6 @@
-import { resolve } from 'node:path';
 import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { executeRenderJob } from './job-runner.js';
-import { getFlagValue } from './validate.js';
+import { getFlagValue, getPackDirs } from './validate.js';
 
 export async function runRenderCommand(
   args: readonly string[],
@@ -15,7 +14,7 @@ export async function runRenderCommand(
     return EXIT_CODES.VALIDATION;
   }
 
-  const packDir = getFlagValue(args, '--pack') ?? resolve('packs/starter');
+  const packDirs = getPackDirs(args);
   const outDir = getFlagValue(args, '--out') ?? 'out/export';
   const jobsDir = getFlagValue(args, '--jobs-dir') ?? '.jobs';
   const cacheDir = getFlagValue(args, '--cache-dir') ?? '.cache/speech';
@@ -43,7 +42,7 @@ export async function runRenderCommand(
 
   return executeRenderJob({
     lockPath,
-    packDirs: [packDir],
+    packDirs,
     outDir,
     jobsDir,
     cacheDir,

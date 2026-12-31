@@ -4,11 +4,13 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   renameSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { readCutout } from './cutout.js';
 import {
   validatePackManifest,
   type DistAssetFile,
@@ -142,6 +144,7 @@ export function buildPack(packRoot: string, options: BuildPackOptions = {}): Bui
         throw new AssetBuildError('SCHEMA_INVALID', `Asset "${ref}" has empty source list.`);
       }
 
+      const sourceHashes: string[] = [];
       for (const rel of asset.source) {
         const ext = assertPermittedExtension(rel);
         const safePath = resolveSafePackPath(packRoot, rel);
@@ -160,6 +163,7 @@ export function buildPack(packRoot: string, options: BuildPackOptions = {}): Bui
         }
 
         const hash = sha256Hex(bytes);
+        sourceHashes.push(hash);
         const outRel = `dist/assets/${hash}${ext}`;
         const outAbs = join(assetsDir, `${hash}${ext}`);
         if (!existsSync(outAbs)) {
@@ -173,6 +177,15 @@ export function buildPack(packRoot: string, options: BuildPackOptions = {}): Bui
             bytes: bytes.byteLength,
           };
         }
+      }
+
+      if (asset.kind === 'character' && asset.tags.includes('cutout-v1')) {
+        if (!primaryRel.endsWith('.json') || asset.source.length !== 3 ||
+            !asset.source.slice(1).every((rel) => rel.endsWith('.png'))) {
+          throw new AssetBuildError('SCHEMA_INVALID', `Expected a skin and two textures for ${ref}`);
+        }
+        readCutout(realpathSync(stageDir), join(assetsDir, `${sourceHashes[0]}.json`), ref,
+          asset.skeleton, sourceHashes.slice(1));
       }
 
       if (asset.thumbnail !== undefined) {

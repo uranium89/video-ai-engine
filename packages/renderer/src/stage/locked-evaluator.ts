@@ -11,9 +11,12 @@ import type {
 import {
   evaluateCamera,
   evaluateTransition,
+  textureKey,
+  type CutoutSkins,
   type CameraSample,
   type TransitionSample,
 } from '@video-ai-engine/rig';
+import { poseCutout, type CutoutPart } from './cutout.js';
 
 export interface EvaluatedActorState {
   readonly id: string;
@@ -26,6 +29,8 @@ export interface EvaluatedActorState {
   readonly expression: ExpressionKind;
   readonly activeMotion: string | null;
   readonly bobY: number;
+  readonly parts?: readonly CutoutPart[];
+  readonly blinking?: boolean;
 }
 
 export interface EvaluatedSceneState {
@@ -74,20 +79,13 @@ function sampleExpression(actor: LockedActorRecord, localFrame: number): Express
   return 'neutral';
 }
 
-function sampleMotion(actor: LockedActorRecord, localFrame: number): string | null {
-  for (const clip of actor.motions) {
-    if (localFrame >= clip.startFrame && localFrame < clip.startFrame + clip.durationFrames) {
-      return clip.preset;
-    }
-  }
-  return null;
-}
-
-function collectSceneAssetRefs(scene: LockedSceneRecord): string[] {
+function collectSceneAssetRefs(scene: LockedSceneRecord, skins: CutoutSkins): string[] {
   const refs = new Set<string>();
   refs.add(scene.backgroundRef);
   for (const actor of scene.actors) {
-    refs.add(actor.assetRef);
+    const skin = skins[actor.assetRef];
+    if (skin) skin.textures.forEach((_, page) => refs.add(textureKey(actor.assetRef, page)));
+    else refs.add(actor.assetRef);
   }
   return [...refs].sort();
 }
@@ -95,10 +93,10 @@ function collectSceneAssetRefs(scene: LockedSceneRecord): string[] {
 function evaluateScene(
   scene: LockedSceneRecord,
   localFrame: number,
-  width: number,
-  height: number,
-  fps: ProjectLock['profile']['fps'],
+  lock: ProjectLock,
+  skins: CutoutSkins,
 ): EvaluatedSceneState {
+  const { width, height, fps } = lock.profile;
   const clampedLocal = Math.max(0, Math.min(scene.durationFrames - 1, localFrame));
   const camera = evaluateCamera(
     {
@@ -117,9 +115,19 @@ function evaluateScene(
   const actors: EvaluatedActorState[] = [...scene.actors]
     .sort((a, b) => a.z - b.z || a.id.localeCompare(b.id))
     .map((actor) => {
-      const mouth = sampleMouth(actor.mouthSchedule, clampedLocal);
       const expression = sampleExpression(actor, clampedLocal);
-      const activeMotion = sampleMotion(actor, clampedLocal);
+      const track = actor.motions.find(m =>
+        clampedLocal >= m.startFrame && clampedLocal < m.startFrame + m.durationFrames);
+      const activeMotion = track?.preset ?? null;
+      const skin = skins[actor.assetRef];
+      if (skin) {
+        return {
+          id: actor.id, assetRef: actor.assetRef, x: actor.x, y: actor.y, scale: actor.scale,
+          z: actor.z, bobY: 0, expression, activeMotion,
+          ...poseCutout(skin, lock, scene, actor, clampedLocal, expression, track),
+        };
+      }
+      const mouth = sampleMouth(actor.mouthSchedule, clampedLocal);
       const isTalking = mouth !== 'rest' && mouth !== 'closed';
       const bobY = isTalking
         ? Math.sin(tSec * Math.PI * 6) * 4
@@ -156,7 +164,7 @@ function evaluateScene(
     primitives,
     actors,
     caption: activeCaption,
-    assetRefs: collectSceneAssetRefs(scene),
+    assetRefs: collectSceneAssetRefs(scene, skins),
   };
 }
 
@@ -164,7 +172,7 @@ function evaluateScene(
  * Pure, deterministic frame evaluator consuming an immutable ProjectLock.
  * Shared between export RenderWorker and offline loopback preview (BR-M4-004, BR-M4-006).
  */
-export function evaluateLockedFrame(lock: ProjectLock, frame: Frame): LockedFrameState {
+export function evaluateLockedFrame(lock: ProjectLock, frame: Frame, skins: CutoutSkins = {}): LockedFrameState {
   if (lock.scenes.length === 0) {
     throw new Error('ProjectLock contains no scenes.');
   }
@@ -189,7 +197,7 @@ export function evaluateLockedFrame(lock: ProjectLock, frame: Frame): LockedFram
     throw new Error(`Unable to resolve scene at frame ${clampedFrame}`);
   }
   const localFrame = clampedFrame - active.globalStartFrame;
-  const current = evaluateScene(active, localFrame, width, height, fps);
+  const current = evaluateScene(active, localFrame, lock, skins);
 
   const transition = evaluateTransition(
     active.transition.kind,
@@ -205,15 +213,14 @@ export function evaluateLockedFrame(lock: ProjectLock, frame: Frame): LockedFram
       previous = evaluateScene(
         prevScene,
         prevScene.durationFrames - 1,
-        width,
-        height,
-        fps,
+        lock,
+        skins,
       );
     }
   }
 
   const nextScene = lock.scenes[activeIdx + 1];
-  const nextSceneAssetRefs = nextScene !== undefined ? collectSceneAssetRefs(nextScene) : [];
+  const nextSceneAssetRefs = nextScene !== undefined ? collectSceneAssetRefs(nextScene, skins) : [];
 
   return {
     frame: clampedFrame,

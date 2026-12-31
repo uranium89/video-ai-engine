@@ -1,6 +1,6 @@
 # Starter presenter concepts · Round 1
 
-Concepts for [Issue 016](../../ROADMAP.md) and [starter pack art review](../../ASSETS.md). Both designs need owner approval before work on animation parts. These images are visual references, separate from the version 1.0.0 pack.
+The owner approved both designs for animation under [Issue 016](../../ROADMAP.md). These images are references for the optional version 2.0.0 presenters, separate from the original pack.
 
 ## Full-length lineup
 
@@ -30,9 +30,43 @@ The top row shows A and the bottom row shows B. Read each row from left to right
 | Typography | Keep character artwork free of labels, lettering and logos. The engine draws text separately. |
 | Review | Judge the faces and the shapes of the clothing at full size and in a small preview. Motion and lip sync need a later test with the approved parts in the renderer. |
 
+## Animation artwork
+
+These 240 × 450 previews show the rig in the renderer. [Try both hosts in the dialogue example](../../../README.md#animated-presenters).
+
+| Presenter A | Presenter B |
+| --- | --- |
+| ![The presenter in blue explains with an upturned palm.](../../../packs/starter-v2/previews/presenter-a.png) | ![The presenter in teal listens with a smile.](../../../packs/starter-v2/previews/presenter-b.png) |
+
+The built-in ChatGPT Images tool used the approved lineup and expression study above as references for [A’s art](../../../packs/starter-v2/source/a/art.png) and [B’s art](../../../packs/starter-v2/source/b/art.png). The blank areas on each head receive separate brows, eyes and mouth layers during animation. The [detail generator](../../../packages/renderer/scripts/generate-presenter-details.mjs) draws those layers, the limbs, gesture hands and joint overlaps in bone coordinates. To regenerate them from the repository root, run `node packages/renderer/scripts/generate-presenter-details.mjs` using the project’s Playwright Chromium installation. This writes both `details.png` files and both `skin.json` descriptors. Rebuild and review the pack before locking a new project.
+
+<details>
+<summary>Presenter A animation art prompt</summary>
+
+Use the approved male presenter A from the left of image 1 and top row of image 2. Create ONE transparent PNG texture sheet for a modular 2D cutout animation puppet. Four widely separated painted costume and head parts on a fully transparent background in a 2 by 2 grid. Isolated components only. Faithful to the exact model, crisp cel-shaded vector shapes with clean dark contours and only minimal highlights. Adapt him to a perfectly straight-on symmetrical front pose as in image 2.
+TOP LEFT: his full isolated head, with the exact same dark swept quiff, ears, warm tan skin, jawline and nose from image 2. Prepare this as the base plate for separately animated eyes and mouth: OMIT BOTH EYES, ALL EYEBROWS AND THE MOUTH ENTIRELY. Smooth blank warm skin where the eyes, brows and lips will go. Only the small nose remains. No neck or shoulders below the chin. Keep natural opaque facial skin.
+TOP RIGHT: his isolated torso costume only, straight on. The same unbuttoned cobalt casual overshirt with collar, breast pocket, dark buttons, light ivory crew neck undershirt from the approved illustration. From the top of the shirt collar to its hem. NO arms, sleeves, head, neck, hands, legs or pants attached. Shoulders end at the armholes like a vest. Two open shirt tails falling naturally.
+BOTTOM LEFT: one single detached upper sleeve from his cobalt jacket, hanging vertically down with rolled cuff at bottom, empty. Rounded shoulder cap. No skin or hand.
+BOTTOM RIGHT: one isolated cream sneaker from the left character, facing slightly to the right, seen from front three quarters, flat sole horizontal. No leg or pants.
+Each piece centered well within its quadrant, ample transparent margin, absolutely no overlap or touching, no lettering, no background, no ground, no glow, no shadows outside the shapes, no visible grid or separator, no woman, no full person or reference portraits.
+
+</details>
+
+<details>
+<summary>Presenter B animation art prompt</summary>
+
+Use the approved female presenter B from the right of image 1 and bottom row of image 2. Create ONE transparent PNG texture sheet for a modular 2D cutout animation puppet. Four widely separated painted costume and head parts on a fully transparent background in a 2 by 2 grid in a square. Isolated components only. Faithful to the exact model, crisp cel-shaded vector shapes with clean dark contours and only minimal highlights. Adapt her to a perfectly straight-on symmetrical front pose as in image 2.
+TOP LEFT: her full isolated head, with the exact same dark side-swept flared bob haircut with copper edge highlight, round gold stud earrings, medium brown skin, jaw and nose from image 2. Prepare this as the base plate for separately animated eyes and mouth: OMIT BOTH EYES, ALL EYEBROWS AND THE MOUTH ENTIRELY. Smooth blank medium brown skin where the eyes, brows and lips will go. Only the small nose remains. No neck or shoulders below the chin. Keep natural opaque facial skin.
+TOP RIGHT: her isolated torso costume only, straight on. The same unbuttoned short teal fitted blazer with smart lapels and marigold crew neck top from the approved illustration. From the top of jacket to its hem. NO arms, sleeves, head, neck, hands, legs or pants attached. Shoulders end at the armholes like a vest. Two open blazer tails falling naturally.
+BOTTOM LEFT: one single detached upper sleeve from her teal jacket, hanging vertically down with folded cuff at bottom, empty. Rounded shoulder cap. No skin or hand.
+BOTTOM RIGHT: one isolated teal penny loafer shoe with light sole from the right character, facing slightly to the right, seen from front three quarters, flat sole horizontal. No leg or pants.
+Each piece centered well within its quadrant, ample transparent margin, absolutely no overlap or touching, no lettering, no background, no ground, no glow, no shadows outside the shapes, no visible grid or separator, no man, no full person or reference portraits.
+
+</details>
+
 ## Image source
 
-Generated with the built-in ChatGPT Images tool for concept review. Art and rights approval remain pending. No external character reference was supplied.
+Generated with the built-in ChatGPT Images tool. No external character reference was supplied. Concept approval does not cover final animation or release rights.
 
 <details>
 <summary>Full-length lineup prompt</summary>

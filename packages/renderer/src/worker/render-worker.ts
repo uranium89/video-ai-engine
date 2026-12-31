@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import type { BackendReceipt, Frame, ProjectLock, RendererBackend } from '@video-ai-engine/contracts';
+import type { CutoutSkins } from '@video-ai-engine/rig';
+import { checkCutoutResources } from '../stage/cutout.js';
 import { evaluateLockedFrame, type LockedFrameState } from '../stage/locked-evaluator.js';
 import { SHARED_PIXI_STAGE_HELPERS } from '../stage/pixi-stage-script.js';
 
@@ -25,6 +27,7 @@ export class RenderWorkerError extends Error {
 export interface RenderWorkerOpenOptions {
   readonly lock: ProjectLock;
   readonly assetFiles: Readonly<Record<string, string>>;
+  readonly skins?: CutoutSkins;
   readonly requestedBackend: RendererBackend;
   readonly allowFallback?: boolean;
   readonly maxPendingFrames?: number;
@@ -60,9 +63,9 @@ const WORKER_HTML = `<!doctype html>
 
     async function syncTextures(neededRefs) {
       const keep = new Set(neededRefs);
-      for (const [ref, tex] of textures.entries()) {
+      for (const ref of textures.keys()) {
         if (!keep.has(ref)) {
-          try { tex.destroy(true); } catch {}
+          await PIXI.Assets.unload(assetUrlMap.get(ref));
           textures.delete(ref);
         }
       }
@@ -190,12 +193,15 @@ export class PixiRenderWorker {
   private context: BrowserContext | null = null;
   private page: Page | null = null;
   private lock: ProjectLock | null = null;
+  private skins: CutoutSkins = {};
   private receipt: BackendReceipt | null = null;
   private pendingCount = 0;
   private maxPendingFrames = 2;
 
   async open(opts: RenderWorkerOpenOptions): Promise<BackendReceipt> {
+    checkCutoutResources(opts.lock, opts.assetFiles, opts.skins);
     this.lock = opts.lock;
+    this.skins = opts.skins ?? {};
     this.maxPendingFrames = Math.max(1, Math.min(2, opts.maxPendingFrames ?? 2));
 
     const token = randomBytes(24).toString('hex');
@@ -332,7 +338,7 @@ export class PixiRenderWorker {
       );
     }
 
-    const state: LockedFrameState = evaluateLockedFrame(this.lock, frame);
+    const state: LockedFrameState = evaluateLockedFrame(this.lock, frame, this.skins);
     const neededRefs = new Set<string>([
       ...state.current.assetRefs,
       ...(state.previous ? state.previous.assetRefs : []),
@@ -410,5 +416,6 @@ export class PixiRenderWorker {
       this.server = null;
     }
     this.lock = null;
+    this.skins = {};
   }
 }

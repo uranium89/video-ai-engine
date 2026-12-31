@@ -12,6 +12,7 @@ This repository uses the following pinned direct npm dependencies (see docs/secu
 - ajv-formats@3.0.1 — MIT (https://github.com/ajv-validator/ajv-formats#readme)
 - pixi.js@8.24.0 — MIT (http://pixijs.com/)
 - playwright@1.66.1 — Apache-2.0 (https://playwright.dev)
+- microsoft-cognitiveservices-speech-sdk@1.53.0 — MIT (https://github.com/microsoft/cognitive-services-speech-sdk-js)
 
 External tools invoked via child_process.spawn (not bundled):
 - FFmpeg / FFprobe: licensing depends on the host build configuration (LGPL default; GPL when built with --enable-gpl such as Homebrew's default formula). See https://ffmpeg.org/legal.html.

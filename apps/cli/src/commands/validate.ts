@@ -14,6 +14,12 @@ export function getFlagValue(args: readonly string[], flag: string): string | un
   return args[idx + 1];
 }
 
+/** Dependencies are always supplied explicitly, never resolved from untrusted pack paths. */
+export function getPackDirs(args: readonly string[], fallback = 'packs/starter'): string[] {
+  const dirs = args.flatMap((arg, i) => arg === '--pack' ? [args[i + 1] ?? ''] : []);
+  return dirs.length ? dirs : fallback ? [fallback] : [];
+}
+
 export function runValidateCommand(args: readonly string[], jsonFlag: boolean): number {
   const projectPath = args.find((a) => !a.startsWith('-'));
   if (!projectPath) {
@@ -51,12 +57,11 @@ export function runValidateCommand(args: readonly string[], jsonFlag: boolean): 
     return EXIT_CODES.VALIDATION;
   }
 
-  const packFlag = getFlagValue(args, '--pack');
-  const packDir = packFlag ?? (existsSync(resolve('packs/seed-m1')) ? 'packs/seed-m1' : undefined);
+  const packDirs = getPackDirs(args, existsSync(resolve('packs/seed-m1')) ? 'packs/seed-m1' : '');
   let finalReport: ValidationReport = schemaReport;
 
-  if (packDir !== undefined) {
-    const loaded = loadPacks([packDir]);
+  if (packDirs.length > 0) {
+    const loaded = loadPacks(packDirs);
     if (!loaded.ok) {
       finalReport = {
         valid: false,

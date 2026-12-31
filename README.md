@@ -35,6 +35,7 @@ packages/
   timeline/             # Rational frame/sample clock, interpolation, caption timing
 packs/
   starter/              # 46-asset editorial-flat starter pack (6 backgrounds, 2 presenters, 12 motions, 6 cameras, 20 props)
+  starter-v2/           # Optional articulated presenters, used alongside starter 1.0.0
   seed-m1/              # Minimal M1 fixture pack
 scripts/
   check-deps.mjs        # Dependency pinning and prohibited-dependency gate
@@ -81,6 +82,22 @@ pnpm exec tsx apps/cli/src/index.ts init ./demo
 ```
 
 See [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) for the complete end-to-end authoring workflow (`init → validate → prepare → lock → preview → render → resume/cancel`) and template selection guide.
+
+### Animated presenters
+
+Use [the eight-second dialogue](docs/examples/presenters-v2.json) to try both [redesigned hosts](docs/concepts/starter-presenters/README.md#animation-artwork). The example uses the offline mock speech provider, which produces timing and test tones. Run these commands from the repository root after setup and the starter build above.
+
+```bash
+node apps/cli/dist/index.js assets build packs/starter-v2
+node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starter-v2 --kind character
+node apps/cli/dist/index.js validate docs/examples/presenters-v2.json --pack packs/starter --pack packs/starter-v2
+node apps/cli/dist/index.js lock docs/examples/presenters-v2.json --pack packs/starter --pack packs/starter-v2 --out out/presenter-review/dialogue.lock.json --provider mock
+node apps/cli/dist/index.js render out/presenter-review/dialogue.lock.json --pack packs/starter --pack packs/starter-v2 --out out/presenter-review/export --jobs-dir out/presenter-review/jobs --chunk-frames 60 --backend webgl --encoder auto --json
+```
+
+For interactive playback, run `node apps/cli/dist/index.js preview out/presenter-review/dialogue.lock.json --pack packs/starter --pack packs/starter-v2`. Open the local URL it prints and press Ctrl+C to stop.
+
+To opt in per actor, set its `asset` to `starter.presenter-a@2.0.0` or `starter.presenter-b@2.0.0` and create a new lock with both pack directories. Keep motion and background references at `1.0.0`. Existing locks keep the original artwork. See [pack details and rights](docs/ASSETS.md#animated-presenters).
 
 ### CLI Commands
 

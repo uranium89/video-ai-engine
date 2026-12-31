@@ -1,0 +1,6 @@
+Starter 2.0.0 — Issue 016, presenter art review
+The project owner approved both original concept designs and requested animation and renderer integration.
+Reference designs and prompts: docs/concepts/starter-presenters/README.md.
+Art plates: ChatGPT Images using the project's approved lineup and expression study.
+Detail plates and placement data: packages/renderer/scripts/generate-presenter-details.mjs.
+The draft follows the local starter pack's video test settings. Final release and distribution rights remain pending owner review. No source or runtime redistribution is approved.

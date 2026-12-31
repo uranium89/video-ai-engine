@@ -6,6 +6,7 @@ import {
   type ValidationReport,
 } from '@video-ai-engine/contracts';
 import type { CatalogRegistry } from '@video-ai-engine/catalog';
+import { getPresenterMotion } from '@video-ai-engine/rig';
 import { frameToSampleFloor } from '@video-ai-engine/timeline';
 
 export const MAX_TOTAL_DURATION_SECONDS = 30 * 60; // 30 minutes per docs/DSL.md §3
@@ -185,6 +186,7 @@ export function validateProjectSemantics(
 
     // Actors
     const actorSkeletonMap = new Map<string, string | undefined>();
+    const cutoutActors = new Set<string>();
     const seenActorIds = new Set<string>();
     for (let ai = 0; ai < scene.actors.length; ai++) {
       const actor = scene.actors[ai];
@@ -229,6 +231,7 @@ export function validateProjectSemantics(
           });
         }
         actorSkeletonMap.set(actor.id, entry.asset.skeleton);
+        if (entry.asset.tags.includes('cutout-v1')) cutoutActors.add(actor.id);
       }
 
       // MVP requires initial actor anchor within frame bounds.
@@ -279,6 +282,14 @@ export function validateProjectSemantics(
           });
         }
         const actorSkel = actorSkeletonMap.get(m.actor);
+        if (cutoutActors.has(m.actor) && !getPresenterMotion(m.preset)) {
+          errors.push({
+            code: 'RIG_INCOMPATIBLE',
+            path: `${mPath}/preset`,
+            sceneId: scene.id,
+            message: `No presenter animation is available for "${m.preset}".`,
+          });
+        }
         if (
           actorSkel !== undefined &&
           preset.asset.skeleton !== undefined &&

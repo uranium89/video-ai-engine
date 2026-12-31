@@ -1,8 +1,7 @@
-import { resolve } from 'node:path';
 import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { startPreviewServer } from '@video-ai-engine/renderer/preview/server.js';
 import { loadAndVerifyLock } from './job-runner.js';
-import { getFlagValue } from './validate.js';
+import { getFlagValue, getPackDirs } from './validate.js';
 
 export async function runPreviewCommand(
   args: readonly string[],
@@ -16,7 +15,7 @@ export async function runPreviewCommand(
     return EXIT_CODES.VALIDATION;
   }
 
-  const packDir = getFlagValue(args, '--pack') ?? resolve('packs/starter');
+  const packDirs = getPackDirs(args);
   const portRaw = getFlagValue(args, '--port');
   const port = portRaw !== undefined ? Number(portRaw) : 0;
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
@@ -24,7 +23,7 @@ export async function runPreviewCommand(
     return EXIT_CODES.VALIDATION;
   }
 
-  const verified = loadAndVerifyLock(lockPath, [packDir]);
+  const verified = loadAndVerifyLock(lockPath, packDirs);
   if (!verified.ok) {
     process.stderr.write(
       `${JSON.stringify({ code: verified.code, message: verified.message })}\n`,
@@ -35,6 +34,7 @@ export async function runPreviewCommand(
   const handle = await startPreviewServer({
     lock: verified.lock,
     assetFiles: verified.assetFiles,
+    skins: verified.skins,
     port,
   });
 

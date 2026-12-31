@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "presenter-dialogue",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "seed": 42,
+  "scenes": [
+    {
+      "id": "dialogue",
+      "durationFrames": 240,
+      "template": "dialogue",
+      "background": "starter.office@1.0.0",
+      "actors": [
+        {
+          "id": "host-a",
+          "asset": "starter.presenter-a@2.0.0",
+          "position": [670, 918],
+          "scale": 0.93,
+          "z": 1
+        },
+        {
+          "id": "host-b",
+          "asset": "starter.presenter-b@2.0.0",
+          "position": [1250, 918],
+          "scale": 0.93,
+          "z": 2
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-a",
+          "preset": "starter.wave@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 42
+        },
+        {
+          "actor": "host-a",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 42,
+          "durationFrames": 65
+        },
+        {
+          "actor": "host-a",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 107,
+          "durationFrames": 94
+        },
+        {
+          "actor": "host-a",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 201,
+          "durationFrames": 39
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 88
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 88,
+          "durationFrames": 31
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 119,
+          "durationFrames": 87
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.idle@1.0.0",
+          "startFrame": 206,
+          "durationFrames": 34
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host-a",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 40
+        },
+        {
+          "actor": "host-a",
+          "expression": "concerned",
+          "startFrame": 40,
+          "durationFrames": 74
+        },
+        {
+          "actor": "host-a",
+          "expression": "surprised",
+          "startFrame": 143,
+          "durationFrames": 30
+        },
+        {
+          "actor": "host-a",
+          "expression": "happy",
+          "startFrame": 173,
+          "durationFrames": 67
+        },
+        {
+          "actor": "host-b",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 33
+        },
+        {
+          "actor": "host-b",
+          "expression": "concerned",
+          "startFrame": 55,
+          "durationFrames": 36
+        },
+        {
+          "actor": "host-b",
+          "expression": "happy",
+          "startFrame": 91,
+          "durationFrames": 149
+        }
+      ],
+      "speech": [
+        {
+          "actor": "host-a",
+          "voice": "en-US-AndrewNeural",
+          "locale": "en-US",
+          "text": "What happens if a render stops halfway through?",
+          "lipSync": true,
+          "startFrame": 10,
+          "durationFrames": 96
+        },
+        {
+          "actor": "host-b",
+          "voice": "en-US-JennyNeural",
+          "locale": "en-US",
+          "text": "We pick up from the last saved chunk.",
+          "lipSync": true,
+          "startFrame": 116,
+          "durationFrames": 96
+        }
+      ],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 240,
+        "from": {
+          "center": [960, 540],
+          "zoom": 1
+        },
+        "to": {
+          "center": [960, 540],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue"
+      }
+    }
+  ]
+}

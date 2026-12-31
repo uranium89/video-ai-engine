@@ -33,7 +33,7 @@ export interface RigEvalInput {
   readonly rootScale: number;
   readonly localFrame: number;
   readonly fps: Fps;
-  readonly baseMotion?: {
+  readonly baseMotion?: {readonly pose: PoseSample} | {
     readonly clip: MotionClip;
     readonly startFrame: number;
     readonly durationFrames: number;
@@ -57,7 +57,9 @@ export function evaluateRigPose(skeleton: SkeletonDefinition, input: RigEvalInpu
   const orderedBones = validateAndSortSkeleton(skeleton);
 
   let pose: PoseSample = {};
-  if (input.baseMotion !== undefined) {
+  if (input.baseMotion && 'pose' in input.baseMotion) {
+    pose = input.baseMotion.pose;
+  } else if (input.baseMotion !== undefined) {
     const clipLocal = input.localFrame - input.baseMotion.startFrame;
     pose = sampleMotionClip(
       input.baseMotion.clip,

@@ -35,6 +35,14 @@ Illustrative minimal rig (not a full character):
 ```
 Full humanoid includes pelvis, torso, neck/head, arms/forearms/hands, thighs/shins/feet, face/eyes/brows/mouth slots, back/front z variants. Skin supplies attachment sprite ref, pivot and local offset. Actor origin at ground contact, stable height. Rig compatibility exact skeleton ID/version; no generic retargeting MVP. Validate required slots, missing sprite, atlas crops, draw order, finite transforms and limits; parent transforms unit-tested with known points.
 
+### Front-facing presenters
+
+The [2.0.0 skins](ASSETS.md#animated-presenters) reuse the 1.0.0 humanoid and all twelve starter clips. Both render paths pass the verified skins into `evaluateLockedFrame(lock, frame, skins)`. The renderer uses the resulting world transforms and texture rectangles directly. The original 1.0.0 characters keep their single-image animation path.
+
+The front-facing walk lifts alternating knees, keeping shoe scale constant. Sitting lowers the hips and brings both hands forward. The point, wave, think and talk gestures select hand art at the midpoint of each blend. A new motion blends from the previous endpoint for up to a quarter second, capped at one third of the incoming clip. Gaps ease back to the resting pose. Independent blink and brow layers stay attached to the head. Only a speaking actor with lip sync enabled uses the locked mouth schedule, bounded by both the clip and its actual sample count. At the end the expression supplies the mouth again.
+
+The [pose tests](../packages/rig/src/presets/presenters.test.ts) cover frame rates, attachment switches, gaps and foot scale. The [pack integration tests](../apps/cli/src/commands/presenters.integration.test.ts) cover legacy selection, preview requests, facial states and invalid assets.
+
 ## 3. Motion clip format
 ```json
 {

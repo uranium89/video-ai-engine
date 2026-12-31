@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "starter",
+  "version": "2.0.0",
+  "dependencies": [
+    {
+      "id": "starter",
+      "version": "1.0.0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "starter.presenter-a",
+      "version": "2.0.0",
+      "kind": "character",
+      "tags": [
+        "presenter",
+        "human",
+        "editorial",
+        "blue",
+        "cutout-v1"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/a/skin.json",
+        "source/a/art.png",
+        "source/a/details.png"
+      ],
+      "thumbnail": "previews/presenter-a.png",
+      "skeleton": "starter.humanoid@1.0.0",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "rightsId": "original-presenters-draft"
+    },
+    {
+      "id": "starter.presenter-b",
+      "version": "2.0.0",
+      "kind": "character",
+      "tags": [
+        "presenter",
+        "human",
+        "editorial",
+        "teal",
+        "cutout-v1"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/b/skin.json",
+        "source/b/art.png",
+        "source/b/details.png"
+      ],
+      "thumbnail": "previews/presenter-b.png",
+      "skeleton": "starter.humanoid@1.0.0",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "rightsId": "original-presenters-draft"
+    }
+  ],
+  "rights": [
+    {
+      "id": "original-presenters-draft",
+      "origin": "original",
+      "creator": "video-ai-engine / ChatGPT Images and authored animation details",
+      "license": "LicenseRef-OwnerDraftReview",
+      "proof": "rights/provenance.txt",
+      "commercialVideo": true,
+      "redistributeSource": false,
+      "redistributeRuntime": false,
+      "attribution": "Starter presenters designed with ChatGPT Images."
+    }
+  ]
+}

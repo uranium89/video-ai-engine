@@ -3,12 +3,15 @@ import { createServer, type Server } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { ProjectLock } from '@video-ai-engine/contracts';
+import type { CutoutSkins } from '@video-ai-engine/rig';
+import { checkCutoutResources } from '../stage/cutout.js';
 import { evaluateLockedFrame } from '../stage/locked-evaluator.js';
 import { SHARED_PIXI_STAGE_HELPERS } from '../stage/pixi-stage-script.js';
 
 export interface PreviewServerOptions {
   readonly lock: ProjectLock;
   readonly assetFiles: Readonly<Record<string, string>>;
+  readonly skins?: CutoutSkins;
   readonly port?: number;
 }
 
@@ -154,11 +157,15 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
     let showCaptions = true;
     let lastTick = 0;
     let accumulator = 0;
+    let latestRequest = 0;
 
     async function renderFrame(f) {
+      const request = ++latestRequest;
       currentFrame = Math.max(0, Math.min(TOTAL - 1, Math.floor(f)));
       const res = await fetch('/api/frame?f=' + currentFrame + '&token=' + encodeURIComponent(TOKEN));
       const state = await res.json();
+      // Rapid scrubbing can finish an earlier frame after a later one.
+      if (request !== latestRequest) return;
       renderLockedFrameToStage(PIXI, app, prevLayer, currLayer, state, textures, showCaptions);
 
       document.getElementById('scrubber').value = String(currentFrame);
@@ -235,6 +242,7 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
 export async function startPreviewServer(
   opts: PreviewServerOptions,
 ): Promise<PreviewServerHandle> {
+  checkCutoutResources(opts.lock, opts.assetFiles, opts.skins);
   const token = randomBytes(32).toString('hex');
   const pixiBytes = readFileSync(PIXI_DIST_PATH);
   const routeToBytes = new Map<string, Buffer>();
@@ -289,7 +297,7 @@ export async function startPreviewServer(
         res.end(JSON.stringify({ error: `Frame must be integer in [0, ${opts.lock.totalFrames - 1}]` }));
         return;
       }
-      const state = evaluateLockedFrame(opts.lock, frameNum);
+      const state = evaluateLockedFrame(opts.lock, frameNum, opts.skins);
       res.writeHead(200, {
         'content-type': 'application/json; charset=utf-8',
         'cache-control': 'no-store',

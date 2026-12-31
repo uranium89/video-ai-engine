@@ -99,6 +99,14 @@ video assets inspect starter.presenter-a@1.0.0 --json
 Return exact ref, styleFamily, tags, compatible skeleton, supported expression/motions, bounds, allowed usage, and local preview reference. Stable sort by ref. Agent chooses from catalog, does not fabricate IDs. Pack authors can tag bilingual names and synonyms; semantic/vector search later, deterministic exact filters initially. Optional retrieval of top thumbnails must not require a paid image model.
 If no matching asset: agent revises scene or proposes an asset work order with kind, style, dimensions, anchor, rig slots, required motions, rights and acceptance image. Missing final assets cannot be silently generated or replaced.
 
+### Animated presenters
+
+The [starter 2.0.0 pack](../packs/starter-v2/pack.json) contains two optional `cutout-v1` characters. It depends on starter 1.0.0 for motions and scenery. Supply each directory explicitly with a separate `--pack` flag for discovery, validation, locking, preview and export. See the [working example](../README.md#animated-presenters). The original version and defaults are unchanged. Keep the old lock to switch back.
+
+For each character the first source is `skin.json`. Its locked digest covers the actor reference, exact skeleton, shoe orientation, two texture digests and all named frames. Each frame gives the zero-based page, source x/y/width/height in pixels, then left/top/width/height relative to the bone in rig units. Page 0 holds the approved design’s head, jacket, sleeve and shoe. Page 1 holds the [authored animation details](../packages/renderer/scripts/generate-presenter-details.mjs). The builder checks the ordered sources and bounds before replacing the built pack. Preview and export verify both built PNGs against the locked descriptor. Missing frames, mismatched skeletons or altered artwork fail validation. Rebuild and relock after deliberate artwork changes.
+
+The [concepts and source prompts](concepts/starter-presenters/README.md#animation-artwork) record provenance. Both starter packs remain under draft rights review. Concept approval covers local animation work. Public release and redistribution require separate owner approval.
+
 ## 5. Starter pack backlog
 Counts below proposed; not actual content.
 | Group | Deliverable |

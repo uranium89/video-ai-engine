@@ -14,7 +14,7 @@ import {
   MockSpeechProvider,
   SsmlValidationError,
 } from '@video-ai-engine/speech';
-import { getFlagValue } from './validate.js';
+import { getFlagValue, getPackDirs } from './validate.js';
 
 export async function runLockCommand(
   args: readonly string[],
@@ -29,7 +29,7 @@ export async function runLockCommand(
   }
 
   const outPath = resolve(getFlagValue(args, '--out') ?? 'out/project.lock.json');
-  const packDir = resolve(getFlagValue(args, '--pack') ?? 'packs/starter');
+  const packDirs = getPackDirs(args);
   const providerName = getFlagValue(args, '--provider') ?? 'mock';
   const cacheDir = resolve(getFlagValue(args, '--cache-dir') ?? '.cache/speech');
 
@@ -53,7 +53,7 @@ export async function runLockCommand(
     return EXIT_CODES.VALIDATION;
   }
 
-  const loaded = loadPacks([packDir]);
+  const loaded = loadPacks(packDirs);
   if (!loaded.ok) {
     if (jsonFlag) {
       process.stdout.write(`${JSON.stringify({ ok: false, errors: loaded.errors }, null, 2)}\n`);

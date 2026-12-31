@@ -32,6 +32,11 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const command = args[0];
   const jsonFlag = args.includes('--json');
+  if (args.some((arg, i) => arg === '--pack' && (!args[i + 1]?.trim() || args[i + 1]?.startsWith('--')))) {
+    process.stderr.write('Supply a directory after each --pack flag.\n');
+    process.exitCode = EXIT_CODES.VALIDATION;
+    return;
+  }
 
   if (command === 'doctor') {
     const report = await runDoctor();

@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { buildPack } from '@video-ai-engine/asset-builder';
 import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { loadPacks, type AssetKind } from '@video-ai-engine/catalog';
-import { getFlagValue } from './validate.js';
+import { getFlagValue, getPackDirs } from './validate.js';
 
 export function runAssetsCommand(args: readonly string[], jsonFlag: boolean): number {
   const sub = args[0];
@@ -34,8 +34,7 @@ export function runAssetsCommand(args: readonly string[], jsonFlag: boolean): nu
     }
   }
 
-  const packDir = getFlagValue(args, '--pack') ?? resolve('packs/seed-m1');
-  const loaded = loadPacks([packDir]);
+  const loaded = loadPacks(getPackDirs(args, 'packs/seed-m1'));
   if (!loaded.ok) {
     if (jsonFlag) {
       process.stdout.write(`${JSON.stringify({ ok: false, errors: loaded.errors }, null, 2)}\n`);
@@ -67,6 +66,7 @@ export function runAssetsCommand(args: readonly string[], jsonFlag: boolean): nu
             tags: item.asset.tags,
             skeleton: item.asset.skeleton ?? null,
             bounds: item.asset.bounds ?? null,
+            ...(item.asset.thumbnail ? { thumbnail: item.asset.thumbnail } : {}),
             commercialVideo: item.rights.commercialVideo,
             sha256: item.sha256 ?? null,
           })),

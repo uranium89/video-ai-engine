@@ -6,6 +6,8 @@ This document captures the business rules enforced by Milestone M2 (Issues `014�
 
 ## Documented M2 Assumptions & Draft Items
 
+- **Issue 016, approved presenter redesign (BR-M2-001–005, BR-M2-007).** The owner approved the two [concepts](../concepts/starter-presenters/README.md) for an optional starter 2.0.0 pack. Exact 1.0.0 references must retain their original art and frame output. Redesigns must show the existing motions, four expressions, blinks and eight mouth shapes in both preview and export. Speech overrides only the speaking character’s mouth. Given the same locked inputs, seeking to a frame must reproduce its pose. Missing parts, changed artwork or incompatible skeletons must fail verification. See [animation review](../ANIMATION.md#7-testing) and the release checklist for separate visual and rights sign-off.
+
 - **Font:** No external OFL WOFF2 font binary was supplied for offline bundling; M2 continues using the deterministic sans-serif/monospace font stack established in M1. Font bundling remains deferred.
 - **Starter Character Art (Issue 016):** `packs/starter` provides original programmatically generated editorial-flat cutout sprites (`presenter-a` and `presenter-b`, 4 facial expressions, blink, 8 mouth states) under `rightsId: "original-m2-starter-draft"` pending final owner art-style sign-off.
 - **Atlas Packing (Issue 015):** Wrapped behind the `AssetPacker` adapter interface in `packages/asset-builder` so the packing backend can be swapped without changing callers. Settings: max 4096×4096 px, 2 px padding + 1 px edge extrusion, no rotation, no trim, sorted input order.
