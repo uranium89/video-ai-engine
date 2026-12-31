@@ -1,0 +1,72 @@
+# Starter presenter concepts · Round 1
+
+Concepts for [Issue 016](../../ROADMAP.md) and [starter pack art review](../../ASSETS.md). Both designs need owner approval before work on animation parts. These images are visual references, separate from the version 1.0.0 pack.
+
+## Full-length lineup
+
+Presenter A is on the left. Presenter B is on the right.
+
+![A in a cobalt overshirt gestures toward B, who wears a teal blazer and cream trousers.](lineup.png)
+
+At the size of the [dialogue example](../../examples/fixture-60s.json) viewed at 320 × 180, the 900 px rig at 0.78 scale stands about 117 px tall. This reference shows the pair at approximately that height. It does not show final scene spacing or motion.
+
+<img src="lineup.png" height="129" alt="Small-size comparison of the presenters’ silhouettes and outfits">
+
+## Facial expressions
+
+The top row shows A and the bottom row shows B. Read each row from left to right for neutral, happy, concerned and surprised.
+
+![The presenters show four emotions through variations in their brows, eyes and mouths.](expressions.png)
+
+## Design sheet
+
+| Feature | Shared direction |
+| --- | --- |
+| Staging | Front-facing adult hosts with a slight turn toward each other. Keep their hands and shoulders clear of each other. In a 16:9 scene, keep the pair inside the 5% safe area. |
+| Scale | Aim for about five heads in height. Use the existing 900 px humanoid design height and ground contact between the feet for eventual animation. Compare the pair at the same scale. |
+| Silhouette | Give `starter.presenter-a` a swept wave of hair, an open blue overshirt and tapered trousers. Give `starter.presenter-b` a flared bob, a cropped teal blazer and wide ivory trousers. |
+| Color | Use the pack’s blue and teal color families. Contrast cream accents and warm skin tones with the dark office backdrop. Use marigold for B’s top. |
+| Line and light | Use a few tapered ink contours, roughly 3–5 px at 900 px character height, with thicker brows. Use one flat shadow tone per material and light from the upper left. |
+| Typography | Keep character artwork free of labels, lettering and logos. The engine draws text separately. |
+| Review | Judge the faces and the shapes of the clothing at full size and in a small preview. Motion and lip sync need a later test with the approved parts in the renderer. |
+
+## Image source
+
+Generated with the built-in ChatGPT Images tool for concept review. Art and rights approval remain pending. No external character reference was supplied.
+
+<details>
+<summary>Full-length lineup prompt</summary>
+
+Create a single original character lineup for a polished 2D animated explainer series. A landscape character design plate, about 4:3. Exactly TWO adult human co-hosts, one on the left and one on the right, equal visual weight, full length from hair to shoes, shoes on the same baseline. The pair fills the frame vertically with 6% clear space above and below. Plain solid dark slate-blue background (#24364F), no furniture, no scenery, no panels, no words, no lettering, no labels or logos. Leave a clear gap between their hands and silhouettes.
+
+Art direction: sophisticated flat editorial illustration with the warmth and personality of a hand-designed TV animation model sheet. Striking clean silhouettes, sculpted geometric hair, lively and slightly asymmetric dark eyebrows, expressive dark eyes with small cream whites, soft angular noses, warm smiles. Clearly adult proportions stylized to about FIVE heads tall for excellent readability when small. Clean, deliberate curves, crisp solid color fills, selective dark ink contours with tapered ends, one simple cut-paper shadow tone per material, tiny restrained highlights on hair edges for contrast against the navy. Light from upper left. No gradients, texture, airbrushing, gloss, 3D, anime, photorealism or exaggerated caricature.
+
+Left, Presenter A, is a warm, inquisitive man in his early thirties with light warm tan skin, a softly squared jaw, a bold swept-up wave of short midnight hair, and no facial hair. A vivid cornflower blue open chore jacket with rolled cuffs and one patch pocket, ivory crew-neck tee, tailored medium slate-blue chinos, cream low-top sneakers. Natural open smile mid-question, one eyebrow up. One arm bent at the elbow, palm open toward the space between them in a gentle presenting gesture, his other arm relaxed by his side.
+
+Right, Presenter B, is a confident, friendly woman in her early thirties with warm medium brown skin, rich espresso chin-length flared bob with a side part, small round gold stud earrings, defined brows. A vivid jade-teal cropped blazer over a marigold top, high-waisted warm ivory wide-leg ankle trousers, dark teal loafers with light soles. A knowing cheerful smile, head slightly tilted as if listening. Arms relaxed with a slight bend and both hands visible.
+
+Both standing, shoulders and feet mostly facing the viewer with a subtle inward turn, calm welcoming eye contact. Keep eyes, brows and mouths unobstructed. Readable gaps between limbs and body, believable hands, simple folds at the elbows, relaxed balanced stances. Make them look like two distinctive people drawn by the exact same artist for the same show.
+
+</details>
+
+<details>
+<summary>Lineup refinement using the first draft as reference</summary>
+
+Refine this same pair of original illustrated presenters on a flat dark slate-blue background for the final character concept sheet. Correct the gaze of BOTH characters. Make them look directly at the viewer, with aligned pupils in both eyes of each face, clear dark brown irises with one tiny pinpoint glint each, no wandering eye, no sideways glances. Preserve their individual warm smiles, expressive brows, confident adult faces and hairstyle shapes. Keep all the clothing, hand gestures, poses, palette, proportions and clean graphic illustration style faithful to this exact image. Keep the same 4:3 landscape framing but allow a little more breathing room around the lineup so there is a clear strip of plain background above the hair and below the shoes, about 6% margin. No text, no added objects.
+
+</details>
+
+<details>
+<summary>Expression study using the refined lineup as reference</summary>
+
+Create a companion facial expression study for the two original adult animated presenters in the reference image. Very wide landscape 2:1 character model sheet. Exactly eight complete head-and-shoulders portraits arranged in two evenly spaced horizontal rows of FOUR portraits each. Keep the dark slate blue background color from the reference, with no lines or boxes. The same male host in blue from the reference appears four times across the entire TOP row. The same female host in teal from the reference appears four times across the entire BOTTOM row. Leave enough air in all directions so each hairstyle is completely visible from the top and sides. All eight portraits show the face at the same large scale, nearly straight on, looking toward the viewer with both pupils aligned. Show a little of their shoulders, jacket lapels and shirt necklines. No hands, no lower bodies.
+
+The LEFT TO RIGHT expression order is identical for both rows:
+1. Attentive neutral, level relaxed brows and lips gently closed.
+2. Warm genuine joy, wide toothy smile, cheeks lifting, smiling open eyes.
+3. Concern, inner eyebrows visibly raised and drawn together, worried eyes and a gently downturned closed mouth.
+4. Surprise, both eyebrows high, eyes noticeably wide, rounded open O mouth.
+
+Use the reference image as the strict identity and style guide. Preserve the original face shapes, distinctive quiff and side-parted bob with copper edge, skin tones, gold stud earrings, clothing and drawing style. Hold face angle, hair volume and eye spacing steady within each row. Clear and appealing at a small scale. Precise flat shapes, minimal hard-edged shadows, consistent line weight, warm expressive storytelling through the eyebrows, eyes and mouth. No writing, no captions, no symbols, no extra faces.
+
+</details>
