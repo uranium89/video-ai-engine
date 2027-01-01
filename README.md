@@ -105,6 +105,8 @@ node apps/cli/dist/index.js lock docs/examples/presenters-v2.json --pack packs/s
 node apps/cli/dist/index.js render out/presenter-review/dialogue.lock.json --pack packs/starter --pack packs/starter-v2 --out out/presenter-review/export --jobs-dir out/presenter-review/jobs --chunk-frames 60 --backend webgl --encoder auto --json
 ```
 
+The two 2.0.0 presenters use [DragonBones skinning](docs/ANIMATION.md#dragonbones-skinning) by default. Set `VIDEO_RIG=mesh` for the procedural mesh fallback.
+
 For interactive playback, run `node apps/cli/dist/index.js preview out/presenter-review/dialogue.lock.json --pack packs/starter --pack packs/starter-v2`. Open the local URL it prints and press Ctrl+C to stop.
 
 To opt in per actor, set its `asset` to `starter.presenter-a@2.0.0` or `starter.presenter-b@2.0.0` and create a new lock with both pack directories. Motion and camera presets stay at `1.0.0`. The dialogue example keeps the original office. See [pack details and rights](docs/ASSETS.md#animated-presenters).

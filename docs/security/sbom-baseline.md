@@ -20,6 +20,7 @@ Date: 2026-12-30 | Milestone: M5 (Issue 028 refresh; baseline established in M0 
 | `tsx` | `4.23.18` | MIT | https://tsx.hirok.io | Direct TypeScript execution for CLI & spikes |
 | `ajv` | `8.21.0` | MIT | https://ajv.js.org | JSON Schema 2020-12 strict validator |
 | `ajv-formats` | `3.0.1` | MIT | https://github.com/ajv-validator/ajv-formats#readme | Ajv format validators |
+| `pixi-dragonbones-runtime` | `8.0.3` | MIT | https://github.com/h1ve2/pixi-dragonbones-runtime | Weighted presenter meshes |
 | `pixi.js` | `8.24.0` | MIT | http://pixijs.com/ | WebGPU / WebGL2 2D renderer |
 | `playwright` | `1.66.1` | Apache-2.0 | https://playwright.dev | Browser GPU host & automated capture |
 | `microsoft-cognitiveservices-speech-sdk` | `1.53.0` | MIT | https://github.com/microsoft/cognitive-services-speech-sdk-js | Loaded dynamically by `AzureSpeechProvider` for opt-in live synthesis. Azure service terms are separate. |

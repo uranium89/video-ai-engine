@@ -10,6 +10,7 @@ export interface CutoutPart {
   readonly rect: CutoutFrame;
   readonly matrix: Mat2D;
   readonly flipX: boolean;
+  readonly fabric?: { lift: number; leftLift: number; bend: number; compression: number; lean: number };
   readonly cuff?: { matrix: Mat2D; seam: number; color: number };
 }
 
@@ -54,10 +55,24 @@ export function poseCutout(
     baseMotion: motion,
   });
   const parts: CutoutPart[] = [];
+  // Atlas rows just above the rolled cuffs, measured from the sleeve frame.
+  const fabric = skin.id === 'starter.presenter-a@2.0.0' ? { seam: 380, color: 0x385bc1 }
+    : skin.id === 'starter.presenter-b@2.0.0' ? { seam: 425, color: 0x087976 } : undefined;
   function add(attachment: string, matrix: Mat2D, flipX = false, cuff?: CutoutPart['cuff']) {
     const rect = skin.frames[attachment];
     if (!rect) throw new Error(`Missing ${attachment} on ${skin.id}`);
-    parts.push({texture: textureKey(skin.id, rect[0]), attachment, rect, matrix, flipX, ...(cuff && {cuff})});
+    const side = flipX ? 'l' : 'r';
+    const delta = motion.pose;
+    const strain = fabric && ['body', 'arm-upper', 'arm-lower', 'thigh', 'shin', 'knee'].includes(attachment)
+      ? {
+          leftLift: Math.min(1, Math.abs(delta['arm-l']?.rotation ?? 0) / 90),
+          lift: Math.min(1, Math.abs(delta['arm-' + side]?.rotation ?? 0) / 90),
+          bend: Math.tanh((delta['forearm-' + side]?.rotation ?? 0) / 80) * (flipX ? -1 : 1),
+          compression: Math.tanh(4 * (1 - (delta['thigh-' + side]?.scaleY ?? 1)) +
+            Math.abs(delta['shin-' + side]?.rotation ?? 0) / 90),
+          lean: Math.tanh((delta.torso?.rotation ?? 0) / 10),
+        } : undefined;
+    parts.push({...(strain && {fabric: strain}), texture: textureKey(skin.id, rect[0]), attachment, rect, matrix, flipX, ...(cuff && {cuff})});
   }
 
   const seated = motion.preset === 'starter.sit@1.0.0';
@@ -65,9 +80,6 @@ export function poseCutout(
   // Bring the far arm forward to rest on the knee when seated.
   const slots = seated ? [...pose.slots].sort((a, b) =>
     Number(farArm(a.bone)) - Number(farArm(b.bone))) : pose.slots;
-  // Atlas rows just above the rolled cuffs, measured from the sleeve frame.
-  const fabric = skin.id === 'starter.presenter-a@2.0.0' ? { seam: 380, color: 0x385bc1 }
-    : skin.id === 'starter.presenter-b@2.0.0' ? { seam: 425, color: 0x087976 } : undefined;
   for (const slot of slots) {
     if (slot.attachment === 'arm-upper') {
       const elbow = pose.boneWorldMatrices[slot.bone.replace('arm-', 'forearm-')];

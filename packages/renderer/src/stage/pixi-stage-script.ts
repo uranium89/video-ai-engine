@@ -1,8 +1,10 @@
+import { DRAGON_SKIN } from './dragon-skin.js';
 /**
  * Shared browser-side PixiJS v8 scene drawing helpers used by both
  * the export RenderWorker and the offline loopback preview server (BR-M4-006).
  */
 export const SHARED_PIXI_STAGE_HELPERS = `
+${DRAGON_SKIN}
 function parseHexColor(input, fallback) {
   if (typeof input === 'number' && Number.isFinite(input)) return input;
   if (typeof input !== 'string') return fallback;
@@ -38,6 +40,65 @@ function drawMouthIndicator(layer, actor, x, y, scale) {
   layer.addChild(g);
 }
 
+// Work in unmirrored bone units. UVs remain local to the cached atlas frame.
+function clothGrid(key, left, top, width, height, strain) {
+  const {lift, leftLift, bend, compression, lean} = strain;
+  const cols = 8, rows = 16;
+  const vertices = [], uvs = [], indices = [];
+  const weight = (distance, radius) => Math.exp(-((distance / radius) ** 2));
+  for (let row = 0; row <= rows; row++) {
+    for (let col = 0; col <= cols; col++) {
+      const u = col / cols, v = row / rows;
+      const x = left + width * u, y = top + height * v;
+      const edge = 2 * u - 1;
+      let dx = 0, dy = 0;
+      if (key === 'body') {
+        const raise = (x < 0 ? leftLift : lift) * edge ** 2 * weight(y + 225, 68);
+        dx = -5 * edge * raise + 6 * lean * weight(y + 100, 68);
+        dy = -13 * raise + 5 * lean * edge * weight(y + 85, 60);
+      } else if (key === 'sleeve') {
+        const pinch = weight(y - 85, 19);
+        dx = edge * (6 * lift * weight(y - 7, 30) - 5 * Math.abs(bend) * pinch);
+        dy = -8 * bend * edge * pinch - 5 * lift * weight(y - 30, 26);
+      } else if (key === 'forearm' || key === 'cuff') {
+        dx = edge * Math.abs(bend) * (key === 'cuff' ? 3 : 4 * weight(y - 19, 18));
+        dy = 3 * bend * edge * weight(y, 22);
+      } else {
+        const d = key === 'thigh' ? y - 148 : y;
+        const bulge = weight(d, 37);
+        dx = edge * compression * (5 * bulge - 1.5 * weight(d - 50, 24));
+        dy = compression * (6 * edge * bulge + 4 * Math.sin(d / 10) * weight(d, 55));
+      }
+      vertices.push(x + dx, y + dy);
+      uvs.push(u, v);
+      if (col < cols && row < rows) {
+        const i = row * (cols + 1) + col;
+        indices.push(i, i + 1, i + cols + 1, i + 1, i + cols + 2, i + cols + 1);
+      }
+    }
+  }
+  return {vertices: new Float32Array(vertices), uvs: new Float32Array(uvs), indices: new Uint16Array(indices)};
+}
+
+function drawFolds(PIXI, layer, key, matrix, mirror, strain) {
+  const sleeve = key === 'sleeve';
+  if (!sleeve && key !== 'shin' && key !== 'knee') return;
+  const amount = sleeve ? Math.abs(strain.bend) : strain.compression;
+  if (!amount) return;
+  const side = sleeve && strain.bend > 0 ? -1 : 1;
+  const x = sleeve ? 23 : 38;
+  const y = sleeve ? 94 - 9 * amount : 32 - 15 * amount;
+  const length = (sleeve ? 40 : 65) * amount;
+  const folds = new PIXI.Graphics();
+  folds.moveTo(x, y).quadraticCurveTo(x - length * 0.42, y - 14, x - length, y - 11)
+    .quadraticCurveTo(x - length * 0.5, y - 6, x, y + 3).fill({color: 0x101c3a, alpha: 0.32 * amount});
+  folds.moveTo(x - 3, y + 6).lineTo(x - length * 0.72, y + 2).lineTo(x - 5, y + 10)
+    .fill({color: 0xffffff, alpha: 0.22 * amount});
+  folds.setFromMatrix(new PIXI.Matrix(...matrix));
+  folds.scale.x *= mirror * side;
+  layer.addChild(folds);
+}
+
 // Cache the subtextures by their loaded page, so eviction also releases the frame cache.
 const cutoutFrames = new WeakMap();
 function drawCutout(PIXI, layer, textures, parts) {
@@ -58,6 +119,23 @@ function drawCutout(PIXI, layer, textures, parts) {
       if (!frame) {
         frame = new PIXI.Texture({source: sheet.source, frame: new PIXI.Rectangle(x, y + from, w, to - from)});
         frames.set(key, frame);
+      }
+      if (part.fabric) {
+        const grid = clothGrid(key, left, offset, width, (to - from) * height / h, part.fabric);
+        if (PixiFactory) skinStrip(frame, sheet, key, grid, part.fabric, () =>
+          clothGrid(key, left, offset, width, (to - from) * height / h,
+            {lift:0, leftLift:0, bend:0, compression:0, lean:0}));
+        const mesh = new PIXI.MeshSimple({texture: frame, ...grid});
+        mesh.autoUpdate = false;
+        // MeshSimple owns this geometry. The atlas texture is shared across frames.
+        const geometry = mesh.geometry;
+        mesh.once('destroyed', () => geometry.destroy());
+        mesh.setFromMatrix(new PIXI.Matrix(...matrix));
+        const mirror = part.flipX ? -1 : 1;
+        mesh.scale.x *= mirror;
+        layer.addChild(mesh);
+        drawFolds(PIXI, layer, key, matrix, mirror, part.fabric);
+        return;
       }
       const sprite = new PIXI.Sprite(frame);
       sprite.anchor.set(-left / width, -offset * h / ((to - from) * height));

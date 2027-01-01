@@ -1,3 +1,4 @@
+import { dragonModules, dragonFactoryImport } from './dragon-modules.js';
 import { randomBytes } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -52,6 +53,7 @@ const WORKER_HTML = `<!doctype html>
   <canvas id="stage"></canvas>
   <script type="module">
     import * as PIXI from '/pixi.min.mjs';
+    RUNTIME_FACTORY
     ${SHARED_PIXI_STAGE_HELPERS}
 
     let app = null;
@@ -207,6 +209,7 @@ export class PixiRenderWorker {
     this.maxPendingFrames = Math.max(1, Math.min(2, opts.maxPendingFrames ?? 2));
 
     const token = randomBytes(24).toString('hex');
+    const modules = dragonModules(token, opts.skins);
     const pixiBytes = readFileSync(PIXI_DIST_PATH);
     const routeToBytes = new Map<string, Buffer>();
     const assetManifest: Array<{ ref: string; url: string }> = [];
@@ -233,8 +236,14 @@ export class PixiRenderWorker {
             "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'",
         });
         res.end(
-          WORKER_HTML.replace('/pixi.min.mjs', `/pixi.min.mjs?token=${token}`),
+          WORKER_HTML.replace('RUNTIME_FACTORY', dragonFactoryImport(token, modules)).replace('/pixi.min.mjs', `/pixi.min.mjs?token=${token}`),
         );
+        return;
+      }
+      const moduleSource = modules.get(parsed.pathname);
+      if (moduleSource !== undefined) {
+        res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' });
+        res.end(moduleSource);
         return;
       }
       if (parsed.pathname === '/pixi.min.mjs') {
@@ -443,3 +452,5 @@ export class PixiRenderWorker {
     this.skins = {};
   }
 }
+
+export { presenterRuntime } from './dragon-modules.js';

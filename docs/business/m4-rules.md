@@ -20,7 +20,7 @@ This document captures the business rules enforced by Milestone M4 (Issues `023โ
 - **Source:** `docs/ARCHITECTURE.md` ยง5, `docs/PRD.md` BR-07 & FR-10, `docs/ROADMAP.md` Issue 023
 - **Preconditions:** Valid `ProjectLock` and resolved render/encoder configuration.
 - **Rule:**
-  - `jobKey` is SHA-256 over canonical JSON `{ chunkFrames, encoder, lockHash, pixiVersion, profile, requestedBackend, resolvedBackend, browserVersion }`. Accelerated macOS WebGL jobs also include the resolved adapter so Metal and legacy software frames cannot mix.
+  - `jobKey` is SHA-256 over canonical JSON `{ chunkFrames, encoder, lockHash, pixiVersion, profile, requestedBackend, resolvedBackend, browserVersion }`. Accelerated macOS WebGL jobs also include the resolved adapter so Metal and legacy software frames cannot mix. For the two starter 2.0.0 presenters, include the active rig runtime and binding revision in the key so a resumed job cannot mix mesh and DragonBones frames.
   - Valid states: `QUEUED`, `PREPARING`, `RENDERING`, `MIXING`, `ENCODING`, `VERIFYING`, `COMPLETE`, `CANCELED`, `FAILED`.
   - Allowed forward transitions follow the pipeline order; `CANCELED` and `FAILED` are terminal for an attempt.
   - `resume` creates a new attempt on the same immutable `jobKey` transitioning from `CANCELED`/`FAILED` back to `PREPARING` or `RENDERING`.

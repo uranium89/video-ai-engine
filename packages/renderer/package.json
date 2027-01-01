@@ -27,6 +27,7 @@
     "@video-ai-engine/export": "workspace:*",
     "@video-ai-engine/rig": "workspace:*",
     "@video-ai-engine/timeline": "workspace:*",
+    "pixi-dragonbones-runtime": "8.0.3",
     "pixi.js": "8.24.0",
     "playwright": "1.66.1"
   },

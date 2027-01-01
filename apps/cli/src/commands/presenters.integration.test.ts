@@ -55,6 +55,16 @@ describe('Issue 016: opt-in presenter pack (BR-M2-001–005, BR-M2-007)', () => 
   it('previews the same poses as export across scrubs, transitions and chunk boundaries', async () => {
     const server = await startPreviewServer(assets);
     try {
+      const runtime = new URL(server.url);
+      runtime.pathname = '/dragon/pixi/PixiFactory.mjs';
+      expect((await fetch(runtime.origin + runtime.pathname)).status).toBe(401);
+      const module = await fetch(runtime);
+      if (process.env.VIDEO_RIG === 'mesh') {
+        expect(module.status).toBe(404);
+      } else {
+        expect(module.status).toBe(200);
+        expect(await module.text()).toContain('/pixi.min.mjs?token=' + server.token);
+      }
       const frames = [0, 41, 42, 46, 59, 60, 119, 120, 179, 180, 239, 42];
       for (const frame of frames) {
         const url = new URL(server.url);

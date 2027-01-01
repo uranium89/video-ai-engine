@@ -1,3 +1,4 @@
+import { dragonModules, dragonFactoryImport } from '../worker/dragon-modules.js';
 import { randomBytes } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -114,6 +115,7 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
   </footer>
   <script type="module">
     import * as PIXI from '/pixi.min.mjs?token=${token}';
+    RUNTIME_FACTORY
     ${SHARED_PIXI_STAGE_HELPERS}
 
     const TOKEN = ${JSON.stringify(token)};
@@ -244,6 +246,7 @@ export async function startPreviewServer(
 ): Promise<PreviewServerHandle> {
   checkCutoutResources(opts.lock, opts.assetFiles, opts.skins);
   const token = randomBytes(32).toString('hex');
+  const modules = dragonModules(token, opts.skins);
   const pixiBytes = readFileSync(PIXI_DIST_PATH);
   const routeToBytes = new Map<string, Buffer>();
   const assetManifest: Array<{ ref: string; url: string }> = [];
@@ -255,7 +258,7 @@ export async function startPreviewServer(
     assetManifest.push({ ref, url: `${route}?token=${token}` });
   }
 
-  const html = buildPreviewHtml(token, opts.lock);
+  const html = buildPreviewHtml(token, opts.lock).replace('RUNTIME_FACTORY', dragonFactoryImport(token, modules));
 
   const server: Server = createServer((req, res) => {
     const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
@@ -277,6 +280,12 @@ export async function startPreviewServer(
       return;
     }
 
+    const moduleSource = modules.get(parsed.pathname);
+    if (moduleSource !== undefined) {
+      res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' });
+      res.end(moduleSource);
+      return;
+    }
     if (parsed.pathname === '/pixi.min.mjs') {
       res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' });
       res.end(pixiBytes);

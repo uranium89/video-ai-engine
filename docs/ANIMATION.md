@@ -116,3 +116,30 @@ of the incoming track. Walking lifts one knee along a shallow outward arc while
 the opposite sole stays planted. The 30 fps two-presenter regression sequence
 checks wrist and elbow attachment, ground contact and wrist travel under 60
 design pixels per frame at unit scale. This bound applies to that sequence only.
+
+### Presenter fabric deformation
+
+Both starter 2.0.0 presenters use an 8 × 16 grid per deformable strip in preview
+and export. The renderer samples the blended pose each frame, so seeking requires
+no simulation history. Arm lift pulls the corresponding jacket shoulder upward.
+Torso lean shifts the waist, and signed elbow flexion compresses the inside of
+the sleeve and rotates the crease direction when the bend changes sign. Knee
+folds respond to both shin rotation and thigh shortening because front-facing
+sitting can have zero shin rotation. At rest the grid is flat and folds disappear.
+
+This changes rendered pixels without changing locks, artwork, bone transforms
+or other skins. The [grid tests](../packages/renderer/src/stage/cloth.test.ts)
+check rest positions, UV stability and triangle orientation under load.
+
+### DragonBones skinning
+
+The two 2.0.0 presenters use [local DragonBones armatures](adr/006-presenter-skinning.md)
+by default. The renderer builds weighted mesh displays from verified atlas strips
+in memory. The existing pose controls the shoulder, elbow, sleeve and knee bones.
+The weighted vertex displacement is added to the procedural grid before the
+world transform. No new artwork or changes to project JSON are required.
+
+To compare with the procedural mesh, set `VIDEO_RIG=mesh` on the preview or render
+command in the [presenter example](../README.md#animated-presenters). Use the
+same setting to resume a job. Each mode has a separate job key. Compare preview
+and export pixels on the same GPU backend.

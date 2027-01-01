@@ -46,7 +46,7 @@ import {
   type VideoEncoder,
 } from '@video-ai-engine/export';
 import { captureBatches } from './capture-batches.js';
-import { PixiRenderWorker, RenderWorkerError } from '@video-ai-engine/renderer/worker/render-worker.js';
+import { presenterRuntime, PixiRenderWorker, RenderWorkerError } from '@video-ai-engine/renderer/worker/render-worker.js';
 import {
   decodeMonoWav,
   mixMonoToStereoWav,
@@ -372,7 +372,9 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
     };
     const backendReceipt = await worker.open(workerOptions);
 
+    const rigRuntime = presenterRuntime(verified.skins);
     const jobKey = computeJobKey({
+      ...(rigRuntime && { rigRuntime }),
       ...(!legacy && process.platform === 'darwin' && opts.requestedBackend === 'webgl'
         ? { adapter: backendReceipt.adapter } : {}),
       lockHash: lock.lockHash,
