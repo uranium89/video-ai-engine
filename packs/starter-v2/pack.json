@@ -193,6 +193,534 @@
         "height": 1080
       },
       "thumbnail": "previews/finance-grid.png"
+    },
+    {
+      "id": "starter.prop-laptop",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "laptop",
+        "prop",
+        "icon",
+        "tech",
+        "device",
+        "work"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/laptop.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/laptop.png"
+    },
+    {
+      "id": "starter.prop-phone",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "phone",
+        "prop",
+        "icon",
+        "tech",
+        "device",
+        "mobile"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/phone.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/phone.png"
+    },
+    {
+      "id": "starter.prop-desk",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "desk",
+        "prop",
+        "icon",
+        "office",
+        "furniture"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/desk.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/desk.png"
+    },
+    {
+      "id": "starter.prop-chair",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "chair",
+        "prop",
+        "icon",
+        "office",
+        "furniture"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/chair.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/chair.png"
+    },
+    {
+      "id": "starter.prop-book",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "book",
+        "prop",
+        "icon",
+        "education",
+        "reading"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/book.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/book.png"
+    },
+    {
+      "id": "starter.prop-board",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "board",
+        "prop",
+        "icon",
+        "education",
+        "presentation"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/board.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/board.png"
+    },
+    {
+      "id": "starter.prop-coin",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "coin",
+        "prop",
+        "icon",
+        "finance",
+        "money"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/coin.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/coin.png"
+    },
+    {
+      "id": "starter.prop-wallet",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "wallet",
+        "prop",
+        "icon",
+        "finance",
+        "money"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/wallet.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/wallet.png"
+    },
+    {
+      "id": "starter.prop-graph-panel",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "graph-panel",
+        "prop",
+        "icon",
+        "finance",
+        "data",
+        "chart"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/graph-panel.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/graph-panel.png"
+    },
+    {
+      "id": "starter.prop-document",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "document",
+        "prop",
+        "icon",
+        "office",
+        "paper",
+        "contract"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/document.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/document.png"
+    },
+    {
+      "id": "starter.prop-arrow",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "arrow",
+        "prop",
+        "icon",
+        "ui",
+        "direction",
+        "flow"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/arrow.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/arrow.png"
+    },
+    {
+      "id": "starter.prop-light-bulb",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "light-bulb",
+        "prop",
+        "icon",
+        "idea",
+        "science",
+        "insight"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/light-bulb.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/light-bulb.png"
+    },
+    {
+      "id": "starter.prop-cloud",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "cloud",
+        "prop",
+        "icon",
+        "tech",
+        "infrastructure"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/cloud.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/cloud.png"
+    },
+    {
+      "id": "starter.prop-server",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "server",
+        "prop",
+        "icon",
+        "tech",
+        "infrastructure",
+        "backend"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/server.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/server.png"
+    },
+    {
+      "id": "starter.prop-shield",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "shield",
+        "prop",
+        "icon",
+        "security",
+        "trust"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/shield.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/shield.png"
+    },
+    {
+      "id": "starter.prop-database",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "database",
+        "prop",
+        "icon",
+        "tech",
+        "data",
+        "storage"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/database.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/database.png"
+    },
+    {
+      "id": "starter.prop-magnifier",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "magnifier",
+        "prop",
+        "icon",
+        "search",
+        "analysis"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/magnifier.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/magnifier.png"
+    },
+    {
+      "id": "starter.prop-clock",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "clock",
+        "prop",
+        "icon",
+        "time",
+        "schedule"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/clock.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/clock.png"
+    },
+    {
+      "id": "starter.prop-globe",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "globe",
+        "prop",
+        "icon",
+        "world",
+        "network"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/globe.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/globe.png"
+    },
+    {
+      "id": "starter.prop-pointer",
+      "version": "2.0.0",
+      "kind": "prop",
+      "tags": [
+        "pointer",
+        "prop",
+        "icon",
+        "ui",
+        "highlight"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/props/pointer.png"
+      ],
+      "rightsId": "original-props-draft",
+      "bounds": {
+        "width": 160,
+        "height": 160
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "thumbnail": "previews/pointer.png"
     }
   ],
   "rights": [
@@ -217,6 +745,17 @@
       "redistributeSource": false,
       "redistributeRuntime": false,
       "attribution": "Starter backgrounds designed with ChatGPT Images."
+    },
+    {
+      "id": "original-props-draft",
+      "origin": "original",
+      "creator": "video-ai-engine / ChatGPT Images",
+      "license": "LicenseRef-OwnerDraftReview",
+      "proof": "rights/props.txt",
+      "commercialVideo": true,
+      "redistributeSource": false,
+      "redistributeRuntime": false,
+      "attribution": "Starter props designed with ChatGPT Images."
     }
   ]
 }

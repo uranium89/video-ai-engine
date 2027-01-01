@@ -19,7 +19,7 @@ const approved = new Map([
   ['starter.finance-grid@2.0.0', 'finance-grid.png'],
 ]);
 
-describe('Issue 030: opt-in starter backgrounds (BR-M2-004, BR-M2-007)', () => {
+describe('Issue 030: opt-in starter backgrounds and props (BR-M2-004, BR-M2-007)', () => {
   const root = resolve(import.meta.dirname, '../../../..');
   const tmp = mkdtempSync(join(tmpdir(), 'starter-backgrounds-'));
   const packs = ['starter', 'starter-v2'].map(name => join(tmp, name));
@@ -40,6 +40,34 @@ describe('Issue 030: opt-in starter backgrounds (BR-M2-004, BR-M2-007)', () => {
     if (!loaded.ok) throw new Error(JSON.stringify(loaded.errors));
     return loaded.registry;
   }
+
+  it('adds twenty distinct RGBA props alongside the unchanged original catalog', () => {
+    const original = registry(packs.slice(0, 1));
+    const both = registry(packs);
+    const props = original.list({ kind: 'prop' });
+    expect(props).toHaveLength(20);
+    expect(both.list({ kind: 'prop' })).toHaveLength(40);
+    const hashes = new Set<string>();
+    for (const old of props) {
+      const ref = old.asset.id + '@2.0.0';
+      expect(original.resolve(ref)).toBeUndefined();
+      expect(both.resolve(old.ref)).toEqual(old);
+      const entry = both.resolve(ref);
+      if (!entry?.distFilePath || !entry.asset.thumbnail || !entry.sha256) throw new Error(ref);
+      const { kind, tags, bounds, anchor, styleFamily } = old.asset;
+      expect(entry.asset).toMatchObject({ kind, tags, bounds, anchor, styleFamily });
+      expect(entry.sha256).not.toBe(old.sha256);
+      hashes.add(entry.sha256);
+      for (const [path, size] of [
+        [entry.distFilePath, 400], [join(entry.packRoot, entry.asset.thumbnail), 160],
+      ] as const) {
+        expect(parseAndValidatePngHeader(readFileSync(path), ref)).toMatchObject({
+          width: size, height: size, bitDepth: 8, colorType: 6,
+        });
+      }
+    }
+    expect(hashes.size).toBe(20);
+  });
 
   it('locks all six approved PNGs and resolves their thumbnails and frame textures', async () => {
     const lockPath = join(tmp, 'scenes.lock.json');

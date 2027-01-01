@@ -25,7 +25,14 @@ node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starte
 
 Use the returned exact reference in the scene's `background` field. Leave the existing version in place for any scene that should retain its artwork.
 
-List all props (20 icons in `packs/starter`):
+Build both packs as above to browse [all 20 redesigned props](concepts/starter-props/README.md) alongside their originals. Select an exact version when inspecting a prop. The current scene schema has no placement field for standalone props.
+
+```bash
+node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starter-v2 --kind prop --json
+node apps/cli/dist/index.js assets inspect starter.prop-laptop@2.0.0 --pack packs/starter --pack packs/starter-v2 --json
+```
+
+List only the 20 original icons in `packs/starter`.
 
 ```bash
 pnpm exec tsx apps/cli/src/index.ts assets list --pack packs/starter --kind prop --json

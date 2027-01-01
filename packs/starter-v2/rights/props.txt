@@ -1,0 +1,6 @@
+Starter 2.0.0 — Issue 030, props and icons
+The owner approved all twenty concepts for individual transparent generation and integration.
+ChatGPT Images generated each prop from the approved sheet in docs/concepts/starter-props.
+The pack includes scaled PNGs and catalog thumbnails. The generation prompt is recorded in the concept README.
+Draft settings follow the existing pack for local video tests. Release rights remain pending owner review.
+No source or runtime redistribution is approved.

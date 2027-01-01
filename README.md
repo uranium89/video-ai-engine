@@ -35,7 +35,7 @@ packages/
   timeline/             # Rational frame/sample clock, interpolation, caption timing
 packs/
   starter/              # 46-asset editorial-flat starter pack (6 backgrounds, 2 presenters, 12 motions, 6 cameras, 20 props)
-  starter-v2/           # 2 articulated presenters and 6 illustrated backgrounds, used alongside starter 1.0.0
+  starter-v2/           # 2 articulated presenters, 6 illustrated backgrounds and 20 transparent props, used alongside starter 1.0.0
   seed-m1/              # Minimal M1 fixture pack
 scripts/
   check-deps.mjs        # Dependency pinning and prohibited-dependency gate

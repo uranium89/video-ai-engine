@@ -1,6 +1,6 @@
 # Starter props and icons
 
-Round 1 for design review. The sheet covers all 20 props in the [original starter pack](../../../packs/starter/pack.json). Each column corresponds to one prop. Read the table from left to right and prepend `starter.prop-` to each name for its catalog ID.
+Approved for individual transparent generation and starter 2.0.0 integration. The sheet covers all 20 props in the [original starter pack](../../../packs/starter/pack.json). Each column corresponds to one prop. Read the table from left to right and prepend `starter.prop-` to each name for its catalog ID.
 
 ![Twenty prop concepts arranged in four rows of five](concepts.png)
 
@@ -47,3 +47,15 @@ Keep the 5 by 4 spacing precise and constant. No extra objects.
 ```
 
 </details>
+
+## Individual artwork
+
+Each [pack PNG](../../../packs/starter-v2/source/props) is a 400×400 RGBA texture with a 160×160 catalog preview. The larger texture leaves room for scaling within the existing 4096-pixel atlas limit. Each prop keeps its original 160×160 logical bounds and centered anchor. See the [catalog examples](../../CREATOR_PLAYBOOK.md#2-catalog-query-examples).
+
+ChatGPT Images used the approved sheet as a reference, with transparency enabled for each separate generation. The names and one-based positions come from the table above.
+
+> Extract and faithfully reproduce ONLY the {name} in row {row} column {column} of the approved sheet. Exactly match silhouette, colors, details, navy outline, angle and flat illustration. One single centered object filling 88% of a square canvas with even padding. True transparent alpha outside, fully opaque object. No backdrop, ground shadow, other icons, labels or border.
+
+The first board had a transparent writing surface. The selected replacement used this prompt.
+
+> Only the classroom chalkboard icon from row 2 column 2. It has a rich emerald jade green solid slab with a subtle diagonal lighter green reflection across the middle like the phone screen, darker green bottom edge. Like an enamel plaque, 100% filled in with rich emerald teal. Blank, no text. Honey oak frame with short angled wooden feet. Navy outline. No other objects. Square canvas object fills 85% width transparent background.
