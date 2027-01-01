@@ -32,7 +32,7 @@ Each issue includes dependencies and definition of done. All code must include t
 | 013 | P0 | 10s two-scene vertical slice | 005,009,010,011,012 | source to video, 300 frames, no hidden fallback |
 | 014 | P0 | FK rig/attachment slots and motion sampler | 007,010 | unit transforms, visual pivot screenshots, random seek |
 | 015 | P0 | AssetPack wrapper, atlas, thumbnail | 008,011 | deterministic manifest/hash; corruption and limits tested |
-| 016 | P0 | full original starter character art | 014,015 | Both [designs](concepts/starter-presenters/README.md#animation-artwork) approved. Opt-in 2.0.0 skins integrated with preview and export. Offline WebGL checks cover 12 motions, 4 expressions, blinks and 8 mouth shapes. Final motion and release rights review pending. |
+| 016 | P0 | full original starter character art | 014,015 | Both [designs](concepts/starter-presenters/README.md#animation-artwork) approved. Opt-in 2.0.0 skins integrated with preview and export. Offline WebGL checks cover 12 motions, 4 expressions, blinks and 8 mouth shapes. The [acting and lighting pass](ANIMATION.md#starter-cutout-acting-and-staging) was rendered across six backgrounds at 1080p30 (540 frames). Final motion and release rights review pending. |
 | 017 | P0 | motion/camera/transition presets and particles | 014 | 12 gestures/motions, 6 camera, 6 transitions, seeded tests |
 | 018 | P0 | six template expanders and dynamic charts | 009,010,016 | template input validation and golden visual tests |
 | 019 | P0 | lock schema/compiler and canonical hash | 009,012,018 | freeze all refs, mutation rejected, repeat identical lock |

@@ -10,6 +10,7 @@ export interface CutoutPart {
   readonly rect: CutoutFrame;
   readonly matrix: Mat2D;
   readonly flipX: boolean;
+  readonly cuff?: { matrix: Mat2D; seam: number; color: number };
 }
 
 /** Fail before starting a browser or serving any frames if the rig is incomplete. */
@@ -53,10 +54,10 @@ export function poseCutout(
     baseMotion: motion,
   });
   const parts: CutoutPart[] = [];
-  function add(attachment: string, matrix: Mat2D, flipX = false) {
+  function add(attachment: string, matrix: Mat2D, flipX = false, cuff?: CutoutPart['cuff']) {
     const rect = skin.frames[attachment];
     if (!rect) throw new Error(`Missing ${attachment} on ${skin.id}`);
-    parts.push({texture: textureKey(skin.id, rect[0]), attachment, rect, matrix, flipX});
+    parts.push({texture: textureKey(skin.id, rect[0]), attachment, rect, matrix, flipX, ...(cuff && {cuff})});
   }
 
   const seated = motion.preset === 'starter.sit@1.0.0';
@@ -64,8 +65,15 @@ export function poseCutout(
   // Bring the far arm forward to rest on the knee when seated.
   const slots = seated ? [...pose.slots].sort((a, b) =>
     Number(farArm(a.bone)) - Number(farArm(b.bone))) : pose.slots;
+  // Atlas rows just above the rolled cuffs, measured from the sleeve frame.
+  const fabric = skin.id === 'starter.presenter-a@2.0.0' ? { seam: 380, color: 0x385bc1 }
+    : skin.id === 'starter.presenter-b@2.0.0' ? { seam: 425, color: 0x087976 } : undefined;
   for (const slot of slots) {
-    if (slot.attachment === 'arm-upper') continue;
+    if (slot.attachment === 'arm-upper') {
+      const elbow = pose.boneWorldMatrices[slot.bone.replace('arm-', 'forearm-')];
+      if (fabric && elbow) add('arm-upper', slot.worldMatrix, slot.bone.endsWith('-l'), { matrix: elbow, ...fabric });
+      continue;
+    }
     // The knee covers the whole thigh only at the bottom of a sit.
     if (seated && slot.attachment === 'thigh' && (motion.pose[slot.bone]?.scaleY ?? 1) < 0.3) continue;
     const left = slot.bone.endsWith('-l');
@@ -84,7 +92,7 @@ export function poseCutout(
       if (!left && motion.preset === 'starter.wave@1.0.0') part = 'wave';
     }
     add(part, slot.worldMatrix, part === 'foot' && skin.flipFoot ? !left : left);
-    if (part === 'arm-lower') {
+    if (!fabric && part === 'arm-lower') {
       // Rolled sleeves sit in front of the elbow, even when the forearm bends.
       const sleeve = pose.boneWorldMatrices[left ? 'arm-l' : 'arm-r'];
       if (sleeve) add('arm-upper', sleeve, left);

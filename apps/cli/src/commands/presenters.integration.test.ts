@@ -68,6 +68,12 @@ describe('Issue 016: opt-in presenter pack (BR-M2-001–005, BR-M2-007)', () => 
         for (const actor of expected.current.actors) {
           const names = actor.parts?.map(p => p.attachment);
           expect(names).toHaveLength(19);
+          for (const left of [false, true]) {
+            const sleeve = actor.parts?.find(p => p.attachment === 'arm-upper' && p.flipX === left);
+            const forearm = actor.parts?.find(p => p.attachment === 'arm-lower' && p.flipX === left);
+            expect(sleeve?.cuff).toBeDefined();
+            expect(sleeve?.cuff?.matrix).toEqual(forearm?.matrix);
+          }
           expect(names).toEqual(expect.arrayContaining(['body', 'waist', 'neck', 'head', 'mouth-' + actor.mouth]));
           for (const limb of ['arm-upper', 'arm-lower', 'thigh', 'shin', 'foot']) {
             expect(names?.filter(name => name === limb)).toHaveLength(2);
@@ -77,6 +83,62 @@ describe('Issue 016: opt-in presenter pack (BR-M2-001–005, BR-M2-007)', () => 
     } finally {
       await server.close();
     }
+  });
+
+  it('keeps both presenters connected across twelve gestures and their transitions', () => {
+    const names = ['idle', 'wave', 'talk', 'think', 'point-left', 'point-right',
+      'listen', 'nod', 'shake-head', 'surprised', 'walk-in-place', 'sit'];
+    const motions = names.map((name, i) => ({
+      preset: 'starter.' + name + '@1.0.0', startFrame: i * 60, durationFrames: 60,
+    }));
+    const totalFrames = motions.length * 60;
+    const lock: ProjectLock = {
+      ...assets.lock, totalFrames, speech: [],
+      scenes: assets.lock.scenes.map(scene => ({
+        ...scene, durationFrames: totalFrames,
+        actors: scene.actors.map(a => ({ ...a, motions, scale: 1 })),
+      })),
+    };
+    const wrists = new Map<string, readonly [number, number]>();
+    let peak = 0;
+    for (let f = 0; f < totalFrames; f++) {
+      const {actors} = evaluateLockedFrame(lock, f, assets.skins).current;
+      expect(actors).toHaveLength(2);
+      for (const actor of actors) {
+        const parts = actor.parts ?? [];
+        expect(parts.every(p => p.matrix.every(Number.isFinite))).toBe(true);
+        const feet = parts.filter(p => p.attachment === 'foot');
+        expect(feet).toHaveLength(2);
+        expect(Math.max(...feet.map(p => p.matrix[5]))).toBeCloseTo(actor.y - 24, 6);
+        for (const left of [false, true]) {
+          const arm = parts.find(p => p.attachment === 'arm-upper' && p.flipX === left);
+          const elbow = parts.find(p => p.attachment === 'arm-lower' && p.flipX === left);
+          const hand = parts.find(p => ['hand', 'wave', 'point', 'palm'].includes(p.attachment) && p.flipX === left);
+          if (!arm || !elbow || !hand) throw new Error('Incomplete arm at frame ' + f);
+          const thigh = parts.find(p => p.attachment === 'thigh' && p.flipX === left);
+          const shin = parts.find(p => p.attachment === 'shin' && p.flipX === left);
+          const foot = feet[left ? 0 : 1];
+          if (!shin || !foot) throw new Error('Incomplete leg at frame ' + f);
+          if (!thigh) expect(actor.activeMotion).toBe('starter.sit@1.0.0');
+          expect(arm.cuff?.matrix).toEqual(elbow.matrix);
+          for (const [pos, axis] of [[4, 2], [5, 3]] as const) {
+            if (thigh) expect(shin.matrix[pos]).toBeCloseTo(
+              thigh.matrix[pos] + 148 * thigh.matrix[axis], 6);
+            expect(foot.matrix[pos]).toBeCloseTo(
+              shin.matrix[pos] + 146 * shin.matrix[axis], 6);
+            expect(elbow.matrix[pos]).toBeCloseTo(
+              arm.matrix[pos] + 120 * arm.matrix[axis], 6);
+            expect(hand.matrix[pos]).toBeCloseTo(
+              elbow.matrix[pos] + 112 * elbow.matrix[axis], 6);
+          }
+          const key = actor.id + left;
+          const prev = wrists.get(key);
+          if (prev) peak = Math.max(peak, Math.hypot(hand.matrix[4] - prev[0], hand.matrix[5] - prev[1]));
+          wrists.set(key, [hand.matrix[4], hand.matrix[5]]);
+        }
+      }
+    }
+    expect(peak).toBeLessThan(60);
   });
 
   it('draws all eight mouths for each actor and restores the expression at audio end', () => {

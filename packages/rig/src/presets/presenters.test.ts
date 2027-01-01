@@ -66,3 +66,54 @@ describe('Issue 016: starter presenter poses', () => {
     expect(() => samplePresenterPose([invalid], invalid, 0, 30, 42)).toThrow(/Missing animation preset/);
   });
 });
+
+describe('Presenter acting', () => {
+  function pose(name: string, frame: number, durationFrames = 120) {
+    const track = { ...wave, preset: 'starter.' + name + '@1.0.0', durationFrames };
+    return samplePresenterPose([track], track, frame, 30, durationFrames).pose;
+  }
+
+  it('anticipates a point in the opposite direction and settles the wrist', () => {
+    for (const [direction, side] of [['left', 'l'], ['right', 'r']]) {
+      const arm = 'arm-' + side;
+      const name = 'point-' + direction;
+      const prep = pose(name, 3, 30)[arm]?.rotation ?? 0;
+      const reach = pose(name, 12, 30)[arm]?.rotation ?? 0;
+      expect(prep * reach).toBeLessThan(0);
+      expect(pose(name, 29, 30)['hand-' + side]?.rotation).toBe(0);
+    }
+  });
+
+  it('keeps a supporting leg grounded throughout the stride', () => {
+    for (let f = 0; f < 32; f++) {
+      const p = pose('walk-in-place', f);
+      expect(p.pelvis?.y).toBe(0);
+      expect([p['thigh-l']?.scaleY, p['thigh-r']?.scaleY]).toContain(1);
+    }
+  });
+
+  it('preserves torso area, including single-frame gestures and cycle boundaries', () => {
+    for (const clip of Object.values(MOTION_PRESETS)) {
+      const name = clip.id.slice('starter.'.length);
+      for (const p of [pose(name, 0, 1), pose(name, 12), pose(name, 60)]) {
+        expect((p.torso?.scaleX ?? 0) * (p.torso?.scaleY ?? 0)).toBeCloseTo(1, 8);
+      }
+      if (clip.loop !== 'repeat') continue;
+      const start = pose(name, 0);
+      const next = pose(name, clip.durationFrames);
+      for (const [id, bone] of Object.entries(start)) {
+        expect(next[id]?.rotation).toBeCloseTo(bone.rotation, 8);
+        expect(next[id]?.y).toBeCloseTo(bone.y, 8);
+      }
+    }
+  });
+});
+
+it.each(['wave', 'talk'])('opens the elbow through neutral from think to %s', name => {
+  const think = { ...wave, preset: 'starter.think@1.0.0' };
+  const next = { ...talk, preset: 'starter.' + name + '@1.0.0' };
+  const at = (f: number) => samplePresenterPose([think, next], next, f, 30, 107).pose['forearm-r']?.rotation;
+  expect(at(45)).toBeGreaterThan(0);
+  expect(at(45)).toBeLessThan(60);
+  for (let f = 42; f <= 49; f++) expect(Math.abs(at(f) ?? Infinity)).toBeLessThan(160);
+});

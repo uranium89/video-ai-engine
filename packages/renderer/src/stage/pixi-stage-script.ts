@@ -41,6 +41,7 @@ function drawMouthIndicator(layer, actor, x, y, scale) {
 // Cache the subtextures by their loaded page, so eviction also releases the frame cache.
 const cutoutFrames = new WeakMap();
 function drawCutout(PIXI, layer, textures, parts) {
+  let pendingCuff;
   for (const part of parts) {
     const sheet = textures.get(part.texture);
     if (!sheet) throw new Error('Missing cutout texture ' + part.texture);
@@ -52,18 +53,76 @@ function drawCutout(PIXI, layer, textures, parts) {
       cutoutFrames.set(sheet, frames);
     }
     const [, x, y, w, h, left, top, width, height] = part.rect;
-    let frame = frames.get(part.attachment);
-    if (!frame) {
-      frame = new PIXI.Texture({source: sheet.source, frame: new PIXI.Rectangle(x, y, w, h)});
-      frames.set(part.attachment, frame);
+    function strip(key, from, to, offset, matrix) {
+      let frame = frames.get(key);
+      if (!frame) {
+        frame = new PIXI.Texture({source: sheet.source, frame: new PIXI.Rectangle(x, y + from, w, to - from)});
+        frames.set(key, frame);
+      }
+      const sprite = new PIXI.Sprite(frame);
+      sprite.anchor.set(-left / width, -offset * h / ((to - from) * height));
+      sprite.setFromMatrix(new PIXI.Matrix(...matrix));
+      sprite.scale.x *= (part.flipX ? -1 : 1) * width / w;
+      sprite.scale.y *= height / h;
+      layer.addChild(sprite);
     }
-    const sprite = new PIXI.Sprite(frame);
-    sprite.anchor.set(-left / width, -top / height);
-    sprite.setFromMatrix(new PIXI.Matrix(...part.matrix));
-    sprite.scale.x *= (part.flipX ? -1 : 1) * width / w;
-    sprite.scale.y *= height / h;
-    layer.addChild(sprite);
+    if (part.cuff) {
+      const {matrix, seam, color} = part.cuff;
+      const elbow = new PIXI.Graphics();
+      elbow.circle(0, 109, 32).fill(color).stroke({width: 1.5, color: 0x122139});
+      elbow.setFromMatrix(new PIXI.Matrix(...part.matrix));
+      layer.addChild(elbow);
+      strip('sleeve', 0, seam, top, part.matrix);
+      // Draw the cuff after the skin, keeping its opening aligned to the forearm.
+      const roll = seam + Math.round(4 * h / height);
+      pendingCuff = () => strip('cuff', roll, h, top + roll * height / h - 120, matrix);
+    } else if (pendingCuff && part.attachment === 'arm-lower') {
+      strip('forearm', Math.round(-top * h / height), h, 0, part.matrix);
+      pendingCuff();
+      pendingCuff = undefined;
+    } else {
+      strip(part.attachment, 0, h, top, part.matrix);
+    }
   }
+}
+
+// One shared, resolution-independent lighting plate per browser context.
+let stageLight;
+function lightBackdrop(PIXI, layer, width, height) {
+  if (!stageLight) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    const key = ctx.createRadialGradient(180, 108, 0, 230, 175, 420);
+    key.addColorStop(0, 'rgba(255,211,147,0.19)');
+    key.addColorStop(0.56, 'rgba(129,174,235,0.05)');
+    key.addColorStop(1, 'rgba(5,13,42,0.4)');
+    ctx.fillStyle = key;
+    ctx.fillRect(0, 0, 512, 512);
+    stageLight = PIXI.Texture.from(canvas);
+  }
+  const light = new PIXI.Sprite(stageLight);
+  light.width = width;
+  light.height = height;
+  layer.addChild(light);
+}
+
+function groundPresenter(PIXI, layer, actor) {
+  const shadow = new PIXI.Graphics();
+  const {x, y, scale} = actor;
+  shadow.position.set(x, y);
+  shadow.scale.set(scale);
+  for (let i = 1; i <= 8; i++) {
+    shadow.ellipse(20, -3, 92 + 13 * i, 4 + 2 * i).fill({color: 0x071124, alpha: 0.055});
+  }
+  for (const foot of actor.parts) {
+    if (foot.attachment !== 'foot') continue;
+    const lift = Math.max(0, (y - foot.matrix[5]) / scale - 24);
+    const weight = Math.max(0, 1 - lift / 36);
+    shadow.ellipse((foot.matrix[4] - x) / scale, -2, 54, 6)
+      .fill({color: 0x050c20, alpha: 0.48 * weight});
+  }
+  layer.addChild(shadow);
 }
 
 function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, showCaptions) {
@@ -111,6 +170,15 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       sprite.height = p.height;
       sprite.angle = p.rotation;
       sprite.alpha = p.opacity;
+      const shade = new PIXI.Sprite(texture);
+      shade.anchor.copyFrom(sprite.anchor);
+      shade.scale.copyFrom(sprite.scale);
+      shade.angle = sprite.angle;
+      const offset = Math.min(p.width, p.height) * 0.035;
+      shade.position.set(p.x + offset, p.y + offset * 1.6);
+      shade.tint = 0x0a1732;
+      shade.alpha = 0.34 * p.opacity;
+      worldLayer.addChild(shade);
       worldLayer.addChild(sprite);
       continue;
     }
@@ -118,10 +186,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
     if (p.kind === 'actor') {
       const actorState = actorMap.get(p.actorId);
       if (actorState?.parts) {
-        const contact = new PIXI.Graphics();
-        contact.ellipse(actorState.x, actorState.y - 3 * actorState.scale,
-          145 * actorState.scale, 12 * actorState.scale).fill({ color: 0x070e1c, alpha: 0.32 });
-        worldLayer.addChild(contact);
+        groundPresenter(PIXI, worldLayer, actorState);
         drawCutout(PIXI, worldLayer, textures, actorState.parts);
         continue;
       }
@@ -224,6 +289,10 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       r.rect(0, 0, width, height).fill(0x0f172a);
       bgLayer.addChild(r);
     }
+  }
+
+  if (sceneState.actors?.length || sceneState.primitives?.some(p => p.kind === 'prop')) {
+    lightBackdrop(PIXI, bgLayer, width, height);
   }
 
   if (showCaptions && sceneState.caption) {

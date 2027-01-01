@@ -39,6 +39,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Build seed pack
+        run: pnpm exec tsx apps/cli/src/index.ts assets build packs/seed-m1
+
       - name: Unit tests
         run: pnpm test
 

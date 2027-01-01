@@ -88,3 +88,31 @@ All transitions, gestures and presets have IDs and metadata so agent does not ne
 
 ## 7. Testing
 Unit: transform hierarchy and rotations, loop boundaries, simultaneous overrides rejected, angle interpolation, same sample after seek, deterministic particles; all 22 mapping entries present. Visual: contact sheet of each actor neutral/happy/concerned/surprised, blink, mouth states, all motions sampled at 0/25/50/75/100%, rig-sprite pivot, occlusion and clipping. Integration: frozen speech with events at clip start/end and multiple events per frame; compare mouth sprite frame schedule; voice overrun fails; captions stay legible. Profile max joint count and active actors. No claim of realism until creator QA.
+
+## Starter cutout acting and staging
+
+For articulated presenters the performance pass follows the authored clip and precedes
+the existing pose blend. Use anticipation before pointing, nodding and reacting,
+overlapping wrist and head movement during gestures, and subtle breathing at rest.
+Sample looping accents from clip time and one-shot accents from normalized track time.
+Keep the stance foot planted, preserve shoe size and compensate torso stretch in
+width. A seated hold stays seated. Check all twelve motions at 24, 30 and 60 fps,
+including cold seeks, loop boundaries and single-frame tracks.
+
+In preview and export, use a warm key and cool edge shade behind the cast, layered
+contact shadows under the feet and offset shadows on props. Leave screen text and
+captions outside lighting. This changes rendered pixels for existing locks with
+the updated renderer. Asset files and timeline formats remain unchanged.
+
+For both 2.0.0 presenters, split the rolled cuff from the sleeve at its atlas seam.
+The shoulder drives the upper sleeve and the forearm drives the cuff around the
+elbow. Draw the forearm above the elbow and under the cuff. When blending across
+opposite elbow bends, open through neutral instead of wrapping through 180°.
+
+The shoulder rises with a lifted arm. A thinking presenter starts to open the
+elbow in the final quarter second before a different, adjacent gesture. Larger
+changes such as sitting use up to 0.46 seconds for the blend, capped at a third
+of the incoming track. Walking lifts one knee along a shallow outward arc while
+the opposite sole stays planted. The 30 fps two-presenter regression sequence
+checks wrist and elbow attachment, ground contact and wrist travel under 60
+design pixels per frame at unit scale. This bound applies to that sequence only.
