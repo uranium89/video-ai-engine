@@ -21,6 +21,10 @@ node apps/cli/dist/index.js render out/explainer/final.lock.json --pack packs/st
 
 The silent demo gives each scene two seconds at 30 fps. Choose a fresh output directory for another export.
 
+## Direct a full script
+
+Use [explainer-director](../.agents/skills/explainer-director/SKILL.md) with a complete script or the approved `kich-ban.md` from [vi-explainer](https://github.com/uranium89/knowledge-bases/tree/main/.agents/skills/vi-explainer). The agent maps narration to `storyboard.md` and uses matching scene IDs in `project.json`. Review visual meaning separately from CLI validation. The heading helper below remains deterministic.
+
 ## Compose from Vietnamese headings
 
 Pass one short heading per scene. The helper prints a project to stdout. Validate it before locking.
