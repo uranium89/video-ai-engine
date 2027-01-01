@@ -1,7 +1,7 @@
 import type { EngineErrorCode, SpeechRequest } from '@video-ai-engine/contracts';
 
 const LOCALE_RE = /^[a-z]{2,3}-[A-Z]{2}$/;
-const VOICE_RE = /^[A-Za-z0-9-]+$/;
+const VOICE_RE = /^[A-Za-z0-9:.-]+$/;
 // XML 1.0 forbids C0 control characters except TAB (0x09), LF (0x0A), CR (0x0D).
 const DISALLOWED_XML_CONTROL_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F]/;
 const UNSAFE_MARKUP_RE = /<!\s*(doctype|entity)\b|<\s*audio\b|<\s*script\b/i;

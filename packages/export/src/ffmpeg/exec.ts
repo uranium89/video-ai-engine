@@ -1,3 +1,4 @@
+import { pipeline, type Readable } from 'node:stream';
 import { spawn } from 'node:child_process';
 
 export interface ProcessResult {
@@ -12,11 +13,11 @@ export interface ProcessResult {
 export function runBinary(
   bin: string,
   args: readonly string[],
-  options?: { readonly timeoutMs?: number; readonly signal?: AbortSignal },
+  options?: { readonly input?: Readable; readonly timeoutMs?: number; readonly signal?: AbortSignal },
 ): Promise<ProcessResult> {
   return new Promise((resolve, reject) => {
     const child = spawn(bin, args, {
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: [options?.input ? 'pipe' : 'ignore', 'pipe', 'pipe'],
       shell: false,
       signal: options?.signal,
     });
@@ -33,8 +34,13 @@ export function runBinary(
           }, options.timeoutMs)
         : undefined;
 
-    child.stdout.on('data', (chunk: Buffer) => stdoutChunks.push(chunk));
-    child.stderr.on('data', (chunk: Buffer) => stderrChunks.push(chunk));
+    if (options?.input && child.stdin) {
+      pipeline(options.input, child.stdin, (error) => {
+        if (error && child.exitCode === null) child.kill('SIGTERM');
+      });
+    }
+    child.stdout?.on('data', (chunk: Buffer) => stdoutChunks.push(chunk));
+    child.stderr?.on('data', (chunk: Buffer) => stderrChunks.push(chunk));
 
     child.on('error', (err) => {
       if (timer !== undefined) clearTimeout(timer);

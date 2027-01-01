@@ -50,6 +50,10 @@ describe('BR-M4-001: Job key & state machine', () => {
     const k4 = computeJobKey({ ...baseKey, resolvedBackend: 'webgpu' });
     const k5 = computeJobKey({ ...baseKey, encoder: 'libx264' });
     expect(k1).toBe(k2);
+    expect(computeJobKey({ ...baseKey, adapter: 'Metal' })).not.toBe(k1);
+    expect(computeJobKey({ ...baseKey, adapter: 'Metal' })).not.toBe(
+      computeJobKey({ ...baseKey, adapter: 'SwiftShader' }),
+    );
     expect(k1).not.toBe(k3);
     expect(k1).not.toBe(k4);
     expect(k1).not.toBe(k5);

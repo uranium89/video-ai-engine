@@ -83,6 +83,16 @@ pnpm exec tsx apps/cli/src/index.ts init ./demo
 
 See [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) for the complete end-to-end authoring workflow (`init → validate → prepare → lock → preview → render → resume/cancel`) and template selection guide.
 
+### Render performance
+
+On macOS, WebGL exports request Metal and use up to four Chromium workers. Other configurations default to one worker. Fresh renders stream PNGs into FFmpeg as frames become available. Verified PNG checkpoints remain available for resume. Output resolution, FPS, encoder settings and audio format follow the same export settings.
+
+- Set `VIDEO_RENDER_WORKERS` to `1`, `2`, `4` or `8` to tune concurrency. Reduce it if memory is limited or several exports are running.
+- Set `VIDEO_RENDER_LEGACY=1` for the original single-worker browser settings, disk-based encoding and job keys. Use this setting to resume pre-acceleration macOS WebGL jobs. Metal may rasterize edges slightly differently.
+- Compare `renderMetrics.totalWallMs` and `backend.adapter` in each export's `receipt.json`. Use separate fresh job and output directories for timing runs. Check `chunksReused` is zero. The RSS figure covers the CLI process only.
+
+See [ADR-005](docs/adr/005-streaming-and-parallel-workers.md) for measurements and limitations.
+
 ### Animated presenters
 
 Use [the eight-second dialogue](docs/examples/presenters-v2.json) to try both [redesigned hosts](docs/concepts/starter-presenters/README.md#animation-artwork). The example uses the offline mock speech provider, which produces timing and test tones. Run these commands from the repository root after setup and the starter build above.
@@ -159,6 +169,14 @@ pnpm test
 pnpm test:integration
 node scripts/benchmark.mjs --json-out out/m5-bench/report.json
 ```
+
+To measure a real browser export after building the project, run:
+
+```bash
+node scripts/benchmark.mjs --include-10s --runs 1 --json-out out/bench-test.json
+```
+
+Select `--include-60s`, `--include-15min` or `--include-render` (10 and 60 seconds). The default is three fresh runs per fixture. The report includes the median, the individual measurements and the output directory. The benchmark cleans up its intermediate PNGs after verification. For a comparison, run the same command with `VIDEO_RENDER_LEGACY=1` and a separate report path. Avoid concurrent exports during timing.
 
 Additional probes:
 

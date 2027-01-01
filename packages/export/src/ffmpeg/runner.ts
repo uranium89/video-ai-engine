@@ -1,3 +1,4 @@
+import type { Readable } from 'node:stream';
 import { existsSync, mkdirSync, realpathSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { Fps } from '@video-ai-engine/contracts';
@@ -6,6 +7,7 @@ import { runBinary } from './exec.js';
 export type VideoEncoder = 'h264_videotoolbox' | 'libx264';
 
 export interface EncodeOptions {
+  readonly input?: Readable;
   readonly framesDir: string;
   readonly audioWavPath: string;
   readonly outputPath: string;
@@ -62,7 +64,7 @@ export function buildEncodeArgs(opts: EncodeOptions, tmpOutputPath: string): str
     throw new Error(`Video dimensions must be even, got ${opts.width}x${opts.height}`);
   }
 
-  const framesPattern = join(realpathSync(resolve(opts.framesDir)), '%08d.png');
+  const framesPattern = opts.input ? 'pipe:0' : join(realpathSync(resolve(opts.framesDir)), '%08d.png');
   const audioPath = realpathSync(resolve(opts.audioWavPath));
   const videoBitrate = opts.videoBitrate ?? '12M';
   const audioBitrate = opts.audioBitrate ?? '192k';
@@ -78,8 +80,7 @@ export function buildEncodeArgs(opts: EncodeOptions, tmpOutputPath: string): str
     '-y',
     '-framerate',
     String(opts.fps),
-    '-start_number',
-    '0',
+    ...(opts.input ? ['-f', 'image2pipe', '-c:v', 'png'] : ['-start_number', '0']),
     '-i',
     framesPattern,
     '-i',
@@ -120,6 +121,7 @@ export async function encodeFramesToMp4(opts: EncodeOptions): Promise<string[]> 
   const args = buildEncodeArgs(opts, tmpOut);
 
   const res = await runBinary('ffmpeg', args, {
+    ...(opts.input ? { input: opts.input } : {}),
     timeoutMs: opts.timeoutMs ?? 120_000,
     ...(opts.signal !== undefined ? { signal: opts.signal } : {}),
   });

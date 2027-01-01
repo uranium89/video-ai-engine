@@ -152,6 +152,7 @@ const WORKER_HTML = `<!doctype html>
       };
     };
 
+    window.__m4ContextLoss = () => contextLostReason;
     window.__m4CaptureFrame = async (state, neededRefs) => {
       if (contextLostReason) {
         return { error: contextLostReason };
@@ -195,6 +196,7 @@ export class PixiRenderWorker {
   private lock: ProjectLock | null = null;
   private skins: CutoutSkins = {};
   private receipt: BackendReceipt | null = null;
+  private lastCapture?: { key: string; png: Buffer };
   private pendingCount = 0;
   private maxPendingFrames = 2;
 
@@ -259,7 +261,12 @@ export class PixiRenderWorker {
     this.server = server;
     const origin = `http://127.0.0.1:${addr.port}`;
 
-    const browser = await chromium.launch({ headless: true });
+    const metal = process.platform === 'darwin' && opts.requestedBackend === 'webgl' &&
+      process.env.VIDEO_RENDER_LEGACY !== '1';
+    const browser = await chromium.launch({
+      headless: true,
+      args: metal ? ['--use-angle=metal', '--enable-gpu'] : [],
+    });
     this.browser = browser;
     const context = await browser.newContext({
       viewport: { width: opts.lock.profile.width, height: opts.lock.profile.height },
@@ -345,9 +352,23 @@ export class PixiRenderWorker {
       ...state.nextSceneAssetRefs,
     ]);
 
+    // Stage drawing depends on evaluated values, not absolute or scene clocks.
+    const key = process.env.VIDEO_RENDER_LEGACY === '1' ? undefined : JSON.stringify({
+      ...state, frame: 0, current: { ...state.current, localFrame: 0 },
+      previous: state.previous && { ...state.previous, localFrame: 0 },
+    });
     this.pendingCount++;
     const t0 = performance.now();
     try {
+      if (key && this.lastCapture?.key === key) {
+        const { png } = this.lastCapture;
+        const loss = await this.page.evaluate(() =>
+          (window as unknown as { __m4ContextLoss: () => string | null }).__m4ContextLoss(),
+        );
+        if (signal?.aborted) throw new RenderWorkerError('CANCELED', 'Render canceled during frame reuse.');
+        if (loss) throw new RenderWorkerError('CONTEXT_LOST', loss);
+        return { png, captureMs: performance.now() - t0 };
+      }
       const result = await this.page.evaluate(
         async (payload) => {
           const win = window as unknown as {
@@ -374,8 +395,10 @@ export class PixiRenderWorker {
         throw new RenderWorkerError('RENDER_FAILURE', `Empty capture buffer at frame ${frame}`);
       }
 
+      const png = Buffer.from(result.pngBase64, 'base64');
+      if (key) this.lastCapture = { key, png };
       return {
-        png: Buffer.from(result.pngBase64, 'base64'),
+        png,
         captureMs: performance.now() - t0,
       };
     } finally {
@@ -415,6 +438,7 @@ export class PixiRenderWorker {
       this.server.close();
       this.server = null;
     }
+    delete this.lastCapture;
     this.lock = null;
     this.skins = {};
   }

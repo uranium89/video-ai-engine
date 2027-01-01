@@ -1,6 +1,6 @@
 # ADR-005: Raw Frame Streaming, Parallel Render Workers & Advanced Rig (Issue 032)
 
-- **Status:** Proposed (Deferred to Phase 2)
+- **Status:** Accepted for parallel workers and PNG streaming, 2027-01-01
 - **Date:** 2026-12-30
 - **Related:** `docs/ROADMAP.md` Issue 032, `docs/benchmarks/m5-mac-report.md`, `BR-M4-003`, `BR-M5-005`
 
@@ -33,6 +33,8 @@ M5 benchmarks on Apple M3 (`darwin 25.6.0 arm64`, 16 GiB RAM) show:
 
 ## Decision
 
-**Defer Options B, C, and D.** Keep the verified M4 chunked PNG pipeline as the release baseline. Re-open this ADR only after collecting full `60s` and `15min` browser export profiles showing that:
-1. PNG disk I/O exceeds `30%` of total wall time (justifying Option B with segment-MP4 atomic commits), or
-2. Single-worker GPU utilization stays well below saturation while RSS remains `< 2 GiB` (justifying Option C).
+The approved acceleration plan reopens options B and C. Adopt parallel workers with native Metal on macOS WebGL and overlap encoding with rendering. Keep the PNG checkpoint contract for recovery. Feed ordered PNGs to FFmpeg over stdin on new jobs. Raw RGBA and segmented MP4 remain deferred because both change storage or recovery behavior. Advanced rig work remains outside this decision.
+
+On Apple M3 the original 60-second export took 120.16 seconds in one run. With Metal and four workers the initial two-stage export took 25.19 seconds. Streaming smaller batches reduced the median to 19.08 seconds across three runs. Some trials overlapped other work. These are development measurements, not a verified 10× result. The 60-second MP4 comparison gave SSIM 0.999893. Metal can change individual pixels, so its adapter participates in job identity.
+
+Use [the render controls](../../README.md#render-performance) for tuning and rollback. Worker count trades CPU and GPU utilization against the cost of additional browser processes. The bounded batch and stream limits do not include memory for the current checkpoint chunk. See [M4 rules](../business/m4-rules.md) for recovery and output invariants.

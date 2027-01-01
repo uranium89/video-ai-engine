@@ -1,3 +1,5 @@
+import { once } from 'node:events';
+import { PassThrough } from 'node:stream';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -43,6 +45,7 @@ import {
   type RenderReceipt,
   type VideoEncoder,
 } from '@video-ai-engine/export';
+import { captureBatches } from './capture-batches.js';
 import { PixiRenderWorker, RenderWorkerError } from '@video-ai-engine/renderer/worker/render-worker.js';
 import {
   decodeMonoWav,
@@ -340,12 +343,18 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
   }
 
   const worker = new PixiRenderWorker();
+  const workers = [worker];
+  let input: PassThrough | undefined;
+  let encoding: Promise<string[]> | undefined;
+  const legacy = process.env.VIDEO_RENDER_LEGACY === '1';
   let lockHandle: ReturnType<typeof acquireJobLock> | null = null;
   let journal: JobJournal | null = null;
   let jobDir = '';
+  let pendingOutput: string | undefined;
 
   const abortController = new AbortController();
   const forwardAbort = (): void => abortController.abort();
+  if (opts.signal?.aborted) abortController.abort();
   opts.signal?.addEventListener('abort', forwardAbort, { once: true });
   const onSigInt = (): void => abortController.abort();
   const onSigTerm = (): void => abortController.abort();
@@ -353,27 +362,31 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
   process.once('SIGTERM', onSigTerm);
 
   try {
-    const backendReceipt = await worker.open({
+    abortController.signal.throwIfAborted();
+    const workerOptions = {
       lock,
       assetFiles,
       skins: verified.skins,
       requestedBackend: opts.requestedBackend,
       allowFallback: opts.allowFallback,
+    };
+    const backendReceipt = await worker.open(workerOptions);
+
+    const jobKey = computeJobKey({
+      ...(!legacy && process.platform === 'darwin' && opts.requestedBackend === 'webgl'
+        ? { adapter: backendReceipt.adapter } : {}),
+      lockHash: lock.lockHash,
+      profile: lock.profile,
+      requestedBackend: opts.requestedBackend,
+      resolvedBackend: backendReceipt.resolvedBackend,
+      encoder,
+      browserVersion: backendReceipt.browserVersion,
+      pixiVersion: backendReceipt.pixiVersion,
+      chunkFrames: opts.chunkFrames,
     });
-
-    const jobKey =
-      opts.resumeJobId ??
-      computeJobKey({
-        lockHash: lock.lockHash,
-        profile: lock.profile,
-        requestedBackend: opts.requestedBackend,
-        resolvedBackend: backendReceipt.resolvedBackend,
-        encoder,
-        browserVersion: backendReceipt.browserVersion,
-        pixiVersion: backendReceipt.pixiVersion,
-        chunkFrames: opts.chunkFrames,
-      });
-
+    if (opts.resumeJobId && opts.resumeJobId !== jobKey) {
+      throw new Error('Render configuration changed. For older jobs retry with VIDEO_RENDER_LEGACY=1.');
+    }
     jobDir = join(resolve(opts.jobsDir), jobKey);
     lockHandle = acquireJobLock(jobDir, jobKey);
 
@@ -459,18 +472,78 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
     const captureTimes: number[] = [];
     let chunksCommitted = 0;
 
+    const defaultWorkers = process.platform === 'darwin' && opts.requestedBackend === 'webgl' ? 4 : 1;
+    const limit = legacy ? 1 : Number(process.env.VIDEO_RENDER_WORKERS ?? defaultWorkers);
+    if (![1, 2, 4, 8].includes(limit)) {
+      throw new Error('VIDEO_RENDER_WORKERS must be 1, 2, 4 or 8.');
+    }
+    const count = Math.min(limit, opts.chunkFrames, Math.max(1, lock.totalFrames - chunkCheck.completedFrames));
+    while (workers.length < count) workers.push(new PixiRenderWorker());
+    const opened = await Promise.allSettled(workers.slice(1).map((extra) => extra.open(workerOptions)));
+    for (const result of opened) {
+      if (result.status === 'rejected') throw result.reason;
+      const info = result.value;
+      if (info.resolvedBackend !== backendReceipt.resolvedBackend || info.adapter !== backendReceipt.adapter) {
+        throw new RenderWorkerError('BACKEND_UNAVAILABLE', 'Workers resolved different rendering devices.');
+      }
+    }
+
+    // Stage final export directory atomically (BR-M4-005).
+    const outAbs = resolve(opts.outDir);
+    const stagingOut = `${outAbs}.staging.${process.pid}`;
+    rmSync(stagingOut, { recursive: true, force: true });
+    mkdirSync(stagingOut, { recursive: true });
+    pendingOutput = stagingOut;
+
+    const { wav, srt, totalSamples } = loadOfflineAudioAndSrt(lock, opts.cacheDir);
+    const mixWavPath = join(stagingOut, 'mix.wav');
+    const srtPath = join(stagingOut, 'captions.srt');
+    writeFileSync(mixWavPath, wav);
+    writeFileSync(srtPath, srt, 'utf8');
+
+    const materializedFramesDir = join(stagingOut, 'frames');
+    const mp4Path = join(stagingOut, 'output.mp4');
+    const encodeOptions = {
+      framesDir: materializedFramesDir,
+      audioWavPath: mixWavPath,
+      outputPath: mp4Path,
+      fps: lock.profile.fps,
+      width: lock.profile.width,
+      height: lock.profile.height,
+      encoder,
+      signal: abortController.signal,
+      timeoutMs: 300_000,
+    };
+    const streamStopped = new AbortController();
+    const drainSignal = AbortSignal.any([abortController.signal, streamStopped.signal]);
+    // Resume reads the full verified sequence, including chunks from earlier attempts.
+    if (!legacy && chunksReused === 0) {
+      input = new PassThrough({ highWaterMark: 4 * 1024 * 1024 });
+      encoding = encodeFramesToMp4({
+        ...encodeOptions, input, timeoutMs: Math.min(2_147_483_647, 300_000 + lock.totalFrames * 1000),
+      });
+      const stream = input;
+      stream.once('close', () => streamStopped.abort());
+      void encoding.catch(() => stream.destroy());
+    }
+
     for (const range of chunkCheck.missingRanges) {
       if (abortController.signal.aborted) {
         throw new RenderWorkerError('CANCELED', 'Render canceled by user signal.');
       }
 
       const chunkFramesBuf: { frame: number; png: Buffer }[] = [];
-      for (let f = range.startFrame; f < range.endFrame; f++) {
-        const captured = await worker.capture(f, abortController.signal);
-        chunkFramesBuf.push({ frame: f, png: captured.png });
-        captureTimes.push(captured.captureMs);
-        if (sampleBytes.length < 30) {
-          sampleBytes.push(captured.png.length);
+      for await (const batch of captureBatches(workers, range, abortController.signal)) {
+        for (const { frame, png, captureMs } of batch) {
+          chunkFramesBuf.push({ frame, png });
+          captureTimes.push(captureMs);
+          if (sampleBytes.length < 30) sampleBytes.push(png.length);
+          if (!input) continue;
+          if (input.destroyed) {
+            await encoding;
+            throw new Error('FFmpeg closed the frame stream early.');
+          }
+          if (!input.write(png)) await once(input, 'drain', { signal: drainSignal });
         }
       }
 
@@ -509,47 +582,24 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
       }
     }
 
+    input?.end();
     // Worker no longer needed once all chunks are committed.
-    await worker.close();
+    await Promise.all(workers.map((renderer) => renderer.close()));
 
     if (abortController.signal.aborted) {
       throw new RenderWorkerError('CANCELED', 'Render canceled before mixing.');
     }
 
-    // Stage final export directory atomically (BR-M4-005).
-    const outAbs = resolve(opts.outDir);
-    const stagingOut = `${outAbs}.staging.${process.pid}`;
-    rmSync(stagingOut, { recursive: true, force: true });
-    mkdirSync(stagingOut, { recursive: true });
-
-    // MIXING
+    // Finalize the audio and encoder stages after the last checkpoint.
     journal = transitionJobState(journal, 'MIXING');
     writeJobJournal(jobDir, journal);
-    const { wav, srt, totalSamples } = loadOfflineAudioAndSrt(lock, opts.cacheDir);
-    const mixWavPath = join(stagingOut, 'mix.wav');
-    const srtPath = join(stagingOut, 'captions.srt');
-    writeFileSync(mixWavPath, wav);
-    writeFileSync(srtPath, srt, 'utf8');
-
-    // ENCODING
     journal = transitionJobState(journal, 'ENCODING');
     writeJobJournal(jobDir, journal);
     const allRanges = computeChunkRanges(lock.totalFrames, opts.chunkFrames);
-    const materializedFramesDir = join(stagingOut, 'frames');
-    materializeFramesDir(jobDir, allRanges, materializedFramesDir);
-
-    const mp4Path = join(stagingOut, 'output.mp4');
-    const ffmpegArgs = await encodeFramesToMp4({
-      framesDir: materializedFramesDir,
-      audioWavPath: mixWavPath,
-      outputPath: mp4Path,
-      fps: lock.profile.fps,
-      width: lock.profile.width,
-      height: lock.profile.height,
-      encoder,
-      signal: abortController.signal,
-      timeoutMs: 300_000,
-    });
+    if (!encoding) {
+      materializeFramesDir(jobDir, allRanges, materializedFramesDir);
+    }
+    const ffmpegArgs = await (encoding ?? encodeFramesToMp4(encodeOptions));
 
     // VERIFYING
     journal = transitionJobState(journal, 'VERIFYING');
@@ -613,6 +663,7 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
       rmSync(outAbs, { recursive: true, force: true });
     }
     renameSync(stagingOut, outAbs);
+    pendingOutput = undefined;
 
     journal = transitionJobState(journal, 'COMPLETE', {
       completedFrames: lock.totalFrames,
@@ -674,10 +725,19 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
     process.stderr.write(`${JSON.stringify({ code: 'RENDER_FAILURE', message })}\n`);
     return EXIT_CODES.RENDER_FAILURE;
   } finally {
+    input?.destroy();
+    await encoding?.catch(() => undefined);
     opts.signal?.removeEventListener('abort', forwardAbort);
     process.removeListener('SIGINT', onSigInt);
     process.removeListener('SIGTERM', onSigTerm);
-    await worker.close();
+    await Promise.all(workers.map((renderer) => renderer.close()));
     lockHandle?.release();
+    if (pendingOutput) {
+      try {
+        rmSync(pendingOutput, { recursive: true, force: true });
+      } catch {
+        process.stderr.write('Could not remove temporary render output.\n');
+      }
+    }
   }
 }

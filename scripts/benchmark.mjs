@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -11,7 +11,7 @@ import { performance } from 'node:perf_hooks';
  * - Host environment & toolchain metadata
  * - NFR-07: validate + compileLock timing on 50-scene 15min (27,000 frames) fixture (target <= 2,000 ms)
  * - NFR-02 / NFR-04: evaluateLockedFrame throughput & RSS drift across the 15min timeline
- * - Optional render runs (--runs N, --include-15min) for cold/warm export timings
+ * - Optional render runs (--runs N, --include-15min) with fresh checkpoint directories
  */
 const ROOT = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -35,6 +35,31 @@ function tryExec(bin, binArgs) {
   } catch {
     return 'unavailable';
   }
+}
+
+function benchmarkRender(fixture, frames) {
+  const runs = args.includes('--runs') ? Number(args[args.indexOf('--runs') + 1]) : 3;
+  if (!Number.isSafeInteger(runs) || runs < 1) throw new Error('--runs requires a positive integer');
+  const output = join(ROOT, 'out');
+  mkdirSync(output, { recursive: true });
+  const dir = mkdtempSync(join(output, 'render-bench-'));
+  const cli = (command, ...params) => execFileSync(process.execPath, [
+    join(ROOT, 'apps/cli/dist/index.js'), command, ...params, '--pack', 'packs/starter', '--json',
+  ], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  const lock = join(dir, 'project.lock.json');
+  cli('lock', join(ROOT, 'docs/examples', fixture), '--out', lock, '--provider', 'mock');
+  const samples = [];
+  for (let run = 0; run < runs; run++) {
+    const receipt = JSON.parse(cli('render', lock, '--backend', 'webgl', '--encoder', 'auto',
+      '--out', join(dir, 'export-' + run), '--jobs-dir', join(dir, 'jobs-' + run), '--cleanup-frames'));
+    if (!receipt.probe.ok || receipt.probe.frameCount !== frames || receipt.chunksReused !== 0) {
+      throw new Error('Invalid render benchmark result for ' + fixture);
+    }
+    samples.push({ ...receipt.renderMetrics, adapter: receipt.backend.adapter, encoder: receipt.encoder });
+  }
+  const times = samples.map(sample => sample.totalWallMs).sort((a, b) => a - b);
+  const medianMs = (times[Math.floor((runs - 1) / 2)] + times[Math.floor(runs / 2)]) / 2;
+  return { dir, frames, samples, medianMs };
 }
 
 async function main() {
@@ -130,10 +155,10 @@ async function main() {
       passRssBudget: rssPeak <= 6 * 1024 * 1024 * 1024,
     },
     renderBenchmarks: {
-      fixture10s: includeRender ? 'pending_runner' : 'NOT RUN (pass --include-render to execute browser export)',
-      fixture60s: includeRender ? 'pending_runner' : 'NOT RUN (pass --include-render to execute browser export)',
+      fixture10s: includeRender || args.includes('--include-10s') ? benchmarkRender('project.json', 300) : 'NOT RUN (pass --include-render to execute browser export)',
+      fixture60s: includeRender || args.includes('--include-60s') ? benchmarkRender('fixture-60s.json', 1800) : 'NOT RUN (pass --include-render to execute browser export)',
       fixture15min: include15MinRender
-        ? 'pending_runner'
+        ? benchmarkRender('fixture-15min.json', 27000)
         : 'NOT RUN (pass --include-15min to execute full 27,000-frame browser export)',
     },
   };

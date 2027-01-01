@@ -20,7 +20,7 @@ This document captures the business rules enforced by Milestone M4 (Issues `023โ
 - **Source:** `docs/ARCHITECTURE.md` ยง5, `docs/PRD.md` BR-07 & FR-10, `docs/ROADMAP.md` Issue 023
 - **Preconditions:** Valid `ProjectLock` and resolved render/encoder configuration.
 - **Rule:**
-  - `jobKey` is SHA-256 over canonical JSON `{ chunkFrames, encoder, lockHash, pixiVersion, profile, requestedBackend, resolvedBackend, browserVersion }`.
+  - `jobKey` is SHA-256 over canonical JSON `{ chunkFrames, encoder, lockHash, pixiVersion, profile, requestedBackend, resolvedBackend, browserVersion }`. Accelerated macOS WebGL jobs also include the resolved adapter so Metal and legacy software frames cannot mix.
   - Valid states: `QUEUED`, `PREPARING`, `RENDERING`, `MIXING`, `ENCODING`, `VERIFYING`, `COMPLETE`, `CANCELED`, `FAILED`.
   - Allowed forward transitions follow the pipeline order; `CANCELED` and `FAILED` are terminal for an attempt.
   - `resume` creates a new attempt on the same immutable `jobKey` transitioning from `CANCELED`/`FAILED` back to `PREPARING` or `RENDERING`.
@@ -77,7 +77,7 @@ This document captures the business rules enforced by Milestone M4 (Issues `023โ
 - **Source:** `docs/ARCHITECTURE.md` ยง6, `docs/ROADMAP.md` Issue 024
 - **Preconditions:** Valid `ProjectLock` and allowlisted local asset files resolved from `CatalogRegistry`.
 - **Rule:**
-  - Single browser worker default; at most `2` pending frames in flight.
+  - Default to four workers on macOS WebGL and one elsewhere. The CLI requests one frame per worker at a time and reorders batches of at most four frames per worker. All workers must agree on backend and adapter. Reuse the last PNG only when the evaluated drawing state is unchanged.
   - Preload active scene + next scene asset textures and destroy evicted textures outside that window.
   - Block all non-origin network requests and serve assets strictly over loopback `127.0.0.1` with a random per-session token.
   - Reject implicit backend fallback unless `allowFallback === true`.
@@ -96,11 +96,11 @@ This document captures the business rules enforced by Milestone M4 (Issues `023โ
 - **Description:** Exports check available disk space with a 20% headroom margin, encode exact-length A/V without `-shortest`, verify with FFprobe, and commit outputs atomically.
 - **Business rationale:** Prevents out-of-disk crashes mid-render and guarantees no partial final MP4 is ever published.
 - **Source:** `docs/ARCHITECTURE.md` ยง8, `docs/PRD.md` BR-08 & FR-09, `docs/ROADMAP.md` Issue 025
-- **Preconditions:** All chunks committed and verified, frozen speech PCM present in local cache.
+- **Preconditions:** Frozen speech PCM present in local cache. All chunks must be committed and verified before publication.
 - **Rule:**
   - Estimate staging PNG bytes as `remainingFrames * sampledMedianBytesPerFrame`; require `availableBytes >= estimatedBytes * 1.20` (`RESOURCE_LIMIT` if insufficient).
   - Mix exact-length 48 kHz stereo `mix.wav` (`floor(totalFrames * 48000 / fps)` samples) and UTF-8 `captions.srt` from locked cues.
-  - Materialize continuous `%08d.png` staging directory (hardlink preferred, copy fallback) for FFmpeg.
+  - Stream ordered PNG batches to a temporary FFmpeg output during rendering. If verified chunks are reused or legacy mode is selected, materialize the continuous `%08d.png` sequence instead (hardlink preferred, copy fallback). The MIXING and ENCODING journal states remain completion barriers before verification.
   - Encode to `output.tmp.mp4` using explicit Rec.709 `yuv420p` conversion and selected single encoder (`h264_videotoolbox` or `libx264`).
   - Run FFprobe verification: codec (`h264`/`aac`), dimensions, exact frame count, `48000 Hz` audio sample rate, A/V skew within tolerance (`1/fps + 0.05s`), and decode first/last frame.
   - Write redacted `receipt.json` (no secrets, no dialogue text), then atomically rename staging output directory to the final `--out` path.

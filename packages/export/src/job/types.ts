@@ -20,6 +20,7 @@ export type JobState =
   | 'FAILED';
 
 export interface JobKeyInput {
+  readonly adapter?: string;
   readonly lockHash: string;
   readonly profile: {
     readonly width: number;
@@ -158,6 +159,7 @@ export function isValidJobTransition(from: JobState, to: JobState): boolean {
  */
 export function computeJobKey(input: JobKeyInput): string {
   const canonical = canonicalJsonStringify({
+    ...(input.adapter ? { adapter: input.adapter } : {}),
     browserVersion: input.browserVersion,
     chunkFrames: input.chunkFrames,
     encoder: input.encoder,

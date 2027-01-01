@@ -1,5 +1,6 @@
+import { Readable } from 'node:stream';
 import { describe, expect, it } from 'vitest';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runBinary } from './exec.js';
@@ -64,6 +65,23 @@ describe('export/ffmpeg integration (Issue 005)', () => {
       expect(report.videoCodec).toBe('h264');
       expect(report.audioCodec).toBe('aac');
       expect(report.decodedFirstAndLast).toBe(true);
+
+      const streamed = join(dir, 'streamed.mp4');
+      const input = Readable.from((function* () {
+        for (let frame = 0; frame < 90; frame++) {
+          yield readFileSync(join(framesDir, String(frame).padStart(8, '0') + '.png'));
+        }
+      })());
+      const args = await encodeFramesToMp4({
+        framesDir, input, audioWavPath: wavPath, outputPath: streamed, fps: 30,
+        width: 1280, height: 720, encoder,
+      });
+      expect(args).toContain('pipe:0');
+      const streamedReport = await verifyMp4(streamed, {
+        expectedFrames: 90, expectedWidth: 1280, expectedHeight: 720,
+        expectedFps: 30, expectedAudioSampleRate: 48000,
+      });
+      expect(streamedReport.ok, streamedReport.errors.join('; ')).toBe(true);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
