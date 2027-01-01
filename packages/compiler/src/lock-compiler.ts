@@ -146,6 +146,12 @@ export function compileProjectLock(
 
   for (const scene of project.scenes) {
     registerAsset(scene.background);
+    const props = scene.props?.map(prop => {
+      registerAsset(prop.asset);
+      const asset = registry.resolve(prop.asset)?.asset;
+      if (!asset?.bounds || !asset.anchor) throw new Error('Missing geometry for ' + prop.asset);
+      return structuredClone({ ...prop, bounds: asset.bounds, anchor: asset.anchor });
+    });
     registerAsset(scene.camera.preset);
     for (const actor of scene.actors) registerAsset(actor.asset);
     for (const motion of scene.motions) registerAsset(motion.preset);
@@ -247,6 +253,7 @@ export function compileProjectLock(
       globalStartFrame: cursor,
       durationFrames: scene.durationFrames,
       backgroundRef: scene.background,
+      ...(props?.length ? { props } : {}),
       transition: {
         kind: scene.transition.kind,
         durationFrames: scene.transition.durationFrames,
@@ -311,6 +318,21 @@ export function verifyProjectLock(input: unknown): ValidationReport {
     return schemaReport;
   }
   const lock = input as ProjectLock;
+  const propRefs = new Set(lock.assets.filter(a => a.kind === 'prop').map(a => a.ref));
+  for (const [i, scene] of lock.scenes.entries()) {
+    const ids = new Set(scene.actors.map(a => a.id));
+    for (const [j, prop] of (scene.props ?? []).entries()) {
+      const keys = prop.keyframes ?? [];
+      if (!propRefs.has(prop.asset) || ids.has(prop.id) || keys.some((key, k) =>
+        key.frame >= scene.durationFrames || key.frame <= (keys[k - 1]?.frame ?? 0))) {
+        return { valid: false, warnings: [], errors: [{
+          code: 'INTEGRITY_FAILED', path: `/scenes/${i}/props/${j}`,
+          message: 'Invalid locked prop reference, instance ID or keyframe timing.',
+        }] };
+      }
+      ids.add(prop.id);
+    }
+  }
   const { lockHash, ...body } = lock;
   const recomputed = sha256Hex(canonicalJsonStringify(body));
   if (recomputed !== lockHash) {

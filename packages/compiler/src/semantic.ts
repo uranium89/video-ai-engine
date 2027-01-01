@@ -95,7 +95,7 @@ export function validateProjectSemantics(
     if (scene === undefined) continue;
     const sPath = `/scenes/${si}`;
     totalFrames += scene.durationFrames;
-    estimatedNodes += 2 + scene.actors.length * 4;
+    estimatedNodes += 2 + scene.actors.length * 4 + (scene.props?.length ?? 0);
 
     if (seenSceneIds.has(scene.id)) {
       errors.push({
@@ -181,6 +181,36 @@ export function validateProjectSemantics(
           sceneId: scene.id,
           message: `Background "${scene.background}" lacks commercialVideo rights.`,
         });
+      }
+    }
+
+    const instanceIds = new Set(scene.actors.map(actor => actor.id));
+    for (const [index, prop] of (scene.props ?? []).entries()) {
+      const path = `${sPath}/props/${index}`;
+      const sceneId = scene.id;
+      if (instanceIds.has(prop.id)) {
+        errors.push({ code: 'DUPLICATE_ID', sceneId, path: path + '/id',
+          message: `Duplicate instance "${prop.id}".` });
+      }
+      instanceIds.add(prop.id);
+      const entry = registry.resolve(prop.asset);
+      if (!entry) {
+        errors.push({ code: 'UNKNOWN_ASSET', sceneId, path: path + '/asset',
+          message: `Unknown prop "${prop.asset}".` });
+      } else if (entry.asset.kind !== 'prop' || !entry.asset.bounds || !entry.asset.anchor) {
+        errors.push({ code: 'RIG_INCOMPATIBLE', sceneId, path: path + '/asset',
+          message: `Expected a prop with bounds and anchor, got "${prop.asset}".` });
+      } else if (requireCommercial && !entry.rights.commercialVideo) {
+        errors.push({ code: 'RIGHTS_DENIED', sceneId, path: path + '/asset',
+          message: `Prop "${prop.asset}" lacks commercialVideo rights.` });
+      }
+      let previous = 0;
+      for (const [i, key] of (prop.keyframes ?? []).entries()) {
+        if (key.frame <= previous || key.frame >= scene.durationFrames) {
+          errors.push({ code: 'RANGE_INVALID', sceneId, path: `${path}/keyframes/${i}/frame`,
+            message: 'Prop keys must increase after frame zero and stay inside the scene.' });
+        }
+        previous = key.frame;
       }
     }
 

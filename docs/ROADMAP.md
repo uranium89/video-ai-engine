@@ -46,7 +46,7 @@ Each issue includes dependencies and definition of done. All code must include t
 | 027 | P1 | CLI init/list/validate/prepare/lock/render/resume | 013,019,025 | smoke via clean checkout and documented exit codes |
 | 028 | P0 | security tests and license/pack notices | 015,020,025 | path/network/SSML/budget guard, SBOM and attribution |
 | 029 | P0 | benchmark suite and Mac evidence | 025,026 | 3 runs each cold/warm, 10s/60s/15min, NFR report |
-| 030 | P1 | asset quality expansion and creator playbook | 016,018,029 | Twenty [approved prop designs](concepts/starter-props/README.md) added as versioned transparent sprites. Six [approved backgrounds](concepts/starter-backgrounds/README.md) integrated with catalog thumbnails and an [offline demo](../README.md#illustrated-backgrounds). Legacy lock and frame checks passed. Release rights review pending. |
+| 030 | P1 | asset quality expansion and creator playbook | 016,018,029 | Twenty [approved prop designs](concepts/starter-props/README.md) added as versioned transparent sprites with [scene placement and animation](DSL.md#standalone-props). Six [approved backgrounds](concepts/starter-backgrounds/README.md) integrated with catalog thumbnails and an [offline demo](../README.md#illustrated-backgrounds). Legacy lock and frame checks passed. Release rights review pending. |
 | 031 | P1 | release checklist, installation and demo | 027,028,029,030 | owner accepts gates, release artifacts verified |
 | 032 | P2 | raw streaming/parallel workers or advanced rig | 029 | ADR backed by benchmark; no loss of recovery |
 

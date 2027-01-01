@@ -4,7 +4,7 @@ import {
   type EngineDiagnostic,
   type ValidationReport,
 } from './errors.js';
-import type { ExpressionKind, TemplateKind, TransitionKind } from './schema.js';
+import type { ExpressionKind, PropSource, TemplateKind, TransitionKind } from './schema.js';
 import type { Fps, VisemeTiming, WordTiming } from './types.js';
 import lockSchema from './lock.schema.json' with { type: 'json' };
 
@@ -111,11 +111,17 @@ export interface LockedPrimitiveBase {
   readonly [key: string]: unknown;
 }
 
+export interface LockedProp extends PropSource {
+  readonly bounds: { readonly width: number; readonly height: number };
+  readonly anchor: { readonly x: number; readonly y: number };
+}
+
 export interface LockedSceneRecord {
   readonly id: string;
   readonly template: TemplateKind;
   readonly globalStartFrame: number;
   readonly durationFrames: number;
+  readonly props?: readonly LockedProp[];
   readonly backgroundRef: string;
   readonly transition: {
     readonly kind: TransitionKind;

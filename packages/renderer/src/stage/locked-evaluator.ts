@@ -4,6 +4,7 @@ import type {
   LockedActorRecord,
   LockedMouthKey,
   LockedPrimitiveBase,
+  LockedProp,
   LockedSceneRecord,
   MouthState,
   ProjectLock,
@@ -82,12 +83,40 @@ function sampleExpression(actor: LockedActorRecord, localFrame: number): Express
 function collectSceneAssetRefs(scene: LockedSceneRecord, skins: CutoutSkins): string[] {
   const refs = new Set<string>();
   refs.add(scene.backgroundRef);
+  for (const prop of scene.props ?? []) refs.add(prop.asset);
   for (const actor of scene.actors) {
     const skin = skins[actor.assetRef];
     if (skin) skin.textures.forEach((_, page) => refs.add(textureKey(actor.assetRef, page)));
     else refs.add(actor.assetRef);
   }
   return [...refs].sort();
+}
+
+// Each sparse key inherits the preceding pose. Sampling never depends on playback order.
+function sampleProp(sceneId: string, prop: LockedProp, frame: number): LockedPrimitiveBase {
+  let start = 0;
+  let x = prop.position[0];
+  let y = prop.position[1];
+  let scale = prop.scale;
+  let rotation = prop.rotation ?? 0;
+  let opacity = prop.opacity ?? 1;
+  for (const key of prop.keyframes ?? []) {
+    const t = Math.min(1, (frame - start) / (key.frame - start));
+    const mix = (from: number, to?: number) =>
+      to === undefined ? from : t === 1 ? to : from + (to - from) * t;
+    x = mix(x, key.position?.[0]);
+    y = mix(y, key.position?.[1]);
+    scale = mix(scale, key.scale);
+    rotation = mix(rotation, key.rotation);
+    opacity = mix(opacity, key.opacity);
+    if (frame <= key.frame) break;
+    start = key.frame;
+  }
+  return {
+    kind: 'prop', id: `${sceneId}:prop:${prop.id}`, z: 100 + prop.z,
+    assetRef: prop.asset, x, y, rotation, opacity, anchor: prop.anchor,
+    width: prop.bounds.width * scale, height: prop.bounds.height * scale,
+  };
 }
 
 function evaluateScene(
@@ -146,7 +175,10 @@ function evaluateScene(
       };
     });
 
-  const primitives = [...scene.primitives].sort(
+  const primitives = [
+    ...scene.primitives,
+    ...(scene.props ?? []).map(prop => sampleProp(scene.id, prop, clampedLocal)),
+  ].sort(
     (a, b) => a.z - b.z || a.id.localeCompare(b.id),
   );
 

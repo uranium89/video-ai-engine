@@ -35,6 +35,8 @@ MVP quality over breadth. The first paid-use-ready vertical slice is a 60-second
 ## 4. Business rules (normative)
 BR-01: The source project is editable; compiled lock is immutable. Render never silently changes locked input.
 BR-02: Scene duration is explicit in integer frames. Speech that overruns its allocated clip must produce an error, not silently truncate. Creator changes dialogue or scene timing and re-prepares.
+BR-03a: Scenes may place and animate independent catalog props. Existing projects retain the same lock and output when props are omitted. See [BR-M2-008](business/m2-rules.md).
+
 BR-03: Assets resolve by exact ID and version from an approved catalog. No automatic remote acquisition, unknown asset substitution, or unlicensed export.
 BR-04: Preview placeholders may be used only with explicit diagnostics; final export fails if a placeholder or missing required asset remains.
 BR-05: Default export contains only approved supplied/generated speech and visual content; only use authorized audio sources. No background music in the MVP fixture.

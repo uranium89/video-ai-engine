@@ -112,6 +112,15 @@ node apps/cli/dist/index.js lock docs/examples/backgrounds-v2.json --pack packs/
 node apps/cli/dist/index.js render out/background-integration/project.lock.json --pack packs/starter --pack packs/starter-v2 --backend webgl --encoder auto --chunk-frames 90 --jobs-dir out/background-integration/jobs --out out/background-integration/export --json
 ```
 
+### Animated props
+
+The [three-second example](docs/examples/props-v2.json) uses two presenters, a static laptop and a rising light bulb. Any template can use [optional props](docs/DSL.md#standalone-props). After building both packs, run the following from the repository root.
+
+```bash
+node apps/cli/dist/index.js lock docs/examples/props-v2.json --pack packs/starter --pack packs/starter-v2 --out out/placement/project.lock.json --provider mock
+node apps/cli/dist/index.js render out/placement/project.lock.json --pack packs/starter --pack packs/starter-v2 --backend webgl --encoder auto --chunk-frames 30 --jobs-dir out/placement/jobs --out out/placement/export --json
+```
+
 ### CLI Commands
 
 Invoke via `pnpm exec tsx apps/cli/src/index.ts <command> [options]` (add `--json` for structured stdout output):

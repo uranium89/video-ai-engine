@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildPack, parseAndValidatePngHeader } from '@video-ai-engine/asset-builder';
 import { loadPacks } from '@video-ai-engine/catalog';
 import { compileProjectLock, validateProjectSemantics } from '@video-ai-engine/compiler';
-import { parseAndValidateProjectJson } from '@video-ai-engine/contracts';
+import { parseAndValidateProjectJson, validateProjectSchema } from '@video-ai-engine/contracts';
 import { evaluateLockedFrame } from '@video-ai-engine/renderer';
 import { loadAndVerifyLock } from './job-runner.js';
 import { runLockCommand } from './lock.js';
@@ -67,6 +67,74 @@ describe('Issue 030: opt-in starter backgrounds and props (BR-M2-004, BR-M2-007)
       }
     }
     expect(hashes.size).toBe(20);
+  });
+
+  function propExample() {
+    const { project } = parseAndValidateProjectJson(
+      readFileSync(join(root, 'docs/examples/props-v2.json'), 'utf8'),
+    );
+    const scene = project?.scenes[0];
+    const prop = scene?.props?.[0];
+    if (!project || !scene || !prop) throw new Error('Invalid prop example');
+    return { project, scene, prop };
+  }
+
+  it('BR-M2-008 samples prop poses across seeks and sorts them around the actors', () => {
+    const { project } = propExample();
+    const lock = compileProjectLock(project, registry(packs));
+    const at = (frame: number) => evaluateLockedFrame(lock, frame).current.primitives
+      .filter(p => p.kind === 'actor' || p.kind === 'prop');
+    expect(at(0).map(p => p.kind)).toEqual(['prop', 'actor', 'actor', 'prop']);
+    expect(at(0)[0]).toMatchObject({ opacity: 0, rotation: -20, y: 580 });
+    expect(at(89)[0]).toMatchObject({ y: 350, opacity: 1, width: 304 });
+    expect(at(23)[0]).toMatchObject({ opacity: 0.5, y: 449, rotation: -6, width: 200 });
+    expect(at(34)[0]).toMatchObject({ opacity: 1, rotation: 8, y: 318 });
+    expect(at(89)[3]).toEqual(at(0)[3]);
+  });
+
+  it('BR-M2-008 shares a texture across instances and holds the last pose', () => {
+    const { project, scene, prop } = propExample();
+    const copy = { ...prop, id: 'copy', keyframes: [{ frame: 1, rotation: 90 }] };
+    const lock = compileProjectLock({ ...project, scenes: [{ ...scene, props: [prop, copy] }] }, registry(packs));
+    expect(lock.assets.filter(a => a.kind === 'prop')).toHaveLength(1);
+    const state = evaluateLockedFrame(lock, 89).current;
+    expect(state.assetRefs.filter(ref => ref === prop.asset)).toHaveLength(1);
+    expect(state.primitives).toContainEqual(expect.objectContaining({ kind: 'prop', rotation: 90 }));
+  });
+
+  it('BR-M2-008 preloads all 20 props and preserves the previous pose during a crossfade', () => {
+    const { project, scene, prop } = propExample();
+    const catalog = registry(packs);
+    const props = catalog.list({ kind: 'prop' }).filter(entry => entry.ref.endsWith('@2.0.0'))
+      .map((entry, i) => ({ ...prop, id: 'item-' + i, asset: entry.ref }));
+    const next = { ...scene, id: 'next', props, transition: { kind: 'crossfade' as const, durationFrames: 10 } };
+    const lock = compileProjectLock({ ...project, scenes: [scene, next] }, catalog);
+    const before = evaluateLockedFrame(lock, 89);
+    const during = evaluateLockedFrame(lock, 93);
+    expect(before.nextSceneAssetRefs).toEqual(during.current.assetRefs);
+    expect(during.current.primitives.filter(p => p.kind === 'prop')).toHaveLength(20);
+    expect(during.previous?.primitives).toEqual(before.current.primitives);
+  });
+
+  it('BR-M2-008 rejects ambiguous instances, bad references, malformed poses and timing', () => {
+    const { project, scene, prop } = propExample();
+    const catalog = registry(packs);
+    const withProp = (patch: object) => ({ ...project, scenes: [{ ...scene, props: [{ ...prop, ...patch }] }] });
+    for (const patch of [
+      { opacity: 2 }, { scale: 0 }, { keyframes: [{ frame: 1 }] },
+      { keyframes: [{ frame: 0, opacity: 1 }] }, { keyframes: [{ frame: 2, typo: 3 }] },
+    ]) expect(validateProjectSchema(withProp(patch)).valid).toBe(false);
+    for (const [patch, code] of [
+      [{ id: 'host-a' }, 'DUPLICATE_ID'],
+      [{ asset: scene.background }, 'RIG_INCOMPATIBLE'],
+      [{ asset: 'starter.prop-laptop@9.0.0' }, 'UNKNOWN_ASSET'],
+      [{ keyframes: [{ frame: 90, rotation: 1 }] }, 'RANGE_INVALID'],
+      [{ keyframes: [3, 3].map(frame => ({ frame, opacity: 1 })) }, 'RANGE_INVALID'],
+      [{ keyframes: [3, 2].map(frame => ({ frame, opacity: 1 })) }, 'RANGE_INVALID'],
+    ] as const) {
+      expect(validateProjectSemantics(withProp(patch), catalog).errors)
+        .toContainEqual(expect.objectContaining({ code }));
+    }
   });
 
   it('locks all six approved PNGs and resolves their thumbnails and frame textures', async () => {

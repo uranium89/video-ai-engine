@@ -56,6 +56,11 @@ export async function runRenderSliceCommand(
     return EXIT_CODES.VALIDATION;
   }
 
+  if (project.scenes.some(scene => scene.props?.length)) {
+    process.stderr.write('Standalone props require video lock followed by video render.\n');
+    return EXIT_CODES.VALIDATION;
+  }
+
   const loaded = loadPacks([packDir]);
   if (!loaded.ok) {
     process.stderr.write(`${JSON.stringify({ ok: false, errors: loaded.errors }, null, 2)}\n`);

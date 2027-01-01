@@ -600,6 +600,105 @@
           "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+@[0-9]+\\.[0-9]+\\.[0-9]+$",
           "maxLength": 200
         },
+        "props": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "asset": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+@[0-9]+\\.[0-9]+\\.[0-9]+$",
+                "maxLength": 200
+              },
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -4096,
+                  "maximum": 8192
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 5
+              },
+              "z": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -3600,
+                "maximum": 3600
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "keyframes": {
+                "type": "array",
+                "maxItems": 256,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "frame": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "position": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -4096,
+                        "maximum": 8192
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 0.05,
+                      "maximum": 5
+                    },
+                    "rotation": {
+                      "type": "number",
+                      "minimum": -3600,
+                      "maximum": 3600
+                    },
+                    "opacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "frame"
+                  ],
+                  "minProperties": 2
+                }
+              }
+            },
+            "required": [
+              "id",
+              "asset",
+              "position",
+              "scale",
+              "z"
+            ]
+          }
+        },
         "actors": {
           "type": "array",
           "items": {

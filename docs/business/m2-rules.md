@@ -150,3 +150,7 @@ This document captures the business rules enforced by Milestone M2 (Issues `014â
 - **Owner:** Engine Team
 - **Effective date:** 2026-12-30
 - **Status:** Approved
+
+### BR-M2-008 â€” Standalone props (030)
+
+The owner requested optional placement and animation with unchanged existing projects. The compiler checks exact prop versions, usage rights, bounds and anchors, unique instance IDs across actors and props, and increasing scene-local keys within the scene. Multiple instances may share one texture. The lock freezes geometry and includes the referenced bytes by hash. Omitted props produce no additional lock fields. Preview and export sample the [same transforms](../DSL.md#standalone-props) on every seek. Reject missing versions, duplicate frames and keys at the exclusive scene end.

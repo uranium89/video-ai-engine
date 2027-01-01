@@ -42,6 +42,20 @@ export interface ActorSource {
   readonly z: number;
 }
 
+export interface PropKeyframe {
+  readonly frame: number;
+  readonly position?: readonly [number, number];
+  readonly scale?: number;
+  readonly rotation?: number;
+  readonly opacity?: number;
+}
+
+export interface PropSource extends ActorSource {
+  readonly rotation?: number;
+  readonly opacity?: number;
+  readonly keyframes?: readonly PropKeyframe[];
+}
+
 export interface MotionSource {
   readonly actor: string;
   readonly preset: string;
@@ -158,6 +172,7 @@ export interface SceneSource {
   readonly durationFrames: number;
   readonly template: TemplateKind;
   readonly background: string;
+  readonly props?: readonly PropSource[];
   readonly actors: readonly ActorSource[];
   readonly motions: readonly MotionSource[];
   readonly expressions: readonly ExpressionSource[];

@@ -14,6 +14,7 @@ The accompanying schemas/project.schema.json is the executable structural contra
 | template | one of six trusted template types, no custom code |
 | background | exact catalog ref |
 | actors | unique scene IDs, compatible rig, explicit position [x,y] in pixels with ground anchor, scale, z |
+| props | optional [standalone props](#standalone-props) with scene-local keyframes |
 | motions | target actor, exact preset, local start/duration, one base at a time |
 | expressions | target actor, named expression, local start/duration, no overlapping same channel |
 | speech | actor, voice, locale, plain text, local start/duration, lipSync requirement |
@@ -22,6 +23,27 @@ The accompanying schemas/project.schema.json is the executable structural contra
 | content | template-specific shape, see below |
 
 Source times integer frames. Start inclusive, end exclusive. Scenes are consecutive so no scene-level gaps/overlaps. Global frame = sum(previous scene durations)+local frame. Each actor motion/expressions may leave gaps with bind pose/neutral. Speech clips non-overlapping scene-wide, within scene bounds and target known actors. Actual audio cannot exceed allocated clip. No project-level media paths/URLs, arbitrary shaders, JavaScript, eval expressions, network instructions, private keys or SSML. Use safe plain text and sanitized voice/style parameters. Template IDs and asset refs resolve through approved registry. Font selected by template pack and locked; display all required glyphs. All visible labels and text are input, not invented by template.
+
+### Standalone props
+
+Every template accepts an optional `props` array of up to 64 instances. Omit it to preserve existing locks. Use the normal lock, preview and render commands. The provisional `render-slice` command rejects scenes with props.
+
+```json
+{
+  "id": "idea", "asset": "starter.prop-light-bulb@2.0.0",
+  "position": [960, 580], "scale": 0.4, "z": 0, "opacity": 0,
+  "keyframes": [
+    { "frame": 22, "position": [960, 318], "scale": 2.1, "opacity": 1, "rotation": 8 },
+    { "frame": 30, "position": [960, 350], "scale": 1.9, "rotation": 0 }
+  ]
+}
+```
+
+- Each instance requires a unique `id` among the scene's actors and props. Multiple instances can use the same exact `asset` version.
+- Required `position` places the catalog anchor in scene pixels before camera movement. Each coordinate ranges from −4096 to 8192. Required `scale` (0.05–5) multiplies catalog dimensions. Both starter versions use centered 160×160 logical bounds.
+- Required integer `z` (−100 to 100) shares actor depth. Higher values draw later. Ties sort by primitive ID, placing props after actors at equal depth. Check placement against template panels and captions visually.
+- Optional `rotation` uses clockwise degrees (−3600 to 3600, default 0). Optional `opacity` ranges from 0 to 1 (default 1).
+- The base pose is frame 0. Omit `keyframes` for a static prop or add up to 256 strictly increasing integer frames from 1 through durationFrames − 1. Each key sets at least one of position, scale, rotation or opacity. Other fields hold their preceding values. Interpolation is linear, including full rotation turns. The last pose holds to scene end. See the [complete example](examples/props-v2.json).
 
 ## 2. Template contract
 The scene content object uses a tagged union with kind equal to scene.template. All templates have immutable engine expansion version included in lock. Actor count/layout requirements:

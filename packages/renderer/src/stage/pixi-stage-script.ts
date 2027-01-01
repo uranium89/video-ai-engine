@@ -101,6 +101,20 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       continue;
     }
 
+    if (p.kind === 'prop') {
+      const texture = textures.get(p.assetRef);
+      if (!texture) throw new Error('Missing prop texture ' + p.assetRef);
+      const sprite = new PIXI.Sprite(texture);
+      sprite.anchor.set(p.anchor.x, p.anchor.y);
+      sprite.position.set(p.x, p.y);
+      sprite.width = p.width;
+      sprite.height = p.height;
+      sprite.angle = p.rotation;
+      sprite.alpha = p.opacity;
+      worldLayer.addChild(sprite);
+      continue;
+    }
+
     if (p.kind === 'actor') {
       const actorState = actorMap.get(p.actorId);
       if (actorState?.parts) {

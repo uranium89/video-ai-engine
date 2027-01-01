@@ -25,7 +25,7 @@ node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starte
 
 Use the returned exact reference in the scene's `background` field. Leave the existing version in place for any scene that should retain its artwork.
 
-Build both packs as above to browse [all 20 redesigned props](concepts/starter-props/README.md) alongside their originals. Select an exact version when inspecting a prop. The current scene schema has no placement field for standalone props.
+Build both packs as above to browse [all 20 redesigned props](concepts/starter-props/README.md) alongside their originals. Select an exact version when inspecting a prop. Use [scene props](DSL.md#standalone-props) for independent placement. The [example](examples/props-v2.json) places a laptop in front of the presenters and animates a light bulb behind them.
 
 ```bash
 node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starter-v2 --kind prop --json
