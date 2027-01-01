@@ -1,0 +1,8376 @@
+{
+  "schemaVersion": 1,
+  "id": "explainer",
+  "version": "1.0.0",
+  "dependencies": [
+    {
+      "id": "starter",
+      "version": "1.0.0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "explainer.robot",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "robot",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/robot.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/robot.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.chip",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "chip",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/chip.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/chip.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.network",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "network",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/network.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/network.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.terminal",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "terminal",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/terminal.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/terminal.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.wifi",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "wifi",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/wifi.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/wifi.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.lock",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "lock",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/lock.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/lock.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.key",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "key",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/key.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/key.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.battery",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "battery",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/battery.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/battery.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.camera",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "camera",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/camera.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/camera.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mouse",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "mouse",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mouse.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mouse.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.router",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "router",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/router.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/router.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.headset",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "headset",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/headset.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/headset.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.robot-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "robot",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/robot-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/robot-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.wifi-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "wifi",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/wifi-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/wifi-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.camera-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "camera",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/camera-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/camera-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.chip-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "chip",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/chip-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/chip-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.lock-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "lock",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/lock-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/lock-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mouse-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "mouse",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mouse-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mouse-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.network-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "network",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/network-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/network-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.key-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "key",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/key-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/key-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.router-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "router",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/router-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/router-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.terminal-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "terminal",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/terminal-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/terminal-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.battery-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "battery",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/battery-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/battery-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.headset-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "headset",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/headset-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/headset-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.wifi-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "wifi",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/wifi-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/wifi-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.camera-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "camera",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/camera-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/camera-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.robot-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "robot",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/robot-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/robot-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.lock-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "lock",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/lock-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/lock-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mouse-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "mouse",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mouse-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mouse-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.chip-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "tech",
+        "chip",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/chip-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/chip-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bank",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "bank",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bank.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bank.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cash",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "cash",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cash.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cash.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.card",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "card",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/card.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/card.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.safe",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "safe",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/safe.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/safe.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.receipt",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "receipt",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/receipt.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/receipt.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.percent",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "percent",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/percent.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/percent.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.gem",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "gem",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/gem.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/gem.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bag",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "bag",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bag.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bag.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.calculator",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "calculator",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/calculator.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/calculator.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.vault",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "vault",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/vault.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/vault.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tag",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "tag",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tag.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tag.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.scales",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "scales",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/scales.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/scales.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bank-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "bank",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bank-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bank-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.receipt-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "receipt",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/receipt-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/receipt-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.calculator-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "calculator",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/calculator-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/calculator-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cash-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "cash",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cash-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cash-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.percent-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "percent",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/percent-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/percent-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.vault-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "vault",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/vault-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/vault-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.card-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "card",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/card-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/card-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.gem-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "gem",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/gem-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/gem-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tag-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "tag",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tag-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tag-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.safe-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "safe",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/safe-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/safe-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bag-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "bag",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bag-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bag-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.scales-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "scales",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/scales-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/scales-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.receipt-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "receipt",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/receipt-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/receipt-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.calculator-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "calculator",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/calculator-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/calculator-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bank-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "bank",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bank-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bank-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.percent-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "percent",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/percent-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/percent-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.vault-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "vault",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/vault-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/vault-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cash-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "finance",
+        "cash",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cash-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cash-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.atom",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "atom",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/atom.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/atom.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.flask",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "flask",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/flask.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/flask.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.dna",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "dna",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/dna.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/dna.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.magnet",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "magnet",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/magnet.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/magnet.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.planet",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "planet",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/planet.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/planet.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.telescope",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "telescope",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/telescope.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/telescope.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.microscope",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "microscope",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/microscope.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/microscope.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rocket",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "rocket",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rocket.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rocket.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ruler",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "ruler",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ruler.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ruler.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.molecule",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "molecule",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/molecule.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/molecule.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.prism",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "prism",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/prism.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/prism.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.testtube",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "testtube",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/testtube.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/testtube.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.atom-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "atom",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/atom-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/atom-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.planet-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "planet",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/planet-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/planet-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ruler-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "ruler",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ruler-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ruler-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.flask-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "flask",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/flask-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/flask-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.telescope-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "telescope",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/telescope-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/telescope-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.molecule-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "molecule",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/molecule-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/molecule-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.dna-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "dna",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/dna-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/dna-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.microscope-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "microscope",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/microscope-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/microscope-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.prism-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "prism",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/prism-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/prism-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.magnet-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "magnet",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/magnet-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/magnet-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rocket-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "rocket",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rocket-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rocket-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.testtube-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "testtube",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/testtube-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/testtube-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.planet-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "planet",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/planet-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/planet-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ruler-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "ruler",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ruler-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ruler-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.atom-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "atom",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/atom-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/atom-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.telescope-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "telescope",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/telescope-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/telescope-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.molecule-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "molecule",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/molecule-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/molecule-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.flask-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "science",
+        "flask",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/flask-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/flask-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.heart",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "heart",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/heart.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/heart.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pill",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "pill",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pill.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pill.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.aid",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "aid",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/aid.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/aid.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.lungs",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "lungs",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/lungs.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/lungs.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.thermometer",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "thermometer",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/thermometer.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/thermometer.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.eye",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "eye",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/eye.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/eye.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.brain",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "brain",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/brain.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/brain.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.drop",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "drop",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/drop.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/drop.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mask",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "mask",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mask.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mask.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tooth",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "tooth",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tooth.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tooth.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.injection",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "injection",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/injection.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/injection.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pulse",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "pulse",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pulse.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pulse.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.heart-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "heart",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/heart-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/heart-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.thermometer-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "thermometer",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/thermometer-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/thermometer-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mask-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "mask",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mask-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mask-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pill-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "pill",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pill-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pill-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.eye-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "eye",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/eye-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/eye-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tooth-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "tooth",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tooth-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tooth-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.aid-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "aid",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/aid-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/aid-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.brain-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "brain",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/brain-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/brain-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.injection-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "injection",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/injection-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/injection-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.lungs-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "lungs",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/lungs-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/lungs-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.drop-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "drop",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/drop-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/drop-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pulse-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "pulse",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pulse-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pulse-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.thermometer-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "thermometer",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/thermometer-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/thermometer-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mask-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "mask",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mask-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mask-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.heart-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "heart",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/heart-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/heart-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.eye-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "eye",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/eye-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/eye-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tooth-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "tooth",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tooth-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tooth-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pill-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "health",
+        "pill",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pill-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pill-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sun",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "sun",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sun.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sun.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.moon",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "moon",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/moon.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/moon.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.leaf",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "leaf",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/leaf.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/leaf.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tree",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "tree",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tree.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tree.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mountain",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "mountain",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mountain.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mountain.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rain",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "rain",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rain.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rain.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fire",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "fire",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fire.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fire.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.wind",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "wind",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/wind.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/wind.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.solar",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "solar",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/solar.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/solar.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bolt",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "bolt",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bolt.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bolt.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fish",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "fish",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fish.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fish.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sprout",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "sprout",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sprout.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sprout.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sun-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "sun",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sun-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sun-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mountain-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "mountain",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mountain-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mountain-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.solar-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "solar",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/solar-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/solar-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.moon-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "moon",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/moon-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/moon-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rain-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "rain",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rain-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rain-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bolt-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "bolt",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bolt-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bolt-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.leaf-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "leaf",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/leaf-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/leaf-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fire-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "fire",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fire-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fire-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fish-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "fish",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fish-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fish-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tree-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "tree",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tree-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tree-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.wind-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "wind",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/wind-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/wind-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sprout-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "sprout",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sprout-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sprout-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mountain-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "mountain",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mountain-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mountain-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.solar-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "solar",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/solar-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/solar-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sun-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "sun",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sun-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sun-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rain-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "rain",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rain-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rain-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bolt-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "bolt",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bolt-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bolt-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.moon-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "nature",
+        "moon",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/moon-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/moon-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.truck",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "truck",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/truck.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/truck.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.car",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "car",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/car.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/car.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bike",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "bike",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bike.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bike.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ship",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "ship",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ship.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ship.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.plane",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "plane",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/plane.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/plane.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.train",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "train",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/train.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/train.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.parcel",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "parcel",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/parcel.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/parcel.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pin",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "pin",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pin.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pin.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.compass",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "compass",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/compass.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/compass.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.map",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "map",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/map.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/map.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.traffic",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "traffic",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/traffic.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/traffic.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.road",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "road",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/road.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/road.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.truck-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "truck",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/truck-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/truck-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.plane-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "plane",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/plane-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/plane-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.compass-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "compass",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/compass-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/compass-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.car-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "car",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/car-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/car-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.train-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "train",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/train-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/train-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.map-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "map",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/map-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/map-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bike-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "bike",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bike-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bike-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.parcel-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "parcel",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/parcel-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/parcel-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.traffic-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "traffic",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/traffic-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/traffic-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ship-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "ship",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ship-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ship-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pin-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "pin",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pin-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pin-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.road-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "road",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/road-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/road-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.plane-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "plane",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/plane-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/plane-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.compass-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "compass",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/compass-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/compass-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.truck-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "truck",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/truck-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/truck-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.train-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "train",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/train-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/train-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.map-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "map",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/map-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/map-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.car-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "transport",
+        "car",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/car-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/car-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.house",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "house",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/house.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/house.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.factory",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "factory",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/factory.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/factory.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.shop",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "shop",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/shop.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/shop.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tower",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "tower",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tower.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tower.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.castle",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "castle",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/castle.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/castle.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pyramid",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "pyramid",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pyramid.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pyramid.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.scroll",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "scroll",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/scroll.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/scroll.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.crown",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "crown",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/crown.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/crown.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.flag",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "flag",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/flag.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/flag.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bridge",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "bridge",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bridge.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bridge.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cap",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "cap",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cap.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cap.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ballot",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "ballot",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ballot.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ballot.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.house-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "house",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/house-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/house-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.castle-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "castle",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/castle-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/castle-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.flag-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "flag",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/flag-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/flag-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.factory-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "factory",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/factory-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/factory-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pyramid-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "pyramid",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pyramid-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pyramid-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bridge-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "bridge",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bridge-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bridge-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.shop-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "shop",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/shop-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/shop-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.scroll-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "scroll",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/scroll-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/scroll-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cap-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "cap",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cap-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cap-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.tower-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "tower",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/tower-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/tower-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.crown-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "crown",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/crown-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/crown-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.ballot-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "ballot",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/ballot-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/ballot-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.castle-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "castle",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/castle-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/castle-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.flag-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "flag",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/flag-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/flag-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.house-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "house",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/house-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/house-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pyramid-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "pyramid",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pyramid-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pyramid-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.bridge-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "bridge",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/bridge-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/bridge-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.factory-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "society",
+        "factory",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/factory-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/factory-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.briefcase",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "briefcase",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/briefcase.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/briefcase.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mail",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "mail",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mail.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mail.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.calendar",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "calendar",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/calendar.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/calendar.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pencil",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "pencil",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pencil.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pencil.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.folder",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "folder",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/folder.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/folder.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.checklist",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "checklist",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/checklist.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/checklist.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.megaphone",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "megaphone",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/megaphone.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/megaphone.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.target",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "target",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/target.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/target.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.trophy",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "trophy",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/trophy.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/trophy.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.coffee",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "coffee",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/coffee.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/coffee.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.hourglass",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "hourglass",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/hourglass.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/hourglass.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.chat",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "chat",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/chat.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/chat.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.briefcase-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "briefcase",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/briefcase-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/briefcase-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.folder-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "folder",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/folder-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/folder-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.trophy-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "trophy",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/trophy-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/trophy-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mail-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "mail",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mail-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mail-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.checklist-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "checklist",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/checklist-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/checklist-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.coffee-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "coffee",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/coffee-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/coffee-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.calendar-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "calendar",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/calendar-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/calendar-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.megaphone-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "megaphone",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/megaphone-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/megaphone-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.hourglass-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "hourglass",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/hourglass-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/hourglass-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pencil-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "pencil",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pencil-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pencil-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.target-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "target",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/target-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/target-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.chat-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "chat",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/chat-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/chat-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.folder-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "folder",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/folder-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/folder-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.trophy-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "trophy",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/trophy-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/trophy-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.briefcase-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "briefcase",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/briefcase-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/briefcase-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.checklist-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "checklist",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/checklist-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/checklist-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.coffee-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "coffee",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/coffee-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/coffee-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.mail-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "work",
+        "mail",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/mail-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/mail-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.arrow",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "arrow",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/arrow.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/arrow.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.reverse",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "reverse",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/reverse.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/reverse.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rise",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "rise",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rise.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rise.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fall",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "fall",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fall.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fall.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.distribution",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "distribution",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/distribution.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/distribution.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pie",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "pie",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pie.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pie.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.funnel",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "funnel",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/funnel.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/funnel.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.loop",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "loop",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/loop.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/loop.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fork",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "fork",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fork.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fork.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.hierarchy",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "hierarchy",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/hierarchy.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/hierarchy.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.timeline",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "timeline",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/timeline.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/timeline.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.venn",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "venn",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/venn.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/venn.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.arrow-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "arrow",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/arrow-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/arrow-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.distribution-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "distribution",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/distribution-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/distribution-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fork-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "fork",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fork-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fork-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.reverse-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "reverse",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/reverse-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/reverse-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pie-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "pie",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pie-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pie-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.hierarchy-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "hierarchy",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/hierarchy-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/hierarchy-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.rise-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "rise",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/rise-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/rise-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.funnel-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "funnel",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/funnel-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/funnel-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.timeline-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "timeline",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/timeline-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/timeline-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fall-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "fall",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fall-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fall-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.loop-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "loop",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/loop-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/loop-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.venn-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "venn",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/venn-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/venn-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.distribution-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "distribution",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/distribution-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/distribution-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.fork-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "fork",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/fork-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/fork-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.arrow-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "arrow",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/arrow-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/arrow-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.pie-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "pie",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/pie-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/pie-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.hierarchy-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "hierarchy",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/hierarchy-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/hierarchy-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.reverse-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "diagram",
+        "reverse",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/reverse-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/reverse-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.happy",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "happy",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/happy.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/happy.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sad",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "sad",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sad.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sad.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.angry",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "angry",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/angry.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/angry.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.shock",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "shock",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/shock.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/shock.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.doubt",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "doubt",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/doubt.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/doubt.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sleep",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "sleep",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sleep.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sleep.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.alert",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "alert",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/alert.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/alert.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.question",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "question",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/question.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/question.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.check",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "check",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/check.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/check.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cross",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "cross",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cross.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cross.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.spark",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "spark",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/spark.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/spark.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.burst",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "burst",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/burst.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/burst.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.happy-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "happy",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/happy-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/happy-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.doubt-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "doubt",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/doubt-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/doubt-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.check-monitor",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "check",
+        "monitor",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/check-monitor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/check-monitor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sad-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "sad",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sad-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sad-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sleep-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "sleep",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sleep-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sleep-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cross-report",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "cross",
+        "report",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cross-report.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cross-report.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.angry-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "angry",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/angry-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/angry-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.alert-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "alert",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/alert-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/alert-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.spark-location",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "spark",
+        "location",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/spark-location.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/spark-location.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.shock-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "shock",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/shock-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/shock-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.question-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "question",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/question-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/question-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.burst-award",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "burst",
+        "award",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/burst-award.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/burst-award.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.doubt-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "doubt",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/doubt-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/doubt-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.check-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "check",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/check-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/check-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.happy-message",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "happy",
+        "message",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/happy-message.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/happy-message.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sleep-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "sleep",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sleep-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sleep-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.cross-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "cross",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/cross-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/cross-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.sad-search",
+      "version": "1.0.0",
+      "kind": "prop",
+      "tags": [
+        "emotion",
+        "sad",
+        "search",
+        "prop"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/prop/sad-search.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 176,
+        "height": 176
+      },
+      "thumbnail": "previews/sad-search.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "explainer.data-center",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "data-center",
+        "tech",
+        "chip",
+        "router",
+        "network",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/data-center.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/data-center.png"
+    },
+    {
+      "id": "explainer.robotics-lab",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "robotics-lab",
+        "tech",
+        "robot",
+        "terminal",
+        "battery",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/robotics-lab.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/robotics-lab.png"
+    },
+    {
+      "id": "explainer.broadcast",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "broadcast",
+        "tech",
+        "camera",
+        "headset",
+        "wifi",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/broadcast.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/broadcast.png"
+    },
+    {
+      "id": "explainer.exchange",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "exchange",
+        "finance",
+        "rise",
+        "fall",
+        "cash",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/exchange.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/exchange.png"
+    },
+    {
+      "id": "explainer.treasury",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "treasury",
+        "finance",
+        "safe",
+        "bag",
+        "gem",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/treasury.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/treasury.png"
+    },
+    {
+      "id": "explainer.checkout",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "checkout",
+        "finance",
+        "receipt",
+        "calculator",
+        "card",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/checkout.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/checkout.png"
+    },
+    {
+      "id": "explainer.observatory",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "observatory",
+        "science",
+        "planet",
+        "telescope",
+        "moon",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/observatory.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/observatory.png"
+    },
+    {
+      "id": "explainer.chemistry",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "chemistry",
+        "science",
+        "flask",
+        "molecule",
+        "testtube",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/chemistry.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/chemistry.png"
+    },
+    {
+      "id": "explainer.launchpad",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "launchpad",
+        "science",
+        "rocket",
+        "planet",
+        "atom",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/launchpad.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/launchpad.png"
+    },
+    {
+      "id": "explainer.clinic",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "clinic",
+        "health",
+        "aid",
+        "pulse",
+        "heart",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/clinic.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/clinic.png"
+    },
+    {
+      "id": "explainer.pharmacy",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "pharmacy",
+        "health",
+        "pill",
+        "thermometer",
+        "mask",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/pharmacy.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/pharmacy.png"
+    },
+    {
+      "id": "explainer.research",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "research",
+        "health",
+        "dna",
+        "microscope",
+        "brain",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/research.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/research.png"
+    },
+    {
+      "id": "explainer.forest",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "forest",
+        "nature",
+        "tree",
+        "leaf",
+        "sprout",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/forest.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/forest.png"
+    },
+    {
+      "id": "explainer.coast",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "coast",
+        "nature",
+        "fish",
+        "ship",
+        "sun",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/coast.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/coast.png"
+    },
+    {
+      "id": "explainer.power-station",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "power-station",
+        "nature",
+        "wind",
+        "solar",
+        "bolt",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/power-station.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/power-station.png"
+    },
+    {
+      "id": "explainer.airport",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "airport",
+        "transport",
+        "plane",
+        "tower",
+        "pin",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/airport.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/airport.png"
+    },
+    {
+      "id": "explainer.harbor",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "harbor",
+        "transport",
+        "ship",
+        "parcel",
+        "truck",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/harbor.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/harbor.png"
+    },
+    {
+      "id": "explainer.station",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "station",
+        "transport",
+        "train",
+        "traffic",
+        "road",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/station.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/station.png"
+    },
+    {
+      "id": "explainer.village",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "village",
+        "society",
+        "house",
+        "shop",
+        "tree",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/village.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/village.png"
+    },
+    {
+      "id": "explainer.ancient-city",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "ancient-city",
+        "society",
+        "pyramid",
+        "scroll",
+        "crown",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/ancient-city.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/ancient-city.png"
+    },
+    {
+      "id": "explainer.campus",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "campus",
+        "society",
+        "bank",
+        "cap",
+        "tower",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/campus.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/campus.png"
+    },
+    {
+      "id": "explainer.workshop",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "workshop",
+        "work",
+        "pencil",
+        "folder",
+        "checklist",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/workshop.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/workshop.png"
+    },
+    {
+      "id": "explainer.cafe",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "cafe",
+        "work",
+        "coffee",
+        "chat",
+        "shop",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/cafe.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/cafe.png"
+    },
+    {
+      "id": "explainer.boardroom",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "boardroom",
+        "work",
+        "briefcase",
+        "target",
+        "calendar",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/boardroom.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/boardroom.png"
+    },
+    {
+      "id": "explainer.analytics",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "analytics",
+        "diagram",
+        "rise",
+        "pie",
+        "distribution",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/analytics.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/analytics.png"
+    },
+    {
+      "id": "explainer.strategy",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "strategy",
+        "diagram",
+        "funnel",
+        "hierarchy",
+        "loop",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/strategy.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/strategy.png"
+    },
+    {
+      "id": "explainer.planning",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "planning",
+        "diagram",
+        "timeline",
+        "fork",
+        "venn",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/planning.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/planning.png"
+    },
+    {
+      "id": "explainer.mindfulness",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "mindfulness",
+        "emotion",
+        "leaf",
+        "moon",
+        "happy",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/mindfulness.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/mindfulness.png"
+    },
+    {
+      "id": "explainer.newsroom",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "newsroom",
+        "emotion",
+        "megaphone",
+        "alert",
+        "chat",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/newsroom.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/newsroom.png"
+    },
+    {
+      "id": "explainer.celebration",
+      "version": "1.0.0",
+      "kind": "background",
+      "tags": [
+        "celebration",
+        "emotion",
+        "spark",
+        "trophy",
+        "burst",
+        "background"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/background/celebration.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/celebration.png"
+    },
+    {
+      "id": "explainer.doctor",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "doctor",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/doctor/skin.json",
+        "source/doctor/art.png",
+        "source/doctor/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/doctor.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.engineer",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "engineer",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/engineer/skin.json",
+        "source/engineer/art.png",
+        "source/engineer/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/engineer.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.scientist",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "scientist",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/scientist/skin.json",
+        "source/scientist/art.png",
+        "source/scientist/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/scientist.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.teacher",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "teacher",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/teacher/skin.json",
+        "source/teacher/art.png",
+        "source/teacher/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/teacher.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.customer",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "customer",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/customer/skin.json",
+        "source/customer/art.png",
+        "source/customer/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/customer.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.analyst",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "analyst",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/analyst/skin.json",
+        "source/analyst/art.png",
+        "source/analyst/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/analyst.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.farmer",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "farmer",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/farmer/skin.json",
+        "source/farmer/art.png",
+        "source/farmer/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/farmer.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.pilot",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "pilot",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/pilot/skin.json",
+        "source/pilot/art.png",
+        "source/pilot/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/pilot.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.historian",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "historian",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/historian/skin.json",
+        "source/historian/art.png",
+        "source/historian/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/historian.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    },
+    {
+      "id": "explainer.courier",
+      "version": "1.0.0",
+      "kind": "character",
+      "tags": [
+        "courier",
+        "cutout-v1",
+        "presenter",
+        "character"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/courier/skin.json",
+        "source/courier/art.png",
+        "source/courier/details.png"
+      ],
+      "rightsId": "original-explainer",
+      "bounds": {
+        "width": 480,
+        "height": 900
+      },
+      "thumbnail": "previews/courier.png",
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "skeleton": "starter.humanoid@1.0.0"
+    }
+  ],
+  "rights": [
+    {
+      "id": "original-explainer",
+      "origin": "original",
+      "creator": "video-ai-engine",
+      "license": "LicenseRef-OwnerDraftReview",
+      "proof": "rights/provenance.txt",
+      "commercialVideo": true,
+      "redistributeSource": false,
+      "redistributeRuntime": false,
+      "attribution": "Original procedural illustrations by video-ai-engine."
+    }
+  ]
+}

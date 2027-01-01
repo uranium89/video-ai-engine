@@ -15,6 +15,8 @@ Guide for producing deterministic 2D explainer videos using the catalog-first wo
 9. **Render & verify:** `pnpm exec tsx apps/cli/src/index.ts render out/project.lock.json --pack packs/starter --cache .cache/speech --out out/export`
 10. **Resume or cancel if interrupted:** `resume <jobDir>` / `cancel <jobDir>`
 
+For Vietnamese explainer headings, follow the [scene library guide](EXPLAINER.md) to select a recipe, customize the objects and validate with both starter and explainer packs.
+
 ## 2. Catalog Query Examples
 
 For [illustrated backgrounds](../README.md#illustrated-backgrounds), build both starter packs and pass both directories at every catalog, validation, lock, preview and render step. To find the approved night city, run

@@ -17,6 +17,8 @@ flowchart LR
   F --> G[MP4 + WAV + SRT + receipt.json + NOTICES.txt]
 ```
 
+Explore the [30 explainer scene templates](docs/EXPLAINER.md) and [illustrated asset gallery](packs/explainer-v1/README.md).
+
 ## Repository Structure
 
 ```text
@@ -35,6 +37,7 @@ packages/
   timeline/             # Rational frame/sample clock, interpolation, caption timing
 packs/
   starter/              # 46-asset editorial-flat starter pack (6 backgrounds, 2 presenters, 12 motions, 6 cameras, 20 props)
+  explainer-v1/         # 340 illustrations and articulated characters for 30 scene recipes
   starter-v2/           # 2 articulated presenters, 6 illustrated backgrounds and 20 transparent props, used alongside starter 1.0.0
   seed-m1/              # Minimal M1 fixture pack
 scripts/

@@ -645,3 +645,4 @@ export function expandSceneTemplate(
 }
 
 export { TEMPLATE_EXPANDER_VERSION };
+export * from './explainer.js';

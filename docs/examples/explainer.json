@@ -1,0 +1,4262 @@
+{
+  "schemaVersion": 1,
+  "id": "explainer-demo",
+  "seed": 42,
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "id": "ai-pipeline",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.robotics-lab@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.engineer@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.network@1.0.0",
+          "z": 5,
+          "position": [
+            1023.2,
+            549
+          ],
+          "scale": 0.6825000000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1023.2,
+                514
+              ],
+              "opacity": 1,
+              "scale": 1.05
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.arrow@1.0.0",
+          "z": 6,
+          "position": [
+            1208,
+            549
+          ],
+          "scale": 0.39,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1208,
+                514
+              ],
+              "opacity": 1,
+              "scale": 0.6
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.chip@1.0.0",
+          "z": 7,
+          "position": [
+            1384,
+            549
+          ],
+          "scale": 0.65,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1384,
+                514
+              ],
+              "opacity": 1,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.robot@1.0.0",
+          "z": 8,
+          "position": [
+            1612.8,
+            549
+          ],
+          "scale": 0.78,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                1612.8,
+                514
+              ],
+              "opacity": 1,
+              "scale": 1.2
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "AI học từ dữ liệu"
+      }
+    },
+    {
+      "id": "access-control",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.data-center@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.engineer@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.customer@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.lock@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            530
+          ],
+          "scale": 1.3664772727272727,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                495
+              ],
+              "opacity": 1,
+              "scale": 2.102272727272727
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.key@1.0.0",
+          "z": 6,
+          "position": [
+            960,
+            805
+          ],
+          "scale": 0.5909090909090909,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                960,
+                770
+              ],
+              "opacity": 1,
+              "scale": 0.9090909090909091
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Ai có quyền truy cập?"
+      }
+    },
+    {
+      "id": "signal-path",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.broadcast@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.camera@1.0.0",
+          "z": 5,
+          "position": [
+            510,
+            735
+          ],
+          "scale": 0.7017045454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                510,
+                700
+              ],
+              "opacity": 1,
+              "scale": 1.0795454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.arrow@1.0.0",
+          "z": 6,
+          "position": [
+            720,
+            735
+          ],
+          "scale": 0.4431818181818182,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                720,
+                700
+              ],
+              "opacity": 1,
+              "scale": 0.6818181818181818
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.wifi@1.0.0",
+          "z": 7,
+          "position": [
+            960,
+            675
+          ],
+          "scale": 0.8863636363636364,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                960,
+                640
+              ],
+              "opacity": 1,
+              "scale": 1.3636363636363635
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.arrow@1.0.0",
+          "z": 8,
+          "position": [
+            1200,
+            735
+          ],
+          "scale": 0.4431818181818182,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                1200,
+                700
+              ],
+              "opacity": 1,
+              "scale": 0.6818181818181818
+            }
+          ]
+        },
+        {
+          "id": "slot-4",
+          "asset": "explainer.headset@1.0.0",
+          "z": 9,
+          "position": [
+            1410,
+            735
+          ],
+          "scale": 0.7017045454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 28,
+              "opacity": 0
+            },
+            {
+              "frame": 34,
+              "position": [
+                1410,
+                700
+              ],
+              "opacity": 1,
+              "scale": 1.0795454545454546
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Tín hiệu đi đâu?"
+      }
+    },
+    {
+      "id": "price-pressure",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.exchange@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.analyst@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.tag@1.0.0",
+          "z": 5,
+          "position": [
+            1111.2,
+            571
+          ],
+          "scale": 0.6825000000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1111.2,
+                536
+              ],
+              "opacity": 1,
+              "scale": 1.05
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.rise@1.0.0",
+          "z": 6,
+          "position": [
+            1269.6,
+            522.6
+          ],
+          "scale": 0.47125,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1269.6,
+                487.6
+              ],
+              "opacity": 1,
+              "scale": 0.725
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.cash@1.0.0",
+          "z": 7,
+          "position": [
+            1472,
+            571
+          ],
+          "scale": 0.65,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1472,
+                536
+              ],
+              "opacity": 1,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.fall@1.0.0",
+          "z": 8,
+          "position": [
+            1630.4,
+            615
+          ],
+          "scale": 0.47125,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                1630.4,
+                580
+              ],
+              "opacity": 1,
+              "scale": 0.725
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Giá tăng, sức mua giảm"
+      }
+    },
+    {
+      "id": "savings-goal",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.treasury@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.safe@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            740
+          ],
+          "scale": 1.21875,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                705
+              ],
+              "opacity": 1,
+              "scale": 1.875
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.cash@1.0.0",
+          "z": 6,
+          "position": [
+            670,
+            785
+          ],
+          "scale": 0.5909090909090909,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                670,
+                750
+              ],
+              "opacity": 1,
+              "scale": 0.9090909090909091
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.bag@1.0.0",
+          "z": 7,
+          "position": [
+            1250,
+            785
+          ],
+          "scale": 0.5909090909090909,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1250,
+                750
+              ],
+              "opacity": 1,
+              "scale": 0.9090909090909091
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.target@1.0.0",
+          "z": 8,
+          "position": [
+            960,
+            215
+          ],
+          "scale": 0.7571022727272728,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                960,
+                180
+              ],
+              "opacity": 1,
+              "scale": 1.1647727272727273
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Quỹ dự phòng"
+      }
+    },
+    {
+      "id": "payment-choice",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.checkout@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.customer@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.analyst@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.cash@1.0.0",
+          "z": 5,
+          "position": [
+            785,
+            510
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                785,
+                475
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.card@1.0.0",
+          "z": 6,
+          "position": [
+            1135,
+            510
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1135,
+                475
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.receipt@1.0.0",
+          "z": 7,
+          "position": [
+            960,
+            775
+          ],
+          "scale": 0.7386363636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                960,
+                740
+              ],
+              "opacity": 1,
+              "scale": 1.1363636363636365
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Chọn cách thanh toán"
+      }
+    },
+    {
+      "id": "orbit",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.observatory@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.planet@1.0.0",
+          "z": 5,
+          "position": [
+            900,
+            760
+          ],
+          "scale": 1.21875,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                900,
+                725
+              ],
+              "opacity": 1,
+              "scale": 1.875
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.moon@1.0.0",
+          "z": 6,
+          "position": [
+            1150,
+            645
+          ],
+          "scale": 0.5170454545454546,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1150,
+                610
+              ],
+              "opacity": 1,
+              "scale": 0.7954545454545454
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.spark@1.0.0",
+          "z": 7,
+          "position": [
+            700,
+            640
+          ],
+          "scale": 0.2585227272727273,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                700,
+                605
+              ],
+              "opacity": 1,
+              "scale": 0.3977272727272727
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.spark@1.0.0",
+          "z": 8,
+          "position": [
+            1230,
+            840
+          ],
+          "scale": 0.33238636363636365,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                1230,
+                805
+              ],
+              "opacity": 1,
+              "scale": 0.5113636363636364
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Trái Đất và Mặt Trăng"
+      }
+    },
+    {
+      "id": "experiment",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.chemistry@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.scientist@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.flask@1.0.0",
+          "z": 5,
+          "position": [
+            1181.6,
+            535.8
+          ],
+          "scale": 0.92625,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1181.6,
+                500.8
+              ],
+              "opacity": 1,
+              "scale": 1.425
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.molecule@1.0.0",
+          "z": 6,
+          "position": [
+            1463.2,
+            509.4
+          ],
+          "scale": 0.50375,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1463.2,
+                474.4
+              ],
+              "opacity": 1,
+              "scale": 0.775
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.checklist@1.0.0",
+          "z": 7,
+          "position": [
+            1577.6,
+            628.2
+          ],
+          "scale": 0.53625,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1577.6,
+                593.2
+              ],
+              "opacity": 1,
+              "scale": 0.825
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Kiểm tra giả thuyết"
+      }
+    },
+    {
+      "id": "countdown",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.launchpad@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.rocket@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            745
+          ],
+          "scale": 1.2741477272727273,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                710
+              ],
+              "opacity": 1,
+              "scale": 1.9602272727272727
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.fire@1.0.0",
+          "z": 6,
+          "position": [
+            960,
+            945
+          ],
+          "scale": 0.4247159090909091,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                960,
+                910
+              ],
+              "opacity": 1,
+              "scale": 0.6534090909090909
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.moon@1.0.0",
+          "z": 7,
+          "position": [
+            1320,
+            230
+          ],
+          "scale": 0.5909090909090909,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1320,
+                195
+              ],
+              "opacity": 1,
+              "scale": 0.9090909090909091
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Sẵn sàng cất cánh"
+      }
+    },
+    {
+      "id": "vital-signs",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.clinic@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.doctor@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.heart@1.0.0",
+          "z": 5,
+          "position": [
+            1146.4,
+            557.8
+          ],
+          "scale": 0.8450000000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1146.4,
+                522.8
+              ],
+              "opacity": 1,
+              "scale": 1.3
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.pulse@1.0.0",
+          "z": 6,
+          "position": [
+            1498.4,
+            557.8
+          ],
+          "scale": 1.04,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1498.4,
+                522.8
+              ],
+              "opacity": 1,
+              "scale": 1.6
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Theo dõi nhịp tim"
+      }
+    },
+    {
+      "id": "consultation",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.pharmacy@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.doctor@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.customer@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.pill@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            600
+          ],
+          "scale": 1.0710227272727273,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                565
+              ],
+              "opacity": 1,
+              "scale": 1.6477272727272727
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.question@1.0.0",
+          "z": 6,
+          "position": [
+            1090,
+            365
+          ],
+          "scale": 0.5539772727272727,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1090,
+                330
+              ],
+              "opacity": 1,
+              "scale": 0.8522727272727273
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.chat@1.0.0",
+          "z": 7,
+          "position": [
+            825,
+            335
+          ],
+          "scale": 0.6278409090909092,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                825,
+                300
+              ],
+              "opacity": 1,
+              "scale": 0.9659090909090909
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Hỏi trước khi dùng thuốc"
+      }
+    },
+    {
+      "id": "zoom-in",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.research@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.scientist@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.teacher@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.microscope@1.0.0",
+          "z": 5,
+          "position": [
+            810,
+            615
+          ],
+          "scale": 1.015625,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                810,
+                580
+              ],
+              "opacity": 1,
+              "scale": 1.5625
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.dna@1.0.0",
+          "z": 6,
+          "position": [
+            1130,
+            480
+          ],
+          "scale": 1.1448863636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1130,
+                445
+              ],
+              "opacity": 1,
+              "scale": 1.7613636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.arrow@1.0.0",
+          "z": 7,
+          "position": [
+            960,
+            380
+          ],
+          "scale": 0.35085227272727276,
+          "opacity": 0,
+          "rotation": -35,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                960,
+                345
+              ],
+              "opacity": 1,
+              "scale": 0.5397727272727273
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Nhìn sâu vào tế bào"
+      }
+    },
+    {
+      "id": "growth-cycle",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.forest@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.sprout@1.0.0",
+          "z": 5,
+          "position": [
+            640,
+            245
+          ],
+          "scale": 0.4801136363636364,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                640,
+                210
+              ],
+              "opacity": 1,
+              "scale": 0.7386363636363636
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.arrow@1.0.0",
+          "z": 6,
+          "position": [
+            850,
+            240
+          ],
+          "scale": 0.4801136363636364,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                850,
+                205
+              ],
+              "opacity": 1,
+              "scale": 0.7386363636363636
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.tree@1.0.0",
+          "z": 7,
+          "position": [
+            1100,
+            220
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1100,
+                185
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.sun@1.0.0",
+          "z": 8,
+          "position": [
+            1450,
+            200
+          ],
+          "scale": 0.5724431818181819,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                1450,
+                165
+              ],
+              "opacity": 1,
+              "scale": 0.8806818181818182
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Từ mầm đến cây"
+      }
+    },
+    {
+      "id": "ecosystem",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.coast@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.fish@1.0.0",
+          "z": 5,
+          "position": [
+            965,
+            221
+          ],
+          "scale": 0.7940340909090909,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                965,
+                186
+              ],
+              "opacity": 1,
+              "scale": 1.2215909090909092
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.drop@1.0.0",
+          "z": 6,
+          "position": [
+            720,
+            235
+          ],
+          "scale": 0.5724431818181819,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                720,
+                200
+              ],
+              "opacity": 1,
+              "scale": 0.8806818181818182
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.leaf@1.0.0",
+          "z": 7,
+          "position": [
+            1200,
+            235
+          ],
+          "scale": 0.5724431818181819,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1200,
+                200
+              ],
+              "opacity": 1,
+              "scale": 0.8806818181818182
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Hệ sinh thái biển"
+      }
+    },
+    {
+      "id": "energy-mix",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.power-station@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.farmer@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.engineer@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.wind@1.0.0",
+          "z": 5,
+          "position": [
+            745,
+            385
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                745,
+                350
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.solar@1.0.0",
+          "z": 6,
+          "position": [
+            1175,
+            385
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1175,
+                350
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.bolt@1.0.0",
+          "z": 7,
+          "position": [
+            960,
+            615
+          ],
+          "scale": 0.8494318181818182,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                960,
+                580
+              ],
+              "opacity": 1,
+              "scale": 1.3068181818181819
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Hai nguồn điện sạch"
+      }
+    },
+    {
+      "id": "route",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.airport@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.pilot@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.pin@1.0.0",
+          "z": 5,
+          "position": [
+            1054,
+            632.6
+          ],
+          "scale": 0.52,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1054,
+                597.6
+              ],
+              "opacity": 1,
+              "scale": 0.8
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.plane@1.0.0",
+          "z": 6,
+          "position": [
+            1331.2,
+            522.6
+          ],
+          "scale": 0.715,
+          "opacity": 0,
+          "rotation": 55,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1331.2,
+                487.6
+              ],
+              "opacity": 1,
+              "scale": 1.0999999999999999
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.pin@1.0.0",
+          "z": 7,
+          "position": [
+            1621.6,
+            447.8
+          ],
+          "scale": 0.52,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1621.6,
+                412.8
+              ],
+              "opacity": 1,
+              "scale": 0.8
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Lập đường bay"
+      }
+    },
+    {
+      "id": "supply-chain",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.harbor@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.courier@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.factory@1.0.0",
+          "z": 5,
+          "position": [
+            1027.6,
+            522.6
+          ],
+          "scale": 0.6174999999999999,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1027.6,
+                487.6
+              ],
+              "opacity": 1,
+              "scale": 0.95
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.truck@1.0.0",
+          "z": 6,
+          "position": [
+            1238.8,
+            557.8
+          ],
+          "scale": 0.65,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1238.8,
+                522.8
+              ],
+              "opacity": 1,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.ship@1.0.0",
+          "z": 7,
+          "position": [
+            1463.2,
+            593
+          ],
+          "scale": 0.65,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1463.2,
+                558
+              ],
+              "opacity": 1,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.parcel@1.0.0",
+          "z": 8,
+          "position": [
+            1665.6,
+            628.2
+          ],
+          "scale": 0.52,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                1665.6,
+                593.2
+              ],
+              "opacity": 1,
+              "scale": 0.8
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Hành trình đơn hàng"
+      }
+    },
+    {
+      "id": "transfer",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.station@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.map@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            220
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                185
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.train@1.0.0",
+          "z": 6,
+          "position": [
+            645,
+            215
+          ],
+          "scale": 0.7386363636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                645,
+                180
+              ],
+              "opacity": 1,
+              "scale": 1.1363636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.pin@1.0.0",
+          "z": 7,
+          "position": [
+            1275,
+            195
+          ],
+          "scale": 0.6278409090909092,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1275,
+                160
+              ],
+              "opacity": 1,
+              "scale": 0.9659090909090909
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Đổi tuyến ở đâu?"
+      }
+    },
+    {
+      "id": "neighborhood",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.village@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.house@1.0.0",
+          "z": 5,
+          "position": [
+            610,
+            260
+          ],
+          "scale": 0.609375,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                610,
+                225
+              ],
+              "opacity": 1,
+              "scale": 0.9375
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.shop@1.0.0",
+          "z": 6,
+          "position": [
+            920,
+            235
+          ],
+          "scale": 0.7755681818181818,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                920,
+                200
+              ],
+              "opacity": 1,
+              "scale": 1.1931818181818181
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.tower@1.0.0",
+          "z": 7,
+          "position": [
+            1215,
+            215
+          ],
+          "scale": 0.9232954545454546,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1215,
+                180
+              ],
+              "opacity": 1,
+              "scale": 1.4204545454545454
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Một khu phố hình thành"
+      }
+    },
+    {
+      "id": "history",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.ancient-city@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.historian@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.scroll@1.0.0",
+          "z": 5,
+          "position": [
+            1348.8,
+            549
+          ],
+          "scale": 1.0075,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1348.8,
+                514
+              ],
+              "opacity": 1,
+              "scale": 1.55
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.pyramid@1.0.0",
+          "z": 6,
+          "position": [
+            1054,
+            571
+          ],
+          "scale": 0.6174999999999999,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1054,
+                536
+              ],
+              "opacity": 1,
+              "scale": 0.95
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.crown@1.0.0",
+          "z": 7,
+          "position": [
+            1621.6,
+            571
+          ],
+          "scale": 0.6174999999999999,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1621.6,
+                536
+              ],
+              "opacity": 1,
+              "scale": 0.95
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Dấu tích một thời"
+      }
+    },
+    {
+      "id": "lesson",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.campus@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.teacher@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.question@1.0.0",
+          "z": 5,
+          "position": [
+            1062.8,
+            513.8
+          ],
+          "scale": 0.6825000000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1062.8,
+                478.8
+              ],
+              "opacity": 1,
+              "scale": 1.05
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.pencil@1.0.0",
+          "z": 6,
+          "position": [
+            1313.6,
+            593
+          ],
+          "scale": 0.63375,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1313.6,
+                558
+              ],
+              "opacity": 1,
+              "scale": 0.975
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.check@1.0.0",
+          "z": 7,
+          "position": [
+            1582,
+            513.8
+          ],
+          "scale": 0.78,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1582,
+                478.8
+              ],
+              "opacity": 1,
+              "scale": 1.2
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Từ câu hỏi đến lời giải"
+      }
+    },
+    {
+      "id": "checkpoints",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.workshop@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.folder@1.0.0",
+          "z": 5,
+          "position": [
+            580,
+            685
+          ],
+          "scale": 0.7386363636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                580,
+                650
+              ],
+              "opacity": 1,
+              "scale": 1.1363636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.checklist@1.0.0",
+          "z": 6,
+          "position": [
+            960,
+            770
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                960,
+                735
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.check@1.0.0",
+          "z": 7,
+          "position": [
+            1340,
+            855
+          ],
+          "scale": 0.7386363636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1340,
+                820
+              ],
+              "opacity": 1,
+              "scale": 1.1363636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.timeline@1.0.0",
+          "z": 8,
+          "position": [
+            960,
+            225
+          ],
+          "scale": 0.9232954545454546,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                960,
+                190
+              ],
+              "opacity": 1,
+              "scale": 1.4204545454545454
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Ba bước kiểm tra"
+      }
+    },
+    {
+      "id": "feedback",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.cafe@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.customer@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.courier@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.chat@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            385
+          ],
+          "scale": 1.1448863636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                350
+              ],
+              "opacity": 1,
+              "scale": 1.7613636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.sad@1.0.0",
+          "z": 6,
+          "position": [
+            835,
+            665
+          ],
+          "scale": 0.6278409090909092,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                835,
+                630
+              ],
+              "opacity": 1,
+              "scale": 0.9659090909090909
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.happy@1.0.0",
+          "z": 7,
+          "position": [
+            1085,
+            665
+          ],
+          "scale": 0.6278409090909092,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1085,
+                630
+              ],
+              "opacity": 1,
+              "scale": 0.9659090909090909
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Lắng nghe khách hàng"
+      }
+    },
+    {
+      "id": "deadline",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.boardroom@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.analyst@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.teacher@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.calendar@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            475
+          ],
+          "scale": 1.2372159090909092,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                440
+              ],
+              "opacity": 1,
+              "scale": 1.9034090909090908
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.hourglass@1.0.0",
+          "z": 6,
+          "position": [
+            960,
+            800
+          ],
+          "scale": 0.8309659090909091,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                960,
+                765
+              ],
+              "opacity": 1,
+              "scale": 1.2784090909090908
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Còn bao nhiêu thời gian?"
+      }
+    },
+    {
+      "id": "breakdown",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.analytics@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.pie@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            750
+          ],
+          "scale": 1.2926136363636362,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                715
+              ],
+              "opacity": 1,
+              "scale": 1.9886363636363635
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.distribution@1.0.0",
+          "z": 6,
+          "position": [
+            570,
+            755
+          ],
+          "scale": 0.8125,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                570,
+                720
+              ],
+              "opacity": 1,
+              "scale": 1.25
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.rise@1.0.0",
+          "z": 7,
+          "position": [
+            1350,
+            755
+          ],
+          "scale": 0.8125,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1350,
+                720
+              ],
+              "opacity": 1,
+              "scale": 1.25
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Tỷ trọng từng nhóm"
+      }
+    },
+    {
+      "id": "conversion",
+      "durationFrames": 60,
+      "template": "presenter",
+      "background": "explainer.strategy@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.analyst@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.megaphone@1.0.0",
+          "z": 5,
+          "position": [
+            1040.8,
+            478.6
+          ],
+          "scale": 0.5850000000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                1040.8,
+                443.6
+              ],
+              "opacity": 1,
+              "scale": 0.9
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.funnel@1.0.0",
+          "z": 6,
+          "position": [
+            1348.8,
+            540.2
+          ],
+          "scale": 0.9750000000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1348.8,
+                505.2
+              ],
+              "opacity": 1,
+              "scale": 1.5
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.card@1.0.0",
+          "z": 7,
+          "position": [
+            1639.2,
+            632.6
+          ],
+          "scale": 0.6012500000000001,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1639.2,
+                597.6
+              ],
+              "opacity": 1,
+              "scale": 0.925
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Từ quan tâm đến mua hàng"
+      }
+    },
+    {
+      "id": "decision",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.planning@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.fork@1.0.0",
+          "z": 5,
+          "position": [
+            890,
+            750
+          ],
+          "scale": 1.2556818181818183,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                890,
+                715
+              ],
+              "opacity": 1,
+              "scale": 1.9318181818181819
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.target@1.0.0",
+          "z": 6,
+          "position": [
+            1190,
+            635
+          ],
+          "scale": 0.609375,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                1190,
+                600
+              ],
+              "opacity": 1,
+              "scale": 0.9375
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.loop@1.0.0",
+          "z": 7,
+          "position": [
+            1190,
+            857
+          ],
+          "scale": 0.609375,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1190,
+                822
+              ],
+              "opacity": 1,
+              "scale": 0.9375
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Chọn hướng đi"
+      }
+    },
+    {
+      "id": "emotion-shift",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.mindfulness@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.sad@1.0.0",
+          "z": 5,
+          "position": [
+            615,
+            790
+          ],
+          "scale": 0.7755681818181818,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                615,
+                755
+              ],
+              "opacity": 1,
+              "scale": 1.1931818181818181
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.doubt@1.0.0",
+          "z": 6,
+          "position": [
+            960,
+            700
+          ],
+          "scale": 0.9048295454545455,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                960,
+                665
+              ],
+              "opacity": 1,
+              "scale": 1.3920454545454546
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.happy@1.0.0",
+          "z": 7,
+          "position": [
+            1305,
+            790
+          ],
+          "scale": 0.7755681818181818,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1305,
+                755
+              ],
+              "opacity": 1,
+              "scale": 1.1931818181818181
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Cảm xúc thay đổi"
+      }
+    },
+    {
+      "id": "fact-check",
+      "durationFrames": 60,
+      "template": "dialogue",
+      "background": "explainer.newsroom@1.0.0",
+      "actors": [
+        {
+          "id": "host-0",
+          "asset": "explainer.historian@1.0.0",
+          "position": [
+            410,
+            955
+          ],
+          "scale": 0.82,
+          "z": 0
+        },
+        {
+          "id": "host-1",
+          "asset": "explainer.analyst@1.0.0",
+          "position": [
+            1510,
+            955
+          ],
+          "scale": 0.82,
+          "z": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.alert@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            365
+          ],
+          "scale": 0.7755681818181818,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                330
+              ],
+              "opacity": 1,
+              "scale": 1.1931818181818181
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.cross@1.0.0",
+          "z": 6,
+          "position": [
+            760,
+            670
+          ],
+          "scale": 0.7386363636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                760,
+                635
+              ],
+              "opacity": 1,
+              "scale": 1.1363636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.check@1.0.0",
+          "z": 7,
+          "position": [
+            1160,
+            670
+          ],
+          "scale": 0.7386363636363638,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1160,
+                635
+              ],
+              "opacity": 1,
+              "scale": 1.1363636363636365
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.question@1.0.0",
+          "z": 8,
+          "position": [
+            960,
+            670
+          ],
+          "scale": 0.4801136363636364,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                960,
+                635
+              ],
+              "opacity": 1,
+              "scale": 0.7386363636363636
+            }
+          ]
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-0",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        },
+        {
+          "actor": "host-1",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 60
+        }
+      ],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "dialogue",
+        "heading": "Tin này có đáng tin?"
+      }
+    },
+    {
+      "id": "recap",
+      "durationFrames": 60,
+      "template": "title",
+      "background": "explainer.celebration@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "slot-0",
+          "asset": "explainer.trophy@1.0.0",
+          "z": 5,
+          "position": [
+            960,
+            740
+          ],
+          "scale": 1.2556818181818183,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 4,
+              "opacity": 0
+            },
+            {
+              "frame": 10,
+              "position": [
+                960,
+                705
+              ],
+              "opacity": 1,
+              "scale": 1.9318181818181819
+            }
+          ]
+        },
+        {
+          "id": "slot-1",
+          "asset": "explainer.burst@1.0.0",
+          "z": 6,
+          "position": [
+            705,
+            670
+          ],
+          "scale": 0.5170454545454546,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 10,
+              "opacity": 0
+            },
+            {
+              "frame": 16,
+              "position": [
+                705,
+                635
+              ],
+              "opacity": 1,
+              "scale": 0.7954545454545454
+            }
+          ]
+        },
+        {
+          "id": "slot-2",
+          "asset": "explainer.spark@1.0.0",
+          "z": 7,
+          "position": [
+            1215,
+            670
+          ],
+          "scale": 0.5170454545454546,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 16,
+              "opacity": 0
+            },
+            {
+              "frame": 22,
+              "position": [
+                1215,
+                635
+              ],
+              "opacity": 1,
+              "scale": 0.7954545454545454
+            }
+          ]
+        },
+        {
+          "id": "slot-3",
+          "asset": "explainer.check@1.0.0",
+          "z": 8,
+          "position": [
+            960,
+            220
+          ],
+          "scale": 0.7571022727272728,
+          "opacity": 0,
+          "rotation": 0,
+          "keyframes": [
+            {
+              "frame": 22,
+              "opacity": 0
+            },
+            {
+              "frame": 28,
+              "position": [
+                960,
+                185
+              ],
+              "opacity": 1,
+              "scale": 1.1647727272727273
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 60,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Điều cần nhớ"
+      }
+    }
+  ]
+}

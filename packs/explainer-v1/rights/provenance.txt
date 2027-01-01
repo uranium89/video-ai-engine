@@ -1,0 +1,1 @@
+Original procedural SVG artwork in scripts/explainer, rasterized with Playwright. Character pivots follow the starter humanoid. Owner review pending for redistribution.
