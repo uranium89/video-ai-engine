@@ -45,5 +45,8 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Integration tests
         run: pnpm test:integration
