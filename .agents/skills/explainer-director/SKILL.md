@@ -26,6 +26,8 @@ Với mỗi đoạn, mô tả ai muốn gì, điều gì thay đổi và chi ti�
 
 Gắn từng động tác với cụm VO hoặc nhịp im lặng có chủ ý. Xác định trạng thái đầu, thay đổi và trạng thái cuối. Cho người nghe phản ứng sau thông tin mới. Chỉ tay về phía vật trên màn hình. Dùng keyframe để vật thay đổi đúng lúc được giải thích. Giữ camera tĩnh khi cần đọc hoặc so sánh. Chỉ di chuyển camera khi đổi trọng tâm. Kiểm tra vùng an toàn 5%, mặt và phụ đề.
 
+Khi biên dịch `lock`, engine tự chạy `directNarration()` (và `sampleNarration()` khi render/preview) cho các cảnh có `speech` trừ `chart` và `trace-loop`: gắn `direction` theo từ khóa lời đọc và mốc `speech`, tự thêm camera push nhẹ cho cảnh `camera-static`, highlight thẻ `comparison`/`diagram`, vẽ dần đường nối `diagram` và focus đạo cụ đang được nhắc. Với đạo cụ muốn hưởng Auto Director mặc định, hãy để trống `keyframes` hoặc chỉ dùng tối đa 2 keyframe entrance đi từ `opacity: 0` đến `opacity: 1` trong `5s` đầu (tránh bỏ trống `opacity: 0` hoặc thêm keyframe đứng yên thừa khiến bộ lọc `simple` bỏ qua). Nếu cần tự biên đạo chuyển động riêng cho đạo cụ, hãy khai báo tường minh `> 2` keyframe.
+
 Ước lượng theo tốc độ giọng nếu chưa có audio, đánh dấu mốc tạm. Khi có thời lượng thật, chỉnh clip, động tác, keyframe và tổng thời lượng. Dùng frame nguyên cục bộ, khoảng [đầu, cuối), không chồng speech hoặc motion cùng actor trên cùng kênh. Báo xung đột thời lượng còn lại thay vì cắt lời đã duyệt.
 
 ## Bàn giao và kiểm tra

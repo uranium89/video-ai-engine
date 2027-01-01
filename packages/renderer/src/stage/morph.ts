@@ -9,8 +9,10 @@ export function morphProps(previous: EvaluatedSceneState, current: EvaluatedScen
   const sources = previous.primitives.filter(p=>p.kind==='prop' && Number(p.opacity)>0);
   const moved = new Map<LockedPrimitiveBase,LockedPrimitiveBase>();
   for (const b of current.primitives) {
-    if (b.kind!=='prop' || !key(b).startsWith('morph-')) continue;
-    const a = sources.find(p=>key(p)===key(b));
+    if (b.kind!=='prop') continue;
+    const explicit=key(b).startsWith('morph-');
+    if (!explicit && !(previous.autoDirected && current.autoDirected)) continue;
+    const a = sources.find(p=>!moved.has(p) && (explicit ? key(p)===key(b) : p.assetRef===b.assetRef));
     if (!a) continue;
     const from = previous.camera, to = current.camera;
     const x = mix((Number(a.x)-from.centerX)*from.zoom,(Number(b.x)-to.centerX)*to.zoom);

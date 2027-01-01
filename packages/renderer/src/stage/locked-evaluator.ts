@@ -1,3 +1,4 @@
+import { sampleNarration } from './narration.js';
 import { morphProps } from './morph.js';
 import { sampleChart } from './chart-motion.js';
 import type {
@@ -37,6 +38,7 @@ export interface EvaluatedActorState {
 }
 
 export interface EvaluatedSceneState {
+  readonly autoDirected?: boolean;
   readonly traceProgress?: number;
   readonly directedExplainer?: boolean;
   readonly sceneId: string;
@@ -200,6 +202,7 @@ function evaluateScene(
     (a, b) => a.z - b.z || a.id.localeCompare(b.id),
   );
 
+  const sampled = sampleNarration(scene,clampedLocal,fps,camera,primitives);
   const activeCaption =
     scene.captions.find((c) => clampedLocal >= c.startFrame && clampedLocal < c.endFrame)?.text ??
     null;
@@ -209,15 +212,16 @@ function evaluateScene(
       traceProgress: traceTime(clampedLocal,scene.durationFrames,
         lock.speech.filter(s=>s.sceneId===scene.id).map(s=>s.startFrame).sort((a,b)=>a-b)),
     } : {}),
-    directedExplainer: (scene.props ?? []).some(prop =>
+    autoDirected: sampled.auto,
+    directedExplainer: sampled.auto || (scene.props ?? []).some(prop =>
       (prop.id.startsWith('slot-') || prop.id.startsWith('morph-')) && prop.asset.startsWith('explainer.') && (prop.keyframes?.length ?? 0) > 2),
     sceneId: scene.id,
     template: scene.template,
     localFrame: clampedLocal,
     durationFrames: scene.durationFrames,
     backgroundRef: scene.backgroundRef,
-    camera,
-    primitives,
+    camera:sampled.camera,
+    primitives:sampled.primitives,
     actors,
     caption: activeCaption,
     assetRefs: collectSceneAssetRefs(scene, skins),

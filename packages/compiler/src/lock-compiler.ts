@@ -1,3 +1,4 @@
+import { directNarration, phraseCaptions } from './narration.js';
 import { planAudio } from './audio.js';
 import { createHash } from 'node:crypto';
 import { statSync } from 'node:fs';
@@ -248,7 +249,7 @@ export function compileProjectLock(
         mouthSchedule: mergeMouthSchedules(actorMouthSchedules.get(a.id) ?? []),
       }));
 
-    scenes.push({
+    scenes.push(directNarration({
       id: scene.id,
       template: scene.template,
       globalStartFrame: cursor,
@@ -268,8 +269,8 @@ export function compileProjectLock(
       },
       primitives,
       actors,
-      captions,
-    });
+      captions: captions.flatMap(c=>phraseCaptions(c,project.profile.fps)),
+    },scene,project.profile.fps,preparedSpeech));
 
     cursor += scene.durationFrames;
   }

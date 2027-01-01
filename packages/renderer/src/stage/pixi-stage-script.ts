@@ -225,6 +225,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
   const progress = sceneState.traceProgress ?? sceneState.localFrame / Math.max(1,sceneState.durationFrames-1);
   const trace = sceneState.primitives?.find(p => p.kind === 'prop' && p.id.endsWith(':prop:trace-loop') && p.assetRef === 'explainer.terminal@1.0.0');
   const directed = sceneState.directedExplainer;
+  const intro = sceneState.autoDirected ? Math.min(1,sceneState.localFrame/16) : Math.min(1,progress*6);
   if (trace || directed) {
     bgLayer.scale.set(1 + progress * 0.045);
     bgLayer.position.set(-width * progress * 0.0225,-height * progress * 0.0225);
@@ -256,6 +257,16 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
     if (p.kind === 'prop') {
       const texture = textures.get(p.assetRef);
       if (!texture) throw new Error('Missing prop texture ' + p.assetRef);
+      if (p.focus && p.opacity > 0) {
+        const halo = new PIXI.Graphics();
+        const radius = Math.max(p.width,p.height)*0.48;
+        const a = sceneState.localFrame*0.026;
+        halo.circle(p.x,p.y,radius).fill({color:0x53d9ff,alpha:0.1*p.focus});
+        halo.arc(p.x,p.y,radius,a,a+1.6).stroke({color:0x6be6ff,width:4,cap:'round'});
+        halo.arc(p.x,p.y,radius,a+Math.PI,a+Math.PI+0.8).stroke({color:0xffcb69,width:4,cap:'round'});
+        halo.alpha=p.opacity*p.focus;
+        worldLayer.addChild(halo);
+      }
       const sprite = new PIXI.Sprite(texture);
       sprite.anchor.set(p.anchor.x, p.anchor.y);
       sprite.position.set(p.x, p.y);
@@ -317,12 +328,17 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
         : 1;
       if (directed && p.id.endsWith(':panel')) g.alpha = 0.82;
       if (directed && p.id.endsWith(':accent')) {
-        g.scale.x = Math.min(1,progress*7);
+        g.scale.x = intro;
         g.x = (p.x+p.width/2)*(1-g.scale.x);
       }
+      g.alpha *= p.chartAlpha ?? 1;
       shape.fill({ color: fill, alpha });
       if (p.stroke) {
         shape.stroke({ width: 2, color: parseHexColor(p.stroke, 0x475569) });
+      }
+      if (p.progress) {
+        const span=(p.width-48)*(0.15+0.85*p.progress);
+        g.roundRect(p.x+24,p.y+p.height-10,span,4,2).fill(0xffcd69);
       }
       worldLayer.addChild(g);
       continue;
@@ -345,6 +361,9 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       g.moveTo(p.x1, p.y1)
         .lineTo(p.x2, p.y2)
         .stroke({ width: p.strokeWidth || 2, color: parseHexColor(p.stroke, 0x94a3b8) });
+      if (p.flow !== undefined) {
+        g.circle(p.x1+(p.x2-p.x1)*p.flow,p.y1+(p.y2-p.y1)*p.flow,8).fill(0xffcf66);
+      }
       worldLayer.addChild(g);
       continue;
     }
@@ -374,7 +393,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       t.y = p.y;
       t.alpha = p.chartAlpha ?? 1;
       if (directed && p.id.endsWith(':heading')) {
-        const enter = 1 - Math.pow(1-Math.min(1,progress*6),3);
+        const enter = 1 - Math.pow(1-intro,3);
         t.alpha = enter;
         t.y += (1-enter)*height*0.025;
       }
@@ -383,6 +402,13 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
         t.y = height*0.092 + 28*(1-t.alpha);
         t.style.fontSize = Math.round(height*0.085);
         t.style.stroke = {color:0x061328,width:9};
+      }
+      if (p.bar > 0) {
+        const bar = new PIXI.Graphics();
+        bar.roundRect(p.x,p.y+122,p.maxWidth,24,12).fill(0x203855);
+        bar.roundRect(p.x,p.y+122,Math.max(2,p.maxWidth*p.bar),24,12).fill(0x65e6ca);
+        bar.alpha=t.alpha;
+        worldLayer.addChild(bar);
       }
       t.alpha *= p.headingAlpha ?? 1;
       worldLayer.addChild(t);
@@ -412,8 +438,8 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
     p => p.id.endsWith(':heading') && p.text === sceneState.caption);
   if (showCaptions && sceneState.caption && !repeatedHeading) {
     const marginY = Math.round(height * 0.05);
-    const capW = Math.round(width * (trace ? 0.52 : 0.78));
-    const capH = trace ? 70 : 84;
+    const capW = sceneState.autoDirected ? Math.min(width*0.8,Math.max(width*0.24,sceneState.caption.length*width*0.011+96)) : Math.round(width * (trace ? 0.52 : 0.78));
+    const capH = sceneState.autoDirected ? height*0.094 : trace ? 70 : 84;
     const capX = Math.round((width - capW) / 2);
     const capY = height - marginY - capH;
     const bg = new PIXI.Graphics();
@@ -426,7 +452,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       text: sceneState.caption,
       style: {
         fontFamily: 'system-ui, -apple-system, sans-serif',
-        fontSize: Math.round(32 * (height / 1080)),
+        fontSize: Math.round((sceneState.autoDirected ? 38 : 32) * (height / 1080)),
         fontWeight: '600',
         fill: 0xf8fafc,
         align: 'center',
