@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProjectLock } from '@video-ai-engine/contracts';
-import { evaluateLockedFrame } from './locked-evaluator.js';
+import { evaluateLockedFrame, traceTime } from './locked-evaluator.js';
 
 function makeLockFixture(): ProjectLock {
   return {
@@ -180,4 +180,26 @@ describe('chart motion in preview and export', () => {
     expect(chart(point, 11)(7, 'point:0')?.radius).toBe(10);
     expect(chart(point, 1)(0, 'point:0')?.radius).toBe(10);
   });
+});
+
+it('maps narration starts to trace phases independently of playback order',()=>{
+  const times = [6,48,105,151,197];
+  expect(times.map(f=>traceTime(f,246,times))).toEqual([0.055,0.16,0.4,0.7,0.79]);
+  expect(traceTime(245,246,times)).toBe(1);
+  expect(traceTime(50,101,[])).toBe(0.5);
+});
+
+it('matches both morph layers in screen space under different cameras',()=>{
+  const lock = makeLockFixture();
+  const scenes = lock.scenes.map((s,i)=>({...s,props:[{id:'morph-moon',asset:'test.moon@1.0.0',
+    position:[i?1400:500,500] as const,scale:i?1:2,z:1,bounds:{width:176,height:176},anchor:{x:0.5,y:0.5}}]}));
+  const frame = evaluateLockedFrame({...lock,scenes},52);
+  const points = [frame.previous!,frame.current].map(s=>{
+    const p = s.primitives.find(p=>p.kind==='prop')!;
+    return [(Number(p.x)-s.camera.centerX)*s.camera.zoom,Number(p.width)*s.camera.zoom];
+  });
+  expect(points[0]![0]).toBeCloseTo(points[1]![0]!);
+  expect(points[0]![1]).toBeCloseTo(points[1]![1]!);
+  expect(points[0]![0]).toBeGreaterThan(-400);
+  expect(points[0]![0]).toBeLessThan(400);
 });

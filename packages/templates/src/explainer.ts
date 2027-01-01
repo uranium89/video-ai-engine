@@ -18,7 +18,7 @@ export const explainerTemplates = {
   'payment-choice': ['checkout','Chọn cách thanh toán','thanh toán|tiền mặt|thẻ ngân hàng','customer analyst',
     ['cash',785,475,245],['card',1135,475,245],['receipt',960,740,200]],
   'orbit': ['observatory','Trái Đất và Mặt Trăng','mặt trăng|quỹ đạo|thiên văn','',
-    ['planet',900,725,330],['moon',1150,610,140],['spark',700,605,70],['spark',1230,805,90]],
+    ['planet',900,725,330],['moon',1200,725,140],['spark',570,605,70],['spark',1370,805,90]],
   'experiment': ['chemistry','Kiểm tra giả thuyết','thí nghiệm|hóa học|giả thuyết','scientist',
     ['flask',1070,495,285],['molecule',1390,465,155],['checklist',1520,600,165]],
   'countdown': ['launchpad','Sẵn sàng cất cánh','tên lửa|phóng|cất cánh','',
@@ -96,7 +96,7 @@ const ref = (name: string) => 'explainer.' + name + '@1.0.0';
 
 export function createExplainerScene(
   template: ExplainerTemplate,
-  options: { id?: string; heading?: string; subjects?: readonly string[]; durationFrames?: number } = {},
+  options: { id?: string; heading?: string; subjects?: readonly string[]; durationFrames?: number; motion?: 'directed' | 'reveal'; cues?: readonly number[] } = {},
 ): SceneSource {
   const recipe: Recipe = explainerTemplates[template];
   if (!recipe) throw new RangeError('Unknown explainer template');
@@ -106,6 +106,9 @@ export function createExplainerScene(
     throw new RangeError('Expected 30–108000 frames');
   if (options.subjects && options.subjects.length !== slots.length)
     throw new RangeError('Supply one subject per slot');
+  const directed = options.motion !== 'reveal';
+  if (options.cues && options.cues.length !== slots.length)
+    throw new RangeError('Supply one cue frame per slot');
   const actors = hosts ? hosts.split(' ').map((name,i) => ({
     id: 'host-' + i, asset: ref(name), position: [i ? 1510 : 410, 955] as const,
     scale: 0.82, z: i,
@@ -116,15 +119,45 @@ export function createExplainerScene(
     const panel = kind === 'presenter';
     const x = panel ? 1340 + (sx - 1250) * 0.88 : sx;
     const y = panel ? 514 + (sy - 510) * 0.88 : sy;
-    const frame = Math.floor(durationFrames * (0.08 + i * 0.1));
+    const subject = options.subjects?.[i] ?? name;
+    const frame = options.cues?.[i] ?? Math.floor(durationFrames * (0.08 + i * 0.1));
+    const last = durationFrames - 1;
+    if (!Number.isInteger(frame) || frame < 1 || frame >= last)
+      throw new RangeError('Cue must leave room for the reveal');
+    const visible = Math.min(last, frame + Math.min(directed ? 12 : durationFrames, Math.floor(durationFrames * 0.1)));
     const scale = size * (panel ? 0.88 : 1) / 176;
+    const keys: NonNullable<PropSource['keyframes']>[number][] = [
+      {frame, opacity: 0},
+      {frame: visible, position: [x,y], opacity: 1, scale},
+    ];
+    if (directed && visible < last) {
+      const steps = Math.min(254, last-visible, Math.max(4,Math.ceil((last-visible)/12)));
+      for (let step=1; step<=steps; step++) {
+        const u = step/steps;
+        const wave = Math.sin(Math.PI*u);
+        const beat = Math.sin(2*Math.PI*u*Math.ceil(steps/5));
+        let dx = 0, dy = -9*beat, sizeFactor = 1, turn = 0;
+        if (subject === 'loop') turn = 360*u;
+        else if (subject === 'heart' || subject === 'alert' || subject === 'spark') sizeFactor += 0.09*Math.max(0,beat);
+        else if (subject === 'arrow' || subject === 'truck') dx = 24*wave;
+        else if (subject === 'plane') { dx = 86*u; dy = -37*u; }
+        else if (subject === 'rocket' || subject === 'fire') dy = -120*u*u;
+        else if (subject === 'rise' || subject === 'fall') dy = (subject==='rise'?-1:1)*32*u;
+        else if (subject === 'moon' && template === 'orbit') {
+          dx = 300*(Math.cos(Math.PI*u)-1);
+          dy = 235*wave;
+        } else turn = 2*beat;
+        keys.push({
+          frame: visible + Math.round((last-visible)*u),
+          position: [Math.round((x+dx)*100)/100,Math.round((y+dy)*100)/100],
+          scale: scale*sizeFactor, rotation: rotation+turn,
+        });
+      }
+    }
     return {
-      id: 'slot-' + i, asset: ref(options.subjects?.[i] ?? name), z: i + 5,
+      id: 'slot-' + i, asset: ref(subject), z: i + 5,
       position: [x,y+35], scale: scale * 0.65, opacity: 0, rotation,
-      keyframes: [
-        {frame, opacity: 0},
-        {frame: frame + Math.floor(durationFrames * 0.1), position: [x,y], opacity: 1, scale},
-      ],
+      keyframes: keys,
     };
   });
   const view = { center: [960,540] as const, zoom: 1 };
@@ -134,7 +167,7 @@ export function createExplainerScene(
       actor: id, preset: i ? 'starter.listen@1.0.0' : 'starter.talk@1.0.0', startFrame: 0, durationFrames,
     })),
     expressions: [], speech: [],
-    camera: { preset: 'starter.camera-static@1.0.0', startFrame: 0, durationFrames, from: view, to: view },
+    camera: { preset: directed ? 'starter.camera-slow-push@1.0.0' : 'starter.camera-static@1.0.0', startFrame: 0, durationFrames, from: view, to: directed ? {...view,zoom:1.035} : view },
     transition: {kind: 'cut', durationFrames: 0},
     content: {kind, heading: options.heading ?? title},
   };

@@ -1,3 +1,4 @@
+import { LOOP_TRACE } from './loop-trace.js';
 import { DRAGON_SKIN } from './dragon-skin.js';
 /**
  * Shared browser-side PixiJS v8 scene drawing helpers used by both
@@ -5,6 +6,7 @@ import { DRAGON_SKIN } from './dragon-skin.js';
  */
 export const SHARED_PIXI_STAGE_HELPERS = `
 ${DRAGON_SKIN}
+${LOOP_TRACE}
 function parseHexColor(input, fallback) {
   if (typeof input === 'number' && Number.isFinite(input)) return input;
   if (typeof input !== 'string') return fallback;
@@ -220,8 +222,20 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
     actorMap.set(a.id, a);
   }
 
+  const progress = sceneState.traceProgress ?? sceneState.localFrame / Math.max(1,sceneState.durationFrames-1);
+  const trace = sceneState.primitives?.find(p => p.kind === 'prop' && p.id.endsWith(':prop:trace-loop') && p.assetRef === 'explainer.terminal@1.0.0');
+  const directed = sceneState.directedExplainer;
+  if (trace || directed) {
+    bgLayer.scale.set(1 + progress * 0.045);
+    bgLayer.position.set(-width * progress * 0.0225,-height * progress * 0.0225);
+  }
   let hasBackgroundPrimitive = false;
   for (const p of (sceneState.primitives || [])) {
+    if (trace && p === trace) {
+      drawTrace(PIXI,worldLayer,p,textures.get(p.assetRef),progress);
+      continue;
+    }
+    if (trace && p.id.endsWith(':accent')) continue;
     if (p.chartAlpha === 0) continue;
     if (p.kind === 'background') {
       hasBackgroundPrimitive = true;
@@ -301,6 +315,11 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       const alpha = (typeof p.fill === 'string' && p.fill.length === 9)
         ? Number.parseInt(p.fill.slice(7, 9), 16) / 255
         : 1;
+      if (directed && p.id.endsWith(':panel')) g.alpha = 0.82;
+      if (directed && p.id.endsWith(':accent')) {
+        g.scale.x = Math.min(1,progress*7);
+        g.x = (p.x+p.width/2)*(1-g.scale.x);
+      }
       shape.fill({ color: fill, alpha });
       if (p.stroke) {
         shape.stroke({ width: 2, color: parseHexColor(p.stroke, 0x475569) });
@@ -354,6 +373,18 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
       }
       t.y = p.y;
       t.alpha = p.chartAlpha ?? 1;
+      if (directed && p.id.endsWith(':heading')) {
+        const enter = 1 - Math.pow(1-Math.min(1,progress*6),3);
+        t.alpha = enter;
+        t.y += (1-enter)*height*0.025;
+      }
+      if (trace && p.id.endsWith(':heading')) {
+        t.alpha = Math.min(1,Math.max(0,(progress-0.79)*12));
+        t.y = height*0.092 + 28*(1-t.alpha);
+        t.style.fontSize = Math.round(height*0.085);
+        t.style.stroke = {color:0x061328,width:9};
+      }
+      t.alpha *= p.headingAlpha ?? 1;
       worldLayer.addChild(t);
     }
   }
@@ -376,10 +407,13 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
     lightBackdrop(PIXI, bgLayer, width, height);
   }
 
-  if (showCaptions && sceneState.caption) {
+  if (trace) bgLayer.addChild(new PIXI.Graphics().rect(0,0,width,height).fill({color:0x03102b,alpha:0.52}));
+  const repeatedHeading = trace && progress >= 0.79 && sceneState.primitives.some(
+    p => p.id.endsWith(':heading') && p.text === sceneState.caption);
+  if (showCaptions && sceneState.caption && !repeatedHeading) {
     const marginY = Math.round(height * 0.05);
-    const capW = Math.round(width * 0.78);
-    const capH = 84;
+    const capW = Math.round(width * (trace ? 0.52 : 0.78));
+    const capH = trace ? 70 : 84;
     const capX = Math.round((width - capW) / 2);
     const capY = height - marginY - capH;
     const bg = new PIXI.Graphics();

@@ -1,3 +1,4 @@
+import { morphProps } from './morph.js';
 import { sampleChart } from './chart-motion.js';
 import type {
   ExpressionKind,
@@ -36,6 +37,8 @@ export interface EvaluatedActorState {
 }
 
 export interface EvaluatedSceneState {
+  readonly traceProgress?: number;
+  readonly directedExplainer?: boolean;
   readonly sceneId: string;
   readonly template: LockedSceneRecord['template'];
   readonly localFrame: number;
@@ -120,6 +123,20 @@ function sampleProp(sceneId: string, prop: LockedProp, frame: number): LockedPri
   };
 }
 
+// Map the five narrated beats onto the trace's animation clock.
+export function traceTime(frame: number, duration: number, starts: readonly number[]): number {
+  if (starts.length !== 5) return frame / Math.max(1,duration-1);
+  let from=0, phase=0;
+  const phases = [0.055,0.16,0.4,0.7,0.79,1];
+  for (const [i,to] of [...starts,duration-1].entries()) {
+    const next = phases[i] ?? 1;
+    if (frame < to) return phase + (frame-from)/(to-from)*(next-phase);
+    from=to;
+    phase=next;
+  }
+  return 1;
+}
+
 function evaluateScene(
   scene: LockedSceneRecord,
   localFrame: number,
@@ -188,6 +205,12 @@ function evaluateScene(
     null;
 
   return {
+    ...(scene.props?.some(p=>p.id==='trace-loop') ? {
+      traceProgress: traceTime(clampedLocal,scene.durationFrames,
+        lock.speech.filter(s=>s.sceneId===scene.id).map(s=>s.startFrame).sort((a,b)=>a-b)),
+    } : {}),
+    directedExplainer: (scene.props ?? []).some(prop =>
+      (prop.id.startsWith('slot-') || prop.id.startsWith('morph-')) && prop.asset.startsWith('explainer.') && (prop.keyframes?.length ?? 0) > 2),
     sceneId: scene.id,
     template: scene.template,
     localFrame: clampedLocal,
@@ -230,7 +253,7 @@ export function evaluateLockedFrame(lock: ProjectLock, frame: Frame, skins: Cuto
     throw new Error(`Unable to resolve scene at frame ${clampedFrame}`);
   }
   const localFrame = clampedFrame - active.globalStartFrame;
-  const current = evaluateScene(active, localFrame, lock, skins);
+  let current = evaluateScene(active, localFrame, lock, skins);
 
   const transition = evaluateTransition(
     active.transition.kind,
@@ -252,6 +275,9 @@ export function evaluateLockedFrame(lock: ProjectLock, frame: Frame, skins: Cuto
     }
   }
 
+  if (previous && transition.kind === 'crossfade') {
+    ({previous,current} = morphProps(previous,current,transition.progress));
+  }
   const nextScene = lock.scenes[activeIdx + 1];
   const nextSceneAssetRefs = nextScene !== undefined ? collectSceneAssetRefs(nextScene, skins) : [];
 

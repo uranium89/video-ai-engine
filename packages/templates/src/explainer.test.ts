@@ -60,3 +60,25 @@ describe('Explainer authoring library', () => {
     expect(()=>createExplainerScene('orbit',{durationFrames:29})).toThrow(RangeError);
   });
 });
+
+describe('Directed explainer timing', () => {
+  it.each([30,120,108000])('keeps all tracks ordered and bounded at %i frames', durationFrames => {
+    for (const id of ids) {
+      const scene = createExplainerScene(id,{durationFrames});
+      for (const prop of scene.props!) {
+        const keys = prop.keyframes!;
+        expect(keys.length).toBeLessThanOrEqual(256);
+        expect(keys.every((key,i)=>key.frame > (keys[i-1]?.frame ?? 0))).toBe(true);
+        expect(keys.at(-1)?.frame).toBe(durationFrames-1);
+      }
+    }
+  });
+  it('supports narration cues and rejects impossible timings', () => {
+    const scene = createExplainerScene('vital-signs',{cues:[10,80]});
+    expect(scene.props!.map(p=>p.keyframes![0]!.frame)).toEqual([10,80]);
+    expect(scene.props![0]!.keyframes!.some(k=>(k.scale ?? 0)>scene.props![0]!.keyframes![1]!.scale!)).toBe(true);
+    for (const cues of [[1],[0,1],[1,119],[2.5,3]])
+      expect(()=>createExplainerScene('vital-signs',{cues})).toThrow(RangeError);
+    expect(createExplainerScene('orbit',{motion:'reveal'}).props![0]!.keyframes).toHaveLength(2);
+  });
+});

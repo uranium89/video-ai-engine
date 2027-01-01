@@ -415,7 +415,7 @@ export function validateProjectSemantics(
       const spPath = `${sPath}/speech/${spi}`;
       const end = sp.startFrame + sp.durationFrames;
 
-      if (!seenActorIds.has(sp.actor)) {
+      if (!seenActorIds.has(sp.actor) && !(sp.actor === 'narrator' && !sp.lipSync)) {
         errors.push({
           code: 'UNKNOWN_TARGET',
           path: `${spPath}/actor`,

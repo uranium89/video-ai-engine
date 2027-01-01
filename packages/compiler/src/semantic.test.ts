@@ -153,3 +153,14 @@ describe('BR-M1-004: semantic validator with interval sweep', () => {
     expect(codes.has('RESOURCE_LIMIT')).toBe(true);
   });
 });
+
+it('accepts off-screen narration only without lip sync',()=>{
+  const project = loadFixture();
+  const scene = project.scenes[0]!;
+  const {registry} = loadPacks([packDir]);
+  const check = (lipSync:boolean)=>validateProjectSemantics({...project,scenes:[{
+    ...scene,speech:[{...scene.speech[0]!,actor:'narrator',lipSync}],
+  }]},registry);
+  expect(check(false).valid).toBe(true);
+  expect(check(true).errors.some(e=>e.code==='UNKNOWN_TARGET')).toBe(true);
+});

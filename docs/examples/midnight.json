@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "midnight",
+  "seed": 42,
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "id": "midnight",
+      "durationFrames": 300,
+      "template": "title",
+      "background": "explainer.observatory@1.0.0",
+      "actors": [],
+      "props": [
+        {
+          "id": "trace-loop",
+          "asset": "explainer.terminal@1.0.0",
+          "position": [
+            960,
+            558
+          ],
+          "scale": 4,
+          "z": 1,
+          "keyframes": [
+            {
+              "frame": 30,
+              "scale": 4
+            },
+            {
+              "frame": 65,
+              "scale": 4.65
+            },
+            {
+              "frame": 210,
+              "scale": 4.65
+            },
+            {
+              "frame": 212,
+              "position": [
+                950,
+                558
+              ]
+            },
+            {
+              "frame": 215,
+              "position": [
+                970,
+                558
+              ]
+            },
+            {
+              "frame": 218,
+              "position": [
+                960,
+                558
+              ]
+            },
+            {
+              "frame": 260,
+              "position": [
+                960,
+                610
+              ],
+              "scale": 4.3
+            }
+          ]
+        },
+        {
+          "id": "warning",
+          "asset": "explainer.alert@1.0.0",
+          "position": [
+            1540,
+            430
+          ],
+          "scale": 0.2,
+          "opacity": 0,
+          "z": 2,
+          "keyframes": [
+            {
+              "frame": 209,
+              "opacity": 0
+            },
+            {
+              "frame": 216,
+              "scale": 1.12,
+              "opacity": 1
+            },
+            {
+              "frame": 223,
+              "scale": 0.88
+            },
+            {
+              "frame": 235,
+              "scale": 1
+            },
+            {
+              "frame": 260,
+              "scale": 0.84,
+              "position": [
+                1500,
+                475
+              ]
+            }
+          ]
+        }
+      ],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-slow-push@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 300,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1.08
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "Will it ever stop?"
+      }
+    }
+  ]
+}

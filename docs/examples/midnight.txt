@@ -1,0 +1,5 @@
+It's two in the morning.
+You type three lines of code.
+The counter climbs.
+But the loop keeps running.
+Will it ever stop?
