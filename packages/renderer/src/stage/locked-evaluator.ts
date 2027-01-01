@@ -1,3 +1,4 @@
+import { sampleChart } from './chart-motion.js';
 import type {
   ExpressionKind,
   Frame,
@@ -176,7 +177,7 @@ function evaluateScene(
     });
 
   const primitives = [
-    ...scene.primitives,
+    ...(scene.template === 'chart' ? sampleChart(scene, clampedLocal, fps) : scene.primitives),
     ...(scene.props ?? []).map(prop => sampleProp(scene.id, prop, clampedLocal)),
   ].sort(
     (a, b) => a.z - b.z || a.id.localeCompare(b.id),

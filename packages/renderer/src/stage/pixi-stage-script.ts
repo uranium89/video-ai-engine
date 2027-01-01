@@ -222,6 +222,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
 
   let hasBackgroundPrimitive = false;
   for (const p of (sceneState.primitives || [])) {
+    if (p.chartAlpha === 0) continue;
     if (p.kind === 'background') {
       hasBackgroundPrimitive = true;
       const tex = textures.get(p.assetRef);
@@ -321,6 +322,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
 
     if (p.kind === 'line') {
       const g = new PIXI.Graphics();
+      g.alpha = p.chartAlpha ?? 1;
       g.moveTo(p.x1, p.y1)
         .lineTo(p.x2, p.y2)
         .stroke({ width: p.strokeWidth || 2, color: parseHexColor(p.stroke, 0x94a3b8) });
@@ -351,6 +353,7 @@ function buildLockedSceneContainer(PIXI, sceneState, textures, width, height, sh
         t.x = p.x;
       }
       t.y = p.y;
+      t.alpha = p.chartAlpha ?? 1;
       worldLayer.addChild(t);
     }
   }

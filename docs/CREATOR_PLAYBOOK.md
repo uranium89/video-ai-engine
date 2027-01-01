@@ -65,6 +65,12 @@ All 6 templates enforce declarative input validation and 5% safe-area margins:
 | `comparison` | Side-by-side metric comparison | `heading`, `items[2]` (matching units required) |
 | `diagram` | Concept/pipeline flow (≤12 nodes) | `heading`, `nodes[]`, `edges[]` |
 
+Chart motion is automatic in preview and export. The heading and axes fade in over
+0.3 seconds. Bars grow from zero in sequence while their values count up or down.
+Lines draw from left to right as points and labels appear. The final chart holds
+after two seconds. Short scenes compress the reveal into the first 70% of the
+available frame intervals. A single-frame scene shows the complete chart.
+
 ## 4. Rights & Attribution
 
 Every render export directory includes `NOTICES.txt` generated automatically from the locked asset packs' rights records. Before publishing externally:

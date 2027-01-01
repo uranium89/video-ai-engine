@@ -125,3 +125,59 @@ describe('BR-M4-004 & BR-M4-006: evaluateLockedFrame', () => {
     expect(after.previous).toBeNull();
   });
 });
+
+describe('chart motion in preview and export', () => {
+  function chart(parts: ProjectLock['scenes'][number]['primitives'], durationFrames = 100) {
+    const lock = makeLockFixture();
+    const scene = lock.scenes[0]!;
+    const primitives = [{ id: 'axis:x', kind: 'line', z: 30, y1: 100 }, ...parts]
+      .map(p => ({ ...p, id: scene.id + ':' + p.id }));
+    const plan: ProjectLock = {
+      ...lock, totalFrames: durationFrames,
+      scenes: [{ ...scene, template: 'chart', durationFrames, primitives }],
+    };
+    return (frame: number, key: string) => evaluateLockedFrame(plan, frame).current.primitives
+      .find(p => p.id === scene.id + ':' + key);
+  }
+
+  it('staggered bars grow from zero and signed counters follow their tips', () => {
+    const at = chart([
+      { id: 'bar:0', kind: 'rect', z: 40, y: 20, height: 80 },
+      { id: 'bar:1', kind: 'rect', z: 40, y: 100, height: 40 },
+      { id: 'bar:1:value', kind: 'text', z: 212, y: 148, text: '-4.5' },
+    ]);
+    expect(at(4, 'axis:x')?.chartAlpha).toBeGreaterThan(0);
+    expect(at(9, 'bar:0')).toMatchObject({ y: 100, height: 0 });
+    const mid = at(22, 'bar:0');
+    expect(Number(mid?.height)).toBeGreaterThan(0);
+    expect(Number(mid?.y) + Number(mid?.height)).toBeCloseTo(100);
+    expect(at(22, 'bar:1')?.height).toBe(0);
+    expect(at(46, 'bar:1')?.y).toBe(100);
+    expect(Number(at(46, 'bar:1:value')?.text)).toBeLessThan(0);
+    expect(Number(at(46, 'bar:1:value')?.text)).toBeGreaterThan(-4.5);
+    expect(at(60, 'bar:1:value')).toMatchObject({ text: '-4.5', y: 148 });
+    expect(at(99, 'bar:1')).toEqual(at(60, 'bar:1'));
+    expect(at(22, 'bar:0')).toEqual(mid);
+  });
+
+  it('draws the segment before revealing its endpoint and label', () => {
+    const at = chart([
+      { id: 'point:0', kind: 'circle', z: 41, radius: 10 },
+      { id: 'line:0', kind: 'line', z: 40, x1: 0, y1: 100, x2: 100, y2: 0 },
+      { id: 'point:1', kind: 'circle', z: 41, radius: 10 },
+      { id: 'point:1:label', kind: 'text', z: 211, text: 'B' },
+    ]);
+    expect(Number(at(30, 'line:0')?.x2)).toBeGreaterThan(0);
+    expect(Number(at(30, 'line:0')?.y2)).toBeGreaterThan(0);
+    expect(at(30, 'point:1')?.radius).toBe(0);
+    expect(at(56, 'line:0')?.x2).toBe(100);
+    expect(Number(at(56, 'point:1:label')?.chartAlpha)).toBeGreaterThan(0);
+    expect(at(60, 'point:1')?.radius).toBe(10);
+  });
+
+  it('finishes a single point in short and single-frame scenes', () => {
+    const point = [{ id: 'point:0', kind: 'circle', z: 41, radius: 10 }];
+    expect(chart(point, 11)(7, 'point:0')?.radius).toBe(10);
+    expect(chart(point, 1)(0, 'point:0')?.radius).toBe(10);
+  });
+});
