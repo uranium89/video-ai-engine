@@ -1,8 +1,8 @@
 # Starter background concepts
 
-Round 1 for review. The six backgrounds use the [approved presenter lineup](../starter-presenters/lineup.png) as their style reference. The office established the palette for the other five. These are flat concept images. No pack or project references them.
+The owner approved the following six backgrounds for the [optional starter pack](../../../packs/starter-v2/pack.json). They use the [approved presenter lineup](../starter-presenters/lineup.png) as their style reference. The office established the palette for the other five. See the [render example](../../../README.md#illustrated-backgrounds).
 
-## Proposed set
+## Approved set
 
 | Background | Preview use | Design choice |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Round 1 for review. The six backgrounds use the [approved presenter lineup](../s
 | [05 Abstract tech](abstract-tech.png) | Title | Printed circuits in the corners leave the center open for titles. |
 | [06 Finance grid](finance-grid.png) | Chart | The grid has no plotted data, labels or axes. Actual values come from the chart template. |
 
-In the comparison preview, the [earlier classroom trim](classroom.png) touched the heading. The new board leaves clean space above the text. The [dusk city](city.png) is a warmer alternative for dialogue. The night version makes the diagram connectors more visible.
+The [earlier classroom trim](classroom.png) touched the heading. The taller board leaves clean space above the text. The night skyline makes diagram connectors easier to see. The original classroom and [dusk city](city.png) remain here for reference only.
 
 ## Artwork review
 

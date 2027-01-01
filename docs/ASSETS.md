@@ -101,11 +101,17 @@ If no matching asset: agent revises scene or proposes an asset work order with k
 
 ### Animated presenters
 
-The [starter 2.0.0 pack](../packs/starter-v2/pack.json) contains two optional `cutout-v1` characters. It depends on starter 1.0.0 for motions and scenery. Supply each directory explicitly with a separate `--pack` flag for discovery, validation, locking, preview and export. See the [working example](../README.md#animated-presenters). The original version and defaults are unchanged. Keep the old lock to switch back.
+The [starter 2.0.0 pack](../packs/starter-v2/pack.json) contains two optional `cutout-v1` characters and six illustrated backgrounds. It depends on starter 1.0.0 for motion and camera presets. Supply each directory explicitly with a separate `--pack` flag for discovery, validation, locking, preview and export. See the [working example](../README.md#animated-presenters). The original version and defaults are unchanged. Keep the old lock to switch back.
 
 For each character the first source is `skin.json`. Its locked digest covers the actor reference, exact skeleton, shoe orientation, two texture digests and all named frames. Each frame gives the zero-based page, source x/y/width/height in pixels, then left/top/width/height relative to the bone in rig units. Page 0 holds the approved design’s head, jacket, sleeve and shoe. Page 1 holds the [authored animation details](../packages/renderer/scripts/generate-presenter-details.mjs). The builder checks the ordered sources and bounds before replacing the built pack. Preview and export verify both built PNGs against the locked descriptor. Missing frames, mismatched skeletons or altered artwork fail validation. Rebuild and relock after deliberate artwork changes.
 
 The [concepts and source prompts](concepts/starter-presenters/README.md#animation-artwork) record provenance. Both starter packs remain under draft rights review. Concept approval covers local animation work. Public release and redistribution require separate owner approval.
+
+### Illustrated backgrounds
+
+The [approved set](concepts/starter-backgrounds/README.md) consists of six single-layer PNGs. Each uses the original asset ID with version `2.0.0`. The package preserves the approved pixels (1672 × 941, or 1671 × 941 for the classroom). Bounds are in 1920 × 1080 design units. The existing renderer fits each image to the 16:9 viewport and draws actors, charts, labels and captions separately. The backgrounds stay fixed during camera movement. Each catalog entry includes a 320 × 180 preview and a suggested template tag.
+
+The [integration tests](../apps/cli/src/commands/backgrounds.integration.test.ts) compare built bytes to approved images, verify frame references and check that missing versions fail. The [demo](../README.md#illustrated-backgrounds) uses fictional figures. Background [provenance](../packs/starter-v2/rights/backgrounds.txt) is recorded separately from presenter rights.
 
 ## 5. Starter pack backlog
 Counts below proposed; not actual content.

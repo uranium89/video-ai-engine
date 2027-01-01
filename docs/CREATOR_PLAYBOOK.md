@@ -17,6 +17,14 @@ Guide for producing deterministic 2D explainer videos using the catalog-first wo
 
 ## 2. Catalog Query Examples
 
+For [illustrated backgrounds](../README.md#illustrated-backgrounds), build both starter packs and pass both directories at every catalog, validation, lock, preview and render step. To find the approved night city, run
+
+```bash
+node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starter-v2 --kind background --tag night --json
+```
+
+Use the returned exact reference in the scene's `background` field. Leave the existing version in place for any scene that should retain its artwork.
+
 List all props (20 icons in `packs/starter`):
 
 ```bash

@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "id": "evening-commute",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "seed": 42,
+  "scenes": [
+    {
+      "id": "scene-1-title",
+      "durationFrames": 90,
+      "template": "title",
+      "background": "starter.abstract-tech@2.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 90,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "title",
+        "heading": "The evening commute",
+        "body": "Two ways home across the city"
+      }
+    },
+    {
+      "id": "scene-2-dialogue",
+      "durationFrames": 90,
+      "template": "dialogue",
+      "background": "starter.office@2.0.0",
+      "actors": [
+        {
+          "id": "host-a",
+          "asset": "starter.presenter-a@2.0.0",
+          "position": [
+            660,
+            972
+          ],
+          "scale": 0.9,
+          "z": 1
+        },
+        {
+          "id": "host-b",
+          "asset": "starter.presenter-b@2.0.0",
+          "position": [
+            1260,
+            972
+          ],
+          "scale": 0.9,
+          "z": 2
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-a",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 48
+        },
+        {
+          "actor": "host-a",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 48,
+          "durationFrames": 42
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.listen@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 42
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.nod@1.0.0",
+          "startFrame": 42,
+          "durationFrames": 24
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 66,
+          "durationFrames": 24
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host-a",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 90
+        },
+        {
+          "actor": "host-b",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 90
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 90,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 10
+      },
+      "content": {
+        "kind": "dialogue"
+      }
+    },
+    {
+      "id": "scene-3-presenter",
+      "durationFrames": 90,
+      "template": "presenter",
+      "background": "starter.studio@2.0.0",
+      "actors": [
+        {
+          "id": "host-b",
+          "asset": "starter.presenter-b@2.0.0",
+          "position": [
+            484,
+            971
+          ],
+          "scale": 0.944,
+          "z": 2
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host-b",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 47
+        },
+        {
+          "actor": "host-b",
+          "preset": "starter.point-right@1.0.0",
+          "startFrame": 47,
+          "durationFrames": 43
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host-b",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 90
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 90,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 10
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "Which way home?",
+        "body": "Compare a bike ride across the bridge with a bus ride along the river."
+      }
+    },
+    {
+      "id": "scene-4-diagram",
+      "durationFrames": 90,
+      "template": "diagram",
+      "background": "starter.city@2.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 90,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 10
+      },
+      "content": {
+        "kind": "diagram",
+        "heading": "Two routes home",
+        "nodes": [
+          {
+            "id": "work",
+            "label": "Office"
+          },
+          {
+            "id": "bridge",
+            "label": "Bridge"
+          },
+          {
+            "id": "river",
+            "label": "River walk"
+          },
+          {
+            "id": "home",
+            "label": "Home"
+          }
+        ],
+        "edges": [
+          {
+            "from": "work",
+            "to": "bridge"
+          },
+          {
+            "from": "work",
+            "to": "river"
+          },
+          {
+            "from": "bridge",
+            "to": "home"
+          },
+          {
+            "from": "river",
+            "to": "home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-5-comparison",
+      "durationFrames": 90,
+      "template": "comparison",
+      "background": "starter.classroom@2.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 90,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 10
+      },
+      "content": {
+        "kind": "comparison",
+        "heading": "Travel time",
+        "items": [
+          {
+            "label": "By bike",
+            "value": 20,
+            "unit": "min"
+          },
+          {
+            "label": "By bus",
+            "value": 35,
+            "unit": "min"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-6-chart",
+      "durationFrames": 90,
+      "template": "chart",
+      "background": "starter.finance-grid@2.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 90,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 10
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Sample monthly fares",
+        "yLabel": "Cost",
+        "unit": "USD",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "Jan",
+            "value": 48
+          },
+          {
+            "label": "Feb",
+            "value": 36
+          },
+          {
+            "label": "Mar",
+            "value": 52
+          },
+          {
+            "label": "Apr",
+            "value": 44
+          }
+        ]
+      }
+    }
+  ]
+}

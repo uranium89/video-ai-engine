@@ -1,0 +1,8 @@
+Starter 2.0.0 — Issue 030, background artwork
+The project owner approved all six concepts for starter pack integration and selected the night city.
+ChatGPT Images generated the illustrations using the approved presenter lineup as a style reference.
+The office established the shared palette. The classroom uses the taller board and the city uses the night sky.
+Approved PNGs and generation prompts are recorded in docs/concepts/starter-backgrounds/README.md.
+The unmodified source images retain their concept filenames. The renderer supplies text, charts and actors.
+The pack follows the existing starter draft settings for local video tests. Release rights remain pending owner review.
+No source or runtime redistribution is approved.

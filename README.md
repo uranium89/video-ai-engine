@@ -35,7 +35,7 @@ packages/
   timeline/             # Rational frame/sample clock, interpolation, caption timing
 packs/
   starter/              # 46-asset editorial-flat starter pack (6 backgrounds, 2 presenters, 12 motions, 6 cameras, 20 props)
-  starter-v2/           # Optional articulated presenters, used alongside starter 1.0.0
+  starter-v2/           # 2 articulated presenters and 6 illustrated backgrounds, used alongside starter 1.0.0
   seed-m1/              # Minimal M1 fixture pack
 scripts/
   check-deps.mjs        # Dependency pinning and prohibited-dependency gate
@@ -97,7 +97,20 @@ node apps/cli/dist/index.js render out/presenter-review/dialogue.lock.json --pac
 
 For interactive playback, run `node apps/cli/dist/index.js preview out/presenter-review/dialogue.lock.json --pack packs/starter --pack packs/starter-v2`. Open the local URL it prints and press Ctrl+C to stop.
 
-To opt in per actor, set its `asset` to `starter.presenter-a@2.0.0` or `starter.presenter-b@2.0.0` and create a new lock with both pack directories. Keep motion and background references at `1.0.0`. Existing locks keep the original artwork. See [pack details and rights](docs/ASSETS.md#animated-presenters).
+To opt in per actor, set its `asset` to `starter.presenter-a@2.0.0` or `starter.presenter-b@2.0.0` and create a new lock with both pack directories. Motion and camera presets stay at `1.0.0`. The dialogue example keeps the original office. See [pack details and rights](docs/ASSETS.md#animated-presenters).
+
+### Illustrated backgrounds
+
+Choose a [background](docs/concepts/starter-backgrounds/README.md) independently for each scene. For example, set `"background": "starter.city@2.0.0"` for the night skyline. Existing references and locks keep their original scenery. The [18-second silent demo](docs/examples/backgrounds-v2.json) shows all six backgrounds with their corresponding templates.
+
+After building both packs as above, run these commands from the repository root.
+
+```bash
+node apps/cli/dist/index.js assets list --pack packs/starter --pack packs/starter-v2 --kind background
+node apps/cli/dist/index.js validate docs/examples/backgrounds-v2.json --pack packs/starter --pack packs/starter-v2
+node apps/cli/dist/index.js lock docs/examples/backgrounds-v2.json --pack packs/starter --pack packs/starter-v2 --out out/background-integration/project.lock.json --provider mock
+node apps/cli/dist/index.js render out/background-integration/project.lock.json --pack packs/starter --pack packs/starter-v2 --backend webgl --encoder auto --chunk-frames 90 --jobs-dir out/background-integration/jobs --out out/background-integration/export --json
+```
 
 ### CLI Commands
 

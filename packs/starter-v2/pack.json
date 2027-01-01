@@ -66,6 +66,133 @@
         "y": 1
       },
       "rightsId": "original-presenters-draft"
+    },
+    {
+      "id": "starter.studio",
+      "version": "2.0.0",
+      "kind": "background",
+      "tags": [
+        "studio",
+        "editorial",
+        "16:9",
+        "presenter"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/studio.png"
+      ],
+      "rightsId": "original-backgrounds-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/studio.png"
+    },
+    {
+      "id": "starter.office",
+      "version": "2.0.0",
+      "kind": "background",
+      "tags": [
+        "office",
+        "editorial",
+        "16:9",
+        "dialogue"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/office.png"
+      ],
+      "rightsId": "original-backgrounds-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/office.png"
+    },
+    {
+      "id": "starter.classroom",
+      "version": "2.0.0",
+      "kind": "background",
+      "tags": [
+        "classroom",
+        "editorial",
+        "16:9",
+        "comparison"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/classroom-tall.png"
+      ],
+      "rightsId": "original-backgrounds-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/classroom.png"
+    },
+    {
+      "id": "starter.city",
+      "version": "2.0.0",
+      "kind": "background",
+      "tags": [
+        "city",
+        "editorial",
+        "16:9",
+        "diagram",
+        "night"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/city-night.png"
+      ],
+      "rightsId": "original-backgrounds-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/city.png"
+    },
+    {
+      "id": "starter.abstract-tech",
+      "version": "2.0.0",
+      "kind": "background",
+      "tags": [
+        "abstract-tech",
+        "editorial",
+        "16:9",
+        "title"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/abstract-tech.png"
+      ],
+      "rightsId": "original-backgrounds-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/abstract-tech.png"
+    },
+    {
+      "id": "starter.finance-grid",
+      "version": "2.0.0",
+      "kind": "background",
+      "tags": [
+        "finance-grid",
+        "editorial",
+        "16:9",
+        "chart"
+      ],
+      "styleFamily": "editorial-flat",
+      "source": [
+        "source/backgrounds/finance-grid.png"
+      ],
+      "rightsId": "original-backgrounds-draft",
+      "bounds": {
+        "width": 1920,
+        "height": 1080
+      },
+      "thumbnail": "previews/finance-grid.png"
     }
   ],
   "rights": [
@@ -79,6 +206,17 @@
       "redistributeSource": false,
       "redistributeRuntime": false,
       "attribution": "Starter presenters designed with ChatGPT Images."
+    },
+    {
+      "id": "original-backgrounds-draft",
+      "origin": "original",
+      "creator": "video-ai-engine / ChatGPT Images",
+      "license": "LicenseRef-OwnerDraftReview",
+      "proof": "rights/backgrounds.txt",
+      "commercialVideo": true,
+      "redistributeSource": false,
+      "redistributeRuntime": false,
+      "attribution": "Starter backgrounds designed with ChatGPT Images."
     }
   ]
 }
