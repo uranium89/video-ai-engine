@@ -1,3 +1,4 @@
+import { planAudio } from './audio.js';
 import { createHash } from 'node:crypto';
 import { statSync } from 'node:fs';
 import type { CatalogRegistry } from '@video-ai-engine/catalog';
@@ -273,6 +274,8 @@ export function compileProjectLock(
     cursor += scene.durationFrames;
   }
 
+  const audio = planAudio(project);
+  for (const cue of audio) registerAsset(cue.asset);
   const assets = [...assetMap.values()].sort((a, b) => a.ref.localeCompare(b.ref));
   const sortedSpeech = [...speechRecords].sort((a, b) => a.key.localeCompare(b.key));
   const totalSamples = frameToSampleFloor(cursor, project.profile.fps);
@@ -293,6 +296,7 @@ export function compileProjectLock(
     totalFrames: cursor,
     totalSamples,
     assets,
+    ...(audio.length ? { audio } : {}),
     speech: sortedSpeech,
     scenes,
   };
@@ -318,6 +322,14 @@ export function verifyProjectLock(input: unknown): ValidationReport {
     return schemaReport;
   }
   const lock = input as ProjectLock;
+  const audioRefs = new Set(lock.assets.filter(a => a.kind === 'audio').map(a => a.ref));
+  for (const cue of lock.audio ?? []) {
+    if (!audioRefs.has(cue.asset) || cue.startFrame + cue.durationFrames > lock.totalFrames) {
+      return { valid: false, warnings: [], errors: [{
+        code: 'INTEGRITY_FAILED', path: '/audio', message: 'Invalid locked audio reference or timing.',
+      }] };
+    }
+  }
   const propRefs = new Set(lock.assets.filter(a => a.kind === 'prop').map(a => a.ref));
   for (const [i, scene] of lock.scenes.entries()) {
     const ids = new Set(scene.actors.map(a => a.id));

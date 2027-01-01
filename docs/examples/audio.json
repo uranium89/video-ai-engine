@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "audio-demo",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "seed": 42,
+  "scenes": [
+    {
+      "id": "intro",
+      "durationFrames": 180,
+      "template": "presenter",
+      "background": "starter.studio@1.0.0",
+      "actors": [
+        {
+          "id": "host",
+          "asset": "starter.presenter-a@1.0.0",
+          "position": [
+            460,
+            970
+          ],
+          "scale": 0.8,
+          "z": 1
+        }
+      ],
+      "motions": [
+        {
+          "actor": "host",
+          "preset": "starter.talk@1.0.0",
+          "startFrame": 0,
+          "durationFrames": 180
+        }
+      ],
+      "expressions": [
+        {
+          "actor": "host",
+          "expression": "happy",
+          "startFrame": 0,
+          "durationFrames": 180
+        }
+      ],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 180,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "cut",
+        "durationFrames": 0
+      },
+      "content": {
+        "kind": "presenter",
+        "heading": "From idea to launch",
+        "body": "Two milestones on the way to launch."
+      }
+    },
+    {
+      "id": "chart",
+      "durationFrames": 120,
+      "template": "chart",
+      "background": "starter.finance-grid@1.0.0",
+      "actors": [],
+      "motions": [],
+      "expressions": [],
+      "speech": [],
+      "camera": {
+        "preset": "starter.camera-static@1.0.0",
+        "startFrame": 0,
+        "durationFrames": 120,
+        "from": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        },
+        "to": {
+          "center": [
+            960,
+            540
+          ],
+          "zoom": 1
+        }
+      },
+      "transition": {
+        "kind": "crossfade",
+        "durationFrames": 15
+      },
+      "content": {
+        "kind": "chart",
+        "heading": "Hypothetical growth",
+        "yLabel": "Value",
+        "unit": "points",
+        "chartType": "bar",
+        "series": [
+          {
+            "label": "A",
+            "value": 100
+          },
+          {
+            "label": "B",
+            "value": 120
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "asset": "audio.whoosh@1.0.0",
+          "startFrame": 0
+        },
+        {
+          "asset": "audio.success@1.0.0",
+          "startFrame": 48
+        }
+      ]
+    }
+  ],
+  "autoAudio": true
+}

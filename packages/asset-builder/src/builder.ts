@@ -151,6 +151,17 @@ export function buildPack(packRoot: string, options: BuildPackOptions = {}): Bui
         totalBytes = checkFileSizeBudget(safePath, totalBytes);
         const bytes = readFileSync(safePath);
 
+        if (asset.kind === 'audio' || ext === '.wav') {
+          if (asset.kind !== 'audio' || ext !== '.wav' || asset.source.length !== 1 ||
+              bytes.length <= 44 || bytes.length % 2 || bytes.toString('ascii', 0, 4) !== 'RIFF' ||
+              bytes.toString('ascii', 8, 16) !== 'WAVEfmt ' || bytes.readUInt32LE(16) !== 16 ||
+              bytes.readUInt16LE(20) !== 1 || bytes.readUInt16LE(22) !== 1 ||
+              bytes.readUInt32LE(24) !== 48000 || bytes.readUInt16LE(34) !== 16 ||
+              bytes.toString('ascii', 36, 40) !== 'data' || bytes.readUInt32LE(40) !== bytes.length - 44) {
+            throw new AssetBuildError('SCHEMA_INVALID', ref + ' requires a canonical 48 kHz mono PCM16 WAV.');
+          }
+        }
+
         if (ext === '.png') {
           const info = parseAndValidatePngHeader(bytes, `${ref}:${rel}`);
           if (asset.kind === 'character' || asset.kind === 'prop') {

@@ -4,7 +4,7 @@ import {
   type EngineDiagnostic,
   type ValidationReport,
 } from './errors.js';
-import type { ExpressionKind, PropSource, TemplateKind, TransitionKind } from './schema.js';
+import type { AudioCue, ExpressionKind, PropSource, TemplateKind, TransitionKind } from './schema.js';
 import type { Fps, VisemeTiming, WordTiming } from './types.js';
 import lockSchema from './lock.schema.json' with { type: 'json' };
 
@@ -134,6 +134,7 @@ export interface LockedSceneRecord {
 }
 
 export interface ProjectLock {
+  readonly audio?: readonly AudioCue[];
   readonly version: typeof LOCK_SCHEMA_VERSION;
   readonly lockHash: string;
   readonly sourceHash: string;

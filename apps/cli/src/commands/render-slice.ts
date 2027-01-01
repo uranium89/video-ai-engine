@@ -56,6 +56,10 @@ export async function runRenderSliceCommand(
     return EXIT_CODES.VALIDATION;
   }
 
+  if (project.autoAudio || project.music || project.scenes.some(scene => scene.music || scene.sfx?.length)) {
+    process.stderr.write('Audio requires video lock followed by video render.\n');
+    return EXIT_CODES.VALIDATION;
+  }
   if (project.scenes.some(scene => scene.props?.length)) {
     process.stderr.write('Standalone props require video lock followed by video render.\n');
     return EXIT_CODES.VALIDATION;

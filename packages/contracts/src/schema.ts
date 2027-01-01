@@ -168,6 +168,8 @@ export type SceneContent =
   | DiagramContent;
 
 export interface SceneSource {
+  readonly music?: MusicSource;
+  readonly sfx?: readonly SoundSource[];
   readonly id: string;
   readonly durationFrames: number;
   readonly template: TemplateKind;
@@ -183,6 +185,8 @@ export interface SceneSource {
 }
 
 export interface ProjectSource {
+  readonly autoAudio?: boolean;
+  readonly music?: MusicSource;
   readonly schemaVersion: 1;
   readonly id: string;
   readonly profile: ProjectProfile;
@@ -346,4 +350,24 @@ export function validateProjectSchema(input: unknown): ValidationReport {
     errors: sortDiagnostics(diagnostics),
     warnings: [],
   };
+}
+
+export interface MusicSource {
+  readonly asset: string;
+  readonly volume?: number;
+  readonly loop?: boolean;
+  readonly ducking?: boolean;
+  readonly fadeInFrames?: number;
+  readonly fadeOutFrames?: number;
+}
+export interface SoundSource {
+  readonly asset: string;
+  readonly volume?: number;
+  readonly startFrame: number;
+}
+export interface AudioCue extends MusicSource {
+  readonly kind: 'music' | 'sfx';
+  readonly startFrame: number;
+  readonly durationFrames: number;
+  readonly offsetFrames: number;
 }

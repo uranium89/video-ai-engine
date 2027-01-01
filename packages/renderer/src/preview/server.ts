@@ -13,6 +13,7 @@ export interface PreviewServerOptions {
   readonly lock: ProjectLock;
   readonly assetFiles: Readonly<Record<string, string>>;
   readonly skins?: CutoutSkins;
+  readonly wav?: Uint8Array;
   readonly port?: number;
 }
 
@@ -28,7 +29,7 @@ const PIXI_DIST_PATH = resolve(
   '../../node_modules/pixi.js/dist/pixi.min.mjs',
 );
 
-function buildPreviewHtml(token: string, lock: ProjectLock): string {
+function buildPreviewHtml(token: string, lock: ProjectLock, hasAudio: boolean): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -153,6 +154,8 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
       textures.set(item.ref, tex);
     }
 
+    const soundtrack = ${hasAudio} ? new Audio('/api/mix.wav?token=' + encodeURIComponent(TOKEN)) : null;
+    if (soundtrack) soundtrack.loop = true;
     let currentFrame = 0;
     let playing = false;
     let dropped = 0;
@@ -187,6 +190,12 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
 
     function loop(now) {
       if (!playing) return;
+      if (soundtrack) {
+        const frame = Math.floor(soundtrack.currentTime * FPS) % TOTAL;
+        if (frame !== currentFrame) renderFrame(frame).then(() => requestAnimationFrame(loop));
+        else requestAnimationFrame(loop);
+        return;
+      }
       if (!lastTick) lastTick = now;
       const dt = now - lastTick;
       lastTick = now;
@@ -205,6 +214,16 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
 
     function togglePlay() {
       playing = !playing;
+      if (soundtrack) {
+        if (playing) {
+          soundtrack.currentTime = currentFrame / FPS;
+          soundtrack.play().catch(error => {
+            if (error.name === 'AbortError') return;
+            playing = false;
+            document.getElementById('btn-play').textContent = 'Retry audio';
+          });
+        } else soundtrack.pause();
+      }
       document.getElementById('btn-play').textContent = playing ? 'Pause' : 'Play';
       if (playing) {
         lastTick = 0;
@@ -214,10 +233,11 @@ function buildPreviewHtml(token: string, lock: ProjectLock): string {
     }
 
     document.getElementById('btn-play').addEventListener('click', togglePlay);
-    document.getElementById('btn-prev').addEventListener('click', () => { playing = false; document.getElementById('btn-play').textContent = 'Play'; renderFrame(currentFrame - 1); });
-    document.getElementById('btn-next').addEventListener('click', () => { playing = false; document.getElementById('btn-play').textContent = 'Play'; renderFrame(currentFrame + 1); });
+    document.getElementById('btn-prev').addEventListener('click', () => { playing = false; soundtrack?.pause(); document.getElementById('btn-play').textContent = 'Play'; renderFrame(currentFrame - 1); });
+    document.getElementById('btn-next').addEventListener('click', () => { playing = false; soundtrack?.pause(); document.getElementById('btn-play').textContent = 'Play'; renderFrame(currentFrame + 1); });
     document.getElementById('scrubber').addEventListener('input', (e) => {
       playing = false;
+      soundtrack?.pause();
       document.getElementById('btn-play').textContent = 'Play';
       renderFrame(Number(e.target.value));
     });
@@ -258,7 +278,7 @@ export async function startPreviewServer(
     assetManifest.push({ ref, url: `${route}?token=${token}` });
   }
 
-  const html = buildPreviewHtml(token, opts.lock).replace('RUNTIME_FACTORY', dragonFactoryImport(token, modules));
+  const html = buildPreviewHtml(token, opts.lock, !!opts.wav).replace('RUNTIME_FACTORY', dragonFactoryImport(token, modules));
 
   const server: Server = createServer((req, res) => {
     const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
@@ -295,6 +315,26 @@ export async function startPreviewServer(
     if (parsed.pathname === '/api/assets') {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify(assetManifest));
+      return;
+    }
+
+    if (parsed.pathname === '/api/mix.wav' && opts.wav) {
+      const wav = opts.wav;
+      const range = req.headers.range;
+      const match = range?.match(/^bytes=(\d+)-(\d*)$/);
+      const start = Number(match?.[1] ?? 0);
+      const end = Math.min(Number(match?.[2] || wav.length - 1), wav.length - 1);
+      if ((range && !match) || start > end) {
+        res.writeHead(416, { 'content-range': 'bytes */' + wav.length });
+        res.end();
+        return;
+      }
+      res.writeHead(range ? 206 : 200, {
+        'content-type': 'audio/wav', 'cache-control': 'no-store', 'accept-ranges': 'bytes',
+        'content-length': end - start + 1,
+        ...(range ? { 'content-range': 'bytes ' + start + '-' + end + '/' + wav.length } : {}),
+      });
+      res.end(wav.subarray(start, end + 1));
       return;
     }
 

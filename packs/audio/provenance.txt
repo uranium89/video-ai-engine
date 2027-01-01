@@ -1,0 +1,1 @@
+Original instrumental loops and effects generated for video-ai-engine with OpenAI Sound. No reference recordings supplied. Normalized mono PCM. Draft metadata follows starter pack conventions. Owner review required before release.

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "audio",
+  "version": "1.0.0",
+  "dependencies": [],
+  "assets": [
+    {
+      "id": "audio.calm-piano",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "calm-piano"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/calm-piano.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.upbeat",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "upbeat"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/upbeat.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.lofi",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "lofi"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/lofi.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.documentary",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "documentary"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/documentary.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.emotional",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "emotional"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/emotional.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.suspense",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "suspense"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/suspense.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.corporate",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "corporate"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/corporate.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.ambient",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "music",
+        "ambient"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/ambient.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.pop",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "pop"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/pop.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.whoosh",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "whoosh"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/whoosh.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.click",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "click"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/click.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.ding",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "ding"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/ding.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.success",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "success"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/success.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.error",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "error"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/error.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.typing",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "typing"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/typing.wav"
+      ],
+      "rightsId": "sound-originals"
+    },
+    {
+      "id": "audio.transition",
+      "version": "1.0.0",
+      "kind": "audio",
+      "tags": [
+        "sfx",
+        "transition"
+      ],
+      "styleFamily": "explainer",
+      "source": [
+        "source/transition.wav"
+      ],
+      "rightsId": "sound-originals"
+    }
+  ],
+  "rights": [
+    {
+      "id": "sound-originals",
+      "origin": "original",
+      "creator": "OpenAI Sound (pending owner review)",
+      "license": "LicenseRef-OwnerDraftReview",
+      "proof": "provenance.txt",
+      "commercialVideo": true,
+      "redistributeSource": false,
+      "redistributeRuntime": false,
+      "attribution": ""
+    }
+  ]
+}

@@ -86,6 +86,19 @@ pnpm exec tsx apps/cli/src/index.ts init ./demo
 
 See [`docs/CREATOR_PLAYBOOK.md`](docs/CREATOR_PLAYBOOK.md) for the complete end-to-end authoring workflow (`init → validate → prepare → lock → preview → render → resume/cancel`) and template selection guide.
 
+### Music and sound effects
+
+After setup and the starter build, try the [ten-second demo](docs/examples/audio.json).
+Set `"autoAudio": true` at the project root and include the audio pack alongside
+your visual packs. See [soundtrack controls](docs/DSL.md#br-aud-01--optional-soundtrack).
+
+```sh
+node apps/cli/dist/index.js assets build packs/audio
+node apps/cli/dist/index.js lock docs/examples/audio.json --pack packs/starter --pack packs/audio --out out/audio.lock.json
+node apps/cli/dist/index.js render out/audio.lock.json --pack packs/starter --pack packs/audio --out out/audio-demo --backend webgl --encoder libx264 --cleanup-frames
+node apps/cli/dist/index.js preview out/audio.lock.json --pack packs/starter --pack packs/audio
+```
+
 ### Render performance
 
 On macOS, WebGL exports request Metal and use up to four Chromium workers. Other configurations default to one worker. Fresh renders stream PNGs into FFmpeg as frames become available. Verified PNG checkpoints remain available for resume. Output resolution, FPS, encoder settings and audio format follow the same export settings.

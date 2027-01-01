@@ -82,4 +82,45 @@ Use examples/project.json (10s design, 300 frames, two scenes, presenter and cha
 Source vs lock: lock replaces scene templates with generated primitives and frame schedules, asset references with manifest and blob hashes, speech requests with frozen audio and timing hashes. Preserve source hash, exact tool/profile versions and compiled frame count. Define and validate lock schema as M2 task; reject unsupported version rather than loading arbitrary JSON. Lock is not executable JS.
 
 ## 6. Future versioning
-Add non-overlapping audio SFX/music clips only from approved assets; add additive gestures, multiple cameras, custom trusted templates and rich typography on demonstrated use cases. Custom code, unsafe expressions and remote URLs remain outside untrusted DSL. v1 readers reject unknown versions and keys; migrations never overwrite original.
+Add additive gestures, multiple cameras, custom trusted templates and rich typography on demonstrated use cases. Custom code, unsafe expressions and remote URLs remain outside untrusted DSL. v1 readers reject unknown versions and keys; migrations never overwrite original.
+
+### BR-AUD-01 — Optional soundtrack
+Approved scope C. Projects without audio fields retain their original locks. Set
+`autoAudio: true` to classify scene text locally, choose one continuous score and
+place effects at visual or narration cues. Explicit project music wins over automatic
+selection. Scene music replaces the bed for that scene. An explicit scene sfx list
+(including []) replaces automatic effects. Music, narration and effects may overlap.
+Resolve exact catalog versions and freeze all placements in the lock. Reject missing,
+wrong-kind, unauthorized or out-of-range cues. Preview and export use one 48 kHz mix.
+
+The offline classifier compares Vietnamese and English words from scene content,
+prop IDs and speech with short text prototypes using cosine similarity. It picks
+one score for the project and one effect per scene. The effect starts at the
+matching speech clip, first prop opacity reveal, first motion or transition midpoint,
+in that order. With no match it uses calm piano and a whoosh or pop. This small
+vocabulary can miss context. Inspect the lock's `audio` array and override as needed.
+
+Use `music` on a project or scene. All controls except the exact asset ref are optional.
+
+```json
+{ "asset": "audio.lofi@1.0.0", "volume": 0.22, "loop": true, "ducking": true,
+  "fadeInFrames": 15, "fadeOutFrames": 30 }
+```
+
+Default music gain is 0.22, loop and ducking are on. Manual fades default to zero.
+Automatic music fades in over half a second and out over one second. Each uninterrupted
+segment applies linear fades. Project music resumes at its global offset after a scene
+override. Ducking lowers music to 30% of its gain during decoded speech clips with
+50 ms attack and 250 ms release. A soft limiter handles peaks above 0.95.
+
+Use `sfx` on a scene, e.g. `[{"asset":"audio.click@1.0.0","startFrame":12,"volume":0.45}]`.
+Up to 64 one-shots start at scene-local frames and stop at source or scene end.
+All gains are linear from 0 to 1. Default SFX gain is 0.45. Preview uses the same
+speech cache as render (override with `--cache-dir`). Use lock and render for audio.
+The provisional render-slice command rejects it.
+
+See [available sounds](../packs/audio/pack.json). Custom audio assets require a single
+canonical PCM16 mono WAV at 48 kHz with a 44-byte header, rights metadata and a pack
+build. The bundled Sound pack follows the starter draft rights convention and needs
+owner review before release. Tests cover planning in audio.test.ts, mixing in
+soundtrack.test.ts and authenticated seeking in server.integration.test.ts.

@@ -1,3 +1,4 @@
+import { planAudio } from './audio.js';
 import {
   sortDiagnostics,
   type EngineDiagnostic,
@@ -549,6 +550,21 @@ export function validateProjectSemantics(
         }
       }
       estimatedNodes += 4 + content.nodes.length * 2 + content.edges.length;
+    }
+  }
+
+  for (const [i, cue] of planAudio(project).entries()) {
+    const entry = registry.resolve(cue.asset);
+    const path = '/audio/' + i;
+    if (!entry || entry.asset.kind !== 'audio') {
+      errors.push({ code: 'UNKNOWN_ASSET', path, message: 'Expected audio asset ' + cue.asset });
+    } else if (!entry.distFilePath || !entry.sha256) {
+      errors.push({ code: 'UNKNOWN_ASSET', path, message: 'Build the pack for ' + cue.asset + ' before locking.' });
+    } else if (requireCommercial && !entry.rights.commercialVideo) {
+      errors.push({ code: 'RIGHTS_DENIED', path, message: 'Audio rights denied for ' + cue.asset });
+    }
+    if (cue.durationFrames <= 0) {
+      errors.push({ code: 'RANGE_INVALID', path, message: 'SFX must start inside its scene.' });
     }
   }
 

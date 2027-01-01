@@ -5,6 +5,12 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "autoAudio": {
+      "type": "boolean"
+    },
+    "music": {
+      "$ref": "#/$defs/music"
+    },
     "schemaVersion": {
       "const": 1
     },
@@ -64,6 +70,41 @@
     "scenes"
   ],
   "$defs": {
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+@[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "maxLength": 200
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "ducking": {
+          "type": "boolean"
+        },
+        "fadeInFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 108000
+        },
+        "fadeOutFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 108000
+        }
+      },
+      "required": [
+        "asset"
+      ]
+    },
     "actor": {
       "type": "object",
       "additionalProperties": false,
@@ -599,6 +640,38 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+@[0-9]+\\.[0-9]+\\.[0-9]+$",
           "maxLength": 200
+        },
+        "music": {
+          "$ref": "#/$defs/music"
+        },
+        "sfx": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+@[0-9]+\\.[0-9]+\\.[0-9]+$",
+                "maxLength": 200
+              },
+              "volume": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "startFrame": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 108000
+              }
+            },
+            "required": [
+              "asset",
+              "startFrame"
+            ]
+          }
         },
         "props": {
           "type": "array",

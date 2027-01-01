@@ -39,6 +39,70 @@
     },
     "totalFrames": { "type": "integer", "minimum": 1 },
     "totalSamples": { "type": "integer", "minimum": 1 },
+    "audio": {
+      "type": "array",
+      "maxItems": 13000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asset": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+@[0-9]+\\.[0-9]+\\.[0-9]+$",
+            "maxLength": 200
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "ducking": {
+            "type": "boolean"
+          },
+          "fadeInFrames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 108000
+          },
+          "fadeOutFrames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 108000
+          },
+          "kind": {
+            "enum": [
+              "music",
+              "sfx"
+            ]
+          },
+          "startFrame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 108000
+          },
+          "durationFrames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 108000
+          },
+          "offsetFrames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 108000
+          }
+        },
+        "required": [
+          "asset",
+          "kind",
+          "startFrame",
+          "durationFrames",
+          "offsetFrames"
+        ]
+      }
+    },
     "assets": {
       "type": "array",
       "items": {

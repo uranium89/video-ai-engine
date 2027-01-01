@@ -1,3 +1,5 @@
+import { verifyProjectLock } from '@video-ai-engine/compiler';
+import { mixSoundtrack } from './soundtrack.js';
 import { once } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { createHash } from 'node:crypto';
@@ -15,9 +17,7 @@ import { join, resolve } from 'node:path';
 import { loadPacks } from '@video-ai-engine/catalog';
 import { readCutout, type CutoutSkin } from '@video-ai-engine/asset-builder';
 import {
-  canonicalJsonStringify,
   EXIT_CODES,
-  validateProjectLockSchema,
   type ExitCode,
   type ProjectLock,
   type RendererBackend,
@@ -58,6 +58,7 @@ import { frameToSampleFloor, totalSamplesForFrames } from '@video-ai-engine/time
 export interface LoadVerifiedLockResult {
   readonly ok: true;
   readonly lock: ProjectLock;
+  readonly audioFiles: Record<string, string>;
   readonly assetFiles: Record<string, string>;
   readonly skins: Record<string, CutoutSkin>;
   readonly rightsRecords: NoticeRightsRecord[];
@@ -95,7 +96,7 @@ export function loadAndVerifyLock(
     };
   }
 
-  const schemaReport = validateProjectLockSchema(parsed);
+  const schemaReport = verifyProjectLock(parsed);
   if (!schemaReport.valid) {
     return {
       ok: false,
@@ -106,21 +107,6 @@ export function loadAndVerifyLock(
   }
 
   const lock = parsed as ProjectLock;
-  // Recompute lockHash over everything except lockHash itself to detect tampering.
-  const withoutHash: Record<string, unknown> = { ...(lock as unknown as Record<string, unknown>) };
-  delete withoutHash['lockHash'];
-  const recomputedHash = createHash('sha256')
-    .update(canonicalJsonStringify(withoutHash), 'utf8')
-    .digest('hex');
-  if (recomputedHash !== lock.lockHash) {
-    return {
-      ok: false,
-      exitCode: EXIT_CODES.VALIDATION,
-      code: 'INTEGRITY_FAILED',
-      message: `Lock hash mismatch: expected ${lock.lockHash}, computed ${recomputedHash}.`,
-    };
-  }
-
   const loaded = loadPacks(packDirs.map((d) => resolve(d)));
   if (!loaded.ok) {
     return {
@@ -131,6 +117,7 @@ export function loadAndVerifyLock(
     };
   }
 
+  const audioFiles: Record<string, string> = {};
   const assetFiles: Record<string, string> = {};
   const skins: Record<string, CutoutSkin> = {};
   const rightsRecords: NoticeRightsRecord[] = [];
@@ -180,6 +167,8 @@ export function loadAndVerifyLock(
           message: `Cannot load ${asset.ref}: ${error instanceof Error ? error.message : String(error)}`,
         };
       }
+    } else if (asset.kind === 'audio') {
+      audioFiles[asset.ref] = filePath;
     } else if (filePath.endsWith('.png')) {
       assetFiles[asset.ref] = filePath;
     }
@@ -197,7 +186,7 @@ export function loadAndVerifyLock(
     });
   }
 
-  return { ok: true, lock, assetFiles, skins, rightsRecords };
+  return { ok: true, lock, audioFiles, assetFiles, skins, rightsRecords };
 }
 
 function buildSpeechCacheHashIndex(absCache: string): Map<string, string> {
@@ -226,6 +215,7 @@ function buildSpeechCacheHashIndex(absCache: string): Map<string, string> {
 export function loadOfflineAudioAndSrt(
   lock: ProjectLock,
   cacheDir: string,
+  audioFiles: Readonly<Record<string, string>> = {},
 ): { readonly wav: Uint8Array; readonly srt: string; readonly totalSamples: number } {
   const placedClips: PlacedAudioClip[] = [];
   const totalSamples = totalSamplesForFrames(lock.totalFrames, lock.profile.fps);
@@ -269,7 +259,9 @@ export function loadOfflineAudioAndSrt(
     placedClips.push({ startSample, samples: decoded.samples });
   }
 
-  const wav = mixMonoToStereoWav(placedClips, totalSamples);
+  const wav = lock.audio?.length
+    ? mixSoundtrack(lock, placedClips, totalSamples, audioFiles)
+    : mixMonoToStereoWav(placedClips, totalSamples);
   const allCues = lock.scenes.flatMap((scene) =>
     scene.captions.map((c) => ({
       startFrame: scene.globalStartFrame + c.startFrame,
@@ -497,7 +489,7 @@ export async function executeRenderJob(opts: ExecuteJobOptions): Promise<ExitCod
     mkdirSync(stagingOut, { recursive: true });
     pendingOutput = stagingOut;
 
-    const { wav, srt, totalSamples } = loadOfflineAudioAndSrt(lock, opts.cacheDir);
+    const { wav, srt, totalSamples } = loadOfflineAudioAndSrt(lock, opts.cacheDir, verified.audioFiles);
     const mixWavPath = join(stagingOut, 'mix.wav');
     const srtPath = join(stagingOut, 'captions.srt');
     writeFileSync(mixWavPath, wav);

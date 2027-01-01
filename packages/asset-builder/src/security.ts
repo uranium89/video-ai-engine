@@ -4,7 +4,7 @@ import { extname, isAbsolute, relative, resolve } from 'node:path';
 export const MAX_IMAGE_DIMENSION = 4096;
 export const MAX_PACK_BYTES = 2 * 1024 * 1024 * 1024; // 2 GiB per docs/ARCHITECTURE.md §9
 export const MAX_IMAGE_PIXELS = MAX_IMAGE_DIMENSION * MAX_IMAGE_DIMENSION;
-export const ALLOWED_PACK_EXTENSIONS = new Set(['.png', '.json', '.txt', '.woff2']);
+export const ALLOWED_PACK_EXTENSIONS = new Set(['.png', '.json', '.txt', '.woff2', '.wav']);
 
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 

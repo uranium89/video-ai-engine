@@ -1,6 +1,6 @@
 import { EXIT_CODES } from '@video-ai-engine/contracts';
 import { startPreviewServer } from '@video-ai-engine/renderer/preview/server.js';
-import { loadAndVerifyLock } from './job-runner.js';
+import { loadAndVerifyLock, loadOfflineAudioAndSrt } from './job-runner.js';
 import { getFlagValue, getPackDirs } from './validate.js';
 
 export async function runPreviewCommand(
@@ -10,7 +10,7 @@ export async function runPreviewCommand(
   const lockPath = args.find((a) => !a.startsWith('-'));
   if (!lockPath) {
     process.stderr.write(
-      'Usage: video preview <project.lock.json> [--pack <dir>] [--port <n>] [--json]\n',
+      'Usage: video preview <project.lock.json> [--pack <dir>] [--cache-dir <dir>] [--port <n>] [--json]\n',
     );
     return EXIT_CODES.VALIDATION;
   }
@@ -33,6 +33,10 @@ export async function runPreviewCommand(
 
   const handle = await startPreviewServer({
     lock: verified.lock,
+    ...(verified.lock.audio?.length ? {
+      wav: loadOfflineAudioAndSrt(verified.lock, getFlagValue(args, '--cache-dir') ?? '.cache/speech',
+        verified.audioFiles).wav,
+    } : {}),
     assetFiles: verified.assetFiles,
     skins: verified.skins,
     port,

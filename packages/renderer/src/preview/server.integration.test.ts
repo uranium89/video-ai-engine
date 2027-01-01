@@ -53,6 +53,17 @@ describe('Preview server security (BR-M4-006, BR-M5-001)', () => {
     }
   });
 
+  it('BR-AUD-01 protects preview WAV and supports seeking by byte range', async () => {
+    handle = await startPreviewServer({ lock: makeMinimalLock(), assetFiles: {}, wav: Buffer.from('RIFF') });
+    const url = new URL('/api/mix.wav', handle.url);
+    expect((await fetch(url)).status).toBe(401);
+    url.searchParams.set('token', handle.token);
+    const res = await fetch(url, { headers: { range: 'bytes=1-2' } });
+    expect(res.status).toBe(206);
+    expect(await res.text()).toBe('IF');
+    expect((await fetch(url, { headers: { range: 'bytes=8-' } })).status).toBe(416);
+  });
+
   it('binds to loopback 127.0.0.1 and rejects requests without a valid session token', async () => {
     handle = await startPreviewServer({ lock: makeMinimalLock(), assetFiles: {} });
     const base = `http://127.0.0.1:${handle.port}`;

@@ -3,6 +3,12 @@ import type { PlacedAudioClip } from './wav.js';
 
 export type LimiterMode = 'hard-clamp' | 'soft-tanh';
 
+export interface TimelineClip extends PlacedAudioClip {
+  readonly lengthSamples?: number;
+  readonly offsetSamples?: number;
+  readonly envelope?: (sample: number) => number;
+}
+
 export interface MixOptions {
   readonly channels?: 1 | 2;
   readonly masterGain?: number;
@@ -82,7 +88,7 @@ function encodeInterleavedPcmWav(
  * Traces to BR-M3-006.
  */
 export function mixAudioTimeline(
-  clips: readonly PlacedAudioClip[],
+  clips: readonly TimelineClip[],
   totalSamples: number,
   options: MixOptions = {},
 ): MixResult {
@@ -108,14 +114,16 @@ export function mixAudioTimeline(
     const start = Math.floor(clip.startSample);
     const totalGain = clipGain * masterGain;
 
-    for (let i = 0; i < clip.samples.length; i++) {
+    const length = clip.lengthSamples ?? clip.samples.length;
+    const offset = clip.offsetSamples ?? 0;
+    for (let i = 0; i < length; i++) {
       const dst = start + i;
       if (dst < 0 || dst >= totalSamples) {
         truncatedSamples++;
         continue;
       }
-      const sampleVal = (clip.samples[i] ?? 0) / 32768;
-      mix[dst] = (mix[dst] ?? 0) + sampleVal * totalGain;
+      const sampleVal = (clip.samples[(offset + i) % clip.samples.length] ?? 0) / 32768;
+      mix[dst] = (mix[dst] ?? 0) + sampleVal * totalGain * (clip.envelope?.(i) ?? 1);
     }
   }
 
