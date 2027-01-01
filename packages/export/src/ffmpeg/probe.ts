@@ -76,10 +76,13 @@ export async function verifyMp4(
       'json',
       '-show_format',
       '-show_streams',
+      '-threads',
+      '4',
       '-count_frames',
       absPath,
     ],
-    { timeoutMs: 30_000 },
+    // Counting frames decodes the whole stream, including long-form exports.
+    { timeoutMs: Math.min(1_800_000, Math.max(30_000, expectation.expectedFrames * 10)) },
   );
 
   if (res.code !== 0) {

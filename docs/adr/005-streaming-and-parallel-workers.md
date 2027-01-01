@@ -38,3 +38,7 @@ The approved acceleration plan reopens options B and C. Adopt parallel workers w
 On Apple M3 the original 60-second export took 120.16 seconds in one run. With Metal and four workers the initial two-stage export took 25.19 seconds. Streaming smaller batches reduced the median to 19.08 seconds across three runs. Some trials overlapped other work. These are development measurements, not a verified 10× result. The 60-second MP4 comparison gave SSIM 0.999893. Metal can change individual pixels, so its adapter participates in job identity.
 
 Use [the render controls](../../README.md#render-performance) for tuning and rollback. Worker count trades CPU and GPU utilization against the cost of additional browser processes. The bounded batch and stream limits do not include memory for the current checkpoint chunk. See [M4 rules](../business/m4-rules.md) for recovery and output invariants.
+
+## Long-form verification
+
+On the 27,000-frame fixture the previous 30-second FFprobe timeout expired after encoding. Retain full decoding with `-count_frames`, use four decoder threads and allow 10 ms per expected frame with a 30-second floor and a 30-minute ceiling. Rechecking the original MP4 took 22.29 seconds and confirmed 27,000 video frames and 900 seconds each of video and audio. This is a verification measurement only. It excludes rendering and encoding.
